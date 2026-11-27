@@ -42,7 +42,7 @@
     grub = {
       configurationLimit = 2;
       # Aurora hides GRUB by default; show the menu
-      timeout = 1;
+      # timeout = 1;
       timeoutStyle = "menu";
     };
   };
