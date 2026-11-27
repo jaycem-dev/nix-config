@@ -23,11 +23,8 @@ in
       friendly-snippets
       fzf-lua
       mini-ai
-      mini-diff
-      mini-git
       mini-icons
       mini-pairs
-      mini-statusline
       mini-surround
       neogit
       nvim-colorizer-lua
@@ -49,6 +46,7 @@ in
       vim.opt.winborder = "${border}"
       vim.opt.pumborder = "${border}"
       ${builtins.readFile ./lua/main.lua}
+      ${builtins.readFile ./lua/statusline.lua}
       ${builtins.readFile ./lua/picker.lua}
       ${builtins.readFile ./lua/languages.lua}
       ${builtins.readFile ./lua/keymaps.lua}

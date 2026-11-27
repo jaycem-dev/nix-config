@@ -21,9 +21,8 @@ vim.opt.showmode = false
 vim.opt.laststatus = 3
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
--- TODO: use msg target when cmdheight is 0
-require("vim._core.ui2").enable({ enable = true, msg = { target = "cmd" } })
--- vim.opt.cmdheight = 0 -- TODO: enable when there's a better way to show macro recording
+vim.opt.cmdheight = 0
+require("vim._core.ui2").enable({ enable = true, msg = { target = "msg" } })
 
 -- AUTOCMD
 -- highlight when yanking
@@ -41,9 +40,6 @@ require("colorizer").setup()
 require("mini.pairs").setup()
 require("mini.surround").setup()
 require("mini.ai").setup()
-require("mini.diff").setup()
-require("mini.git").setup()
-require("mini.statusline").setup()
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
 require("which-key").setup({ preset = "helix", delay = 500 })
