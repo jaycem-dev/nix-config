@@ -18,6 +18,7 @@
     hardware.openrgb.enable = true;
     tumbler.enable = true; # thumbnails
     gnome.gnome-keyring.enable = true;
+    tailscale.enable = true;
 
     xserver.xkb = {
       layout = "us";
