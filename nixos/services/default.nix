@@ -52,4 +52,9 @@
       settings.dynamic_tuning = true;
     };
   };
+
+  # don't try to unlock keyring on login since we use autologin
+  # this should stop the automatic creation of new empty vaults
+  # TODO: check a keyring alternative
+  security.pam.services.login.enableGnomeKeyring = lib.mkForce false;
 }
