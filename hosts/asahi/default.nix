@@ -27,6 +27,12 @@
 
   environment.systemPackages = [ pkgs.fex ];
 
+  # workaround for some toolkings like rune not using gpu
+  environment.sessionVariables = {
+    VK_DRIVER_FILES = "${pkgs.mesa}/share/vulkan/icd.d/asahi_icd.aarch64.json";
+    WGPU_ADAPTER_NAME = "Apple M1";
+  };
+
   programs.steam = {
     enable = true;
     package = pkgs.steam.override { proton = null; };

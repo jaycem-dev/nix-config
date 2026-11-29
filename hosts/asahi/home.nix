@@ -1,11 +1,6 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 {
   imports = [ ../../home ];
-
-  home.sessionVariables = {
-    VK_DRIVER_FILES = "${pkgs.mesa}/share/vulkan/icd.d/asahi_icd.aarch64.json";
-    WGPU_ADAPTER_NAME = "Apple M1";
-  };
 
   userSettings = {
     theme = {
