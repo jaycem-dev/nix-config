@@ -60,7 +60,7 @@ hl.bind(mod .. "w", utils.spawn_or_focus("zapfast"))
 hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
 -- Focus or create the session's tab; starts a Home session if Kitty isn't running.
 hl.bind(mod .. "k", hl.dsp.exec_cmd("kitty-sessions"))
-hl.bind(mod .. "t", hl.dsp.exec_cmd("kitty-sessions --app terminal zsh"))
+hl.bind(mod .. "t", utils.spawn_or_focus({ cmd = "rex-rune", class = "dev.shuv.rex-rune" }))
 hl.bind(mod .. "n", hl.dsp.exec_cmd("kitty-sessions --app nvim ."))
 hl.bind(mod .. "a", hl.dsp.exec_cmd("kitty-sessions --app opencode"))
 
