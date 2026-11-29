@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ config, ... }:
 {
   programs = {
     kitty = {
@@ -12,7 +7,6 @@
       quickAccessTerminalConfig.background_opacity = config.stylix.opacity.terminal;
 
       settings = {
-        shell = lib.getExe pkgs.zsh;
         cursor_trail = 1;
         tab_bar_edge = "top";
         tab_title_template = "{'[' + session_name + '] ' if session_name and index == 1 else ''}{title}";

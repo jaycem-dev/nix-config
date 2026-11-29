@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ config, pkgs, ... }:
 let
   border = if config.userSettings.theme.borderRadius == 0 then "single" else "rounded";
 in
@@ -42,7 +37,6 @@ in
     ];
 
     initLua = ''
-      vim.opt.shell = "${lib.getExe pkgs.zsh}"
       vim.opt.winborder = "${border}"
       vim.opt.pumborder = "${border}"
       ${builtins.readFile ./lua/main.lua}

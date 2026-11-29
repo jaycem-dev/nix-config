@@ -9,6 +9,7 @@
     gamemode.enable = true;
     virt-manager.enable = true;
     hyprland.enable = true;
+    zsh.enable = true;
 
     nh = {
       enable = true;
