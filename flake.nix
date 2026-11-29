@@ -7,7 +7,6 @@
     home-manager.url = "github:nix-community/home-manager";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     stylix.url = "github:nix-community/stylix";
-    rexia.url = "github:hackrdotsh/rexia";
     rex-rune.url = "github:shuv1337/rex-rune";
     caveman = {
       url = "github:JuliusBrussee/caveman/v2.6.0";

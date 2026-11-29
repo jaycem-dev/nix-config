@@ -394,22 +394,6 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1793225069,
-        "narHash": "sha256-sx1f99WGrDfJ83KKuQrqGPmot0rnDgmpLJDzpU2oHQQ=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "e62746b0b472753ef019baceab6f1e2e52014980",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_6": {
-      "locked": {
         "lastModified": 1785454630,
         "narHash": "sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH+zRHqg8=",
         "owner": "NixOS",
@@ -493,24 +477,6 @@
         "type": "github"
       }
     },
-    "rexia": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_5"
-      },
-      "locked": {
-        "lastModified": 1795081946,
-        "narHash": "sha256-VQmd0R4z4gFYBDHxH92P6IDqc1MRmlZ6942fHWSJuvQ=",
-        "owner": "hackrdotsh",
-        "repo": "rexia",
-        "rev": "81c32861c9a5aaa777e969bf574a5e11876e6d4a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hackrdotsh",
-        "repo": "rexia",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "aurora": "aurora",
@@ -519,7 +485,6 @@
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",
         "rex-rune": "rex-rune",
-        "rexia": "rexia",
         "stylix": "stylix"
       }
     },
@@ -532,7 +497,7 @@
         "firefox-gnome-theme": "firefox-gnome-theme",
         "flake-parts": "flake-parts",
         "gnome-shell": "gnome-shell",
-        "nixpkgs": "nixpkgs_6",
+        "nixpkgs": "nixpkgs_5",
         "nur": "nur",
         "systems": "systems_3",
         "tinted-kitty": "tinted-kitty",
