@@ -16,5 +16,6 @@
     ./ai.nix
     ./dev.nix
     ./noctalia.nix
+    ./rex
   ];
 }
