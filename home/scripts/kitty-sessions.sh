@@ -9,14 +9,15 @@ self=$(readlink -f "$0")
 mkdir -p "$CACHE_DIR"
 
 notify_error() { notify-send -u normal "Kitty Sessionizer" "Failed to open session: $1"; }
-running() { kitten @ --to "$SOCKET" ls &>/dev/null; }
+kitten_at() { kitten @ --to "$SOCKET" "$@"; }
+running() { kitten_at ls &>/dev/null; }
 
 open_session_file() {
   local file=$1
   if running; then
     # goto_session focuses the session's tabs if it is already open,
     # otherwise loads them into the existing window.
-    kitten @ --to "$SOCKET" action goto_session "$file"
+    kitten_at action goto_session "$file"
   else
     kitty --session "$file" --detach --listen-on "$SOCKET"
   fi
@@ -34,13 +35,9 @@ open_session() {
   # No new_os_window: every session is loaded as tabs into the single
   # sessionizer window. tab_bar_filter in kitty.conf hides tabs from other
   # sessions, so the window behaves like one session at a time.
-  # TODO: look for a better way to check for existing session file, 
-  # maybe a delete bind on fzf instead and only check if file exists here
-  content=$(printf '%s\n' \
-    'new_tab terminal' \
-    "cd $1" \
-    'launch')
-  if [[ ! -f $file ]] || [[ $(<"$file") != "$content" ]]; then
+  printf -v content 'new_tab terminal\ncd %s\nlaunch' "$1"
+  # Avoid rewriting a session file that already matches.
+  if [[ ! -f $file || $(<"$file") != "$content" ]]; then
     printf '%s\n' "$content" >"$file" || return 1
   fi
 
@@ -60,20 +57,23 @@ open_app() {
     done
   fi
 
-  kitten @ --to "$SOCKET" focus-window --match recent:0 || true
-  kitten @ --to "$SOCKET" launch --type=tab --cwd=current --tab-title "$app" \
+  kitten_at focus-window --match recent:0 || true
+  kitten_at launch --type=tab --cwd=current --tab-title "$app" \
     --focus-existing=@title --add-to-session=. "$app" "$@"
 }
 
 pick_and_open() {
-  local selection path session active_session active_sessions label
-  local -a paths active_rows=() inactive_rows=()
+  local selection path session label active_session
+  local -a paths active_rows=() inactive_rows=() active_sessions=()
   local -A active=() known=()
-  active_sessions=$(kitten @ --to "$SOCKET" ls --match-tab 'session:.*' 2>/dev/null |
-    jq -r '.. | objects | .session_name? // empty')
-  while IFS= read -r active_session; do
+
+  mapfile -t active_sessions < <(
+    kitten_at ls --match-tab 'session:.*' 2>/dev/null |
+      jq -r '.. | objects | .session_name? // empty'
+  )
+  for active_session in "${active_sessions[@]}"; do
     [[ -n $active_session ]] && active["$active_session"]=1
-  done <<< "$active_sessions"
+  done
 
   mapfile -t paths < <(
     fd -t d . "$dir" --max-depth 1 --format '{}'
@@ -91,27 +91,22 @@ pick_and_open() {
       inactive_rows+=("$path"$'\t'"$label")
     fi
   done
-  while IFS= read -r active_session; do
+  for active_session in "${active_sessions[@]}"; do
     [[ -z $active_session || ${known[$active_session]+yes} ]] && continue
     known["$active_session"]=1
     active_rows+=("@session:$active_session"$'\t'"$active_session  󰧞")
-  done <<< "$active_sessions"
+  done
 
-  selection=$({
-    ((${#active_rows[@]})) && printf '%s\n' "${active_rows[@]}"
-    ((${#inactive_rows[@]})) && printf '%s\n' "${inactive_rows[@]}"
-    true
-  } |
+  selection=$(printf '%s\n' "${active_rows[@]}" "${inactive_rows[@]}" |
     fzf --reverse --no-sort --delimiter=$'\t' --with-nth=2 --accept-nth=1 --prompt="session> " \
       --bind 'enter:accept-or-print-query')
   [[ -z $selection ]] && exit 0
   if [[ $selection == @session:* ]]; then
-    open_session_file "$CACHE_DIR/${selection#@session:}" || notify_error "${selection#@session:}"
+    selection=${selection#@session:}
+    open_session_file "$CACHE_DIR/$selection" || notify_error "$selection"
     return
   fi
-  if [[ $selection != /* ]]; then
-    selection="$dir/$selection"
-  fi
+  [[ $selection != /* ]] && selection="$dir/$selection"
   open_session "$selection" || notify_error "${selection##*/}"
 }
 
@@ -125,19 +120,17 @@ case "${1:-}" in
       notify_error "missing app"
       exit 1
     fi
-    app=$1
-    open_app "$@" || notify_error "$app"
+    open_app "$@" || notify_error "$1"
     ;;
   '')
     if [[ -n ${KITTY_WINDOW_ID:-} ]]; then
       pick_and_open
     elif running; then
       # Overlays do not raise a backgrounded window, so focus it first.
-      kitten @ --to "$SOCKET" focus-window --match recent:0 || true
+      kitten_at focus-window --match recent:0 || true
       # Overlay the picker on the current window. It exits after switching
       # sessions, which closes the overlay.
-      kitten @ --to "$SOCKET" launch --type=overlay --title "kitty-sessions" \
-        "$self"
+      kitten_at launch --type=overlay --title "kitty-sessions" "$self"
     else
       # No sessionizer yet: start one with the picker as its first window.
       kitty --detach --listen-on "$SOCKET" "$self"
