@@ -7,7 +7,7 @@
     home-manager.url = "github:nix-community/home-manager";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     stylix.url = "github:nix-community/stylix";
-    rex-rune.url = "github:shuv1337/rex-rune";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.15.0";
     caveman = {
       url = "github:JuliusBrussee/caveman/v2.6.0";
       flake = false;
