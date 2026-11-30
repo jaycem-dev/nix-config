@@ -28,23 +28,18 @@ rex.action{
         local view, err = rex.session.view{ session_id = session_id }
         if err then error(err, 0) end
 
-        local app_name = args.app:match("([^/\\]+)$")
+        local active_window
         for _, window in ipairs(view.windows or {}) do
-            if window.label == app_name then
+            if window.window_id == view.active_window_id then
+                active_window = window
+            end
+            if window.label == args.app then
                 local _, focus_err = rex.session.focus_window{
                     session_id = session_id,
                     window_id = window.window_id,
                 }
                 if focus_err then error(focus_err, 0) end
                 return true
-            end
-        end
-
-        local active_window
-        for _, window in ipairs(view.windows or {}) do
-            if window.window_id == view.active_window_id then
-                active_window = window
-                break
             end
         end
 
@@ -71,15 +66,12 @@ rex.action{
             end
         end
 
-        local terminal_options = { command = { args.app } }
-        if cwd then terminal_options.cwd = cwd end
-
         local window, window_err = rex.session.new_window{
             session_id = session_id,
-            window_label = app_name,
+            window_label = args.app,
             layout = rex.layout.block{
                 flavor = "com.superlogical.terminal.shell",
-                options = terminal_options,
+                options = { command = { args.app }, cwd = cwd },
             },
         }
         if window_err then error(window_err, 0) end
