@@ -4,17 +4,20 @@
     (
       final: prev:
       let
-        v = "0.1-11515";
+        # Upstream no longer attaches Linux AppImages to versioned releases; they
+        # are only published under the moving "latest" (stable) and "preview"
+        # channel tags. Bump the hashes when a new stable build is published.
+        v = "latest";
         src = prev.fetchurl (
           if prev.stdenv.hostPlatform.system == "aarch64-linux" then
             {
-              url = "https://github.com/stenzek/duckstation/releases/download/v${v}/DuckStation-arm64.AppImage";
-              hash = "sha256-MlV2V3+lC8bVbH9wx/Nypby6nZ1F9L5tJphhj3pau1Y=";
+              url = "https://github.com/stenzek/duckstation/releases/download/${v}/DuckStation-arm64.AppImage";
+              hash = "sha256-PNnoRlppeemO6mn1xRLUdkufH52MxYQiZl7t5LCj4EU=";
             }
           else
             {
-              url = "https://github.com/stenzek/duckstation/releases/download/v${v}/DuckStation-x64.AppImage";
-              hash = "sha256-2i30TQrRknlSJ2bl5z9I8olag5EQEwdWeY+7P5TIK0Y=";
+              url = "https://github.com/stenzek/duckstation/releases/download/${v}/DuckStation-x64.AppImage";
+              hash = "sha256-wTZu5ZM9gKnffsM3vwI9puuvklGLZd+KdsDcwXexeoI=";
             }
         );
         extracted = prev.appimageTools.extract {
