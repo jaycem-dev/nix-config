@@ -17,5 +17,6 @@
     ./dev.nix
     ./noctalia.nix
     ./rex
+    ./herdr
   ];
 }
