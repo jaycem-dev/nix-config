@@ -60,7 +60,7 @@ hl.bind(mod .. "w", utils.spawn_or_focus("zapfast"))
 hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
 -- Toggle Herdr's picker; starts Herdr if it isn't running.
 hl.bind(mod .. "k", hl.dsp.exec_cmd("herdr-cli picker"))
-hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
+hl.bind(mod .. "t", hl.dsp.exec_cmd("herdr-cli shell"))
 hl.bind(mod .. "n", hl.dsp.exec_cmd("herdr-cli app nvim"))
 hl.bind(mod .. "a", hl.dsp.exec_cmd("herdr-cli app opencode"))
 

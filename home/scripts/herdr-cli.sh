@@ -7,6 +7,7 @@ Usage: herdr-cli <command>
 Commands:
   picker    Toggle the picker mod (starts Herdr if needed)
   app <pkg>  Open <pkg> in a tab, or focus its existing tab in the current space
+  shell     Open/focus a tab running Herdr's default shell
 EOF
 }
 
@@ -39,9 +40,11 @@ ensure_herdr() {
     esac
 }
 
-open_app() {
-    local app="$1"
+open_tab() {
+    local title="$1"
+    local app="${2:-}"
     local spaces space_id tab_id argv
+    local -a tab_args=()
 
     ensure_herdr || return 1
 
@@ -63,7 +66,7 @@ open_app() {
     space_id=$(jq -r '[.[] | select(.active == true)] | .[0].id // empty' <<<"$spaces")
 
     if [[ -n $space_id ]]; then
-        tab_id=$(jq -r --arg space "$space_id" --arg name "$app" '
+        tab_id=$(jq -r --arg space "$space_id" --arg name "$title" '
             .[]
             | select(.id == $space)
             | .tabs[]
@@ -77,11 +80,15 @@ open_app() {
         fi
     fi
 
-    argv=$(jq -cn --arg app "$app" '[$app]')
+    if [[ -n $app ]]; then
+        argv=$(jq -cn --arg app "$app" '[$app]')
+        tab_args+=(--argv "$argv")
+    fi
+
     if [[ -n $space_id ]]; then
-        herdr-app 'do' tab.new --name "$app" --space "$space_id" --argv "$argv"
+        herdr-app 'do' tab.new --name "$title" --space "$space_id" "${tab_args[@]}"
     else
-        herdr-app 'do' tab.new --name "$app" --argv "$argv"
+        herdr-app 'do' tab.new --name "$title" "${tab_args[@]}"
     fi
 }
 
@@ -105,9 +112,21 @@ main() {
             usage >&2
             exit 1
         fi
-        open_app "$2"
+        open_tab "$2" "$2"
         return
     fi
+
+    if [[ ${1:-} == shell ]]; then
+        if [[ $# -ne 1 ]]; then
+            usage >&2
+            exit 1
+        fi
+        open_tab terminal
+        return
+    fi
+
+    usage >&2
+    exit 1
 }
 
 main "$@"
