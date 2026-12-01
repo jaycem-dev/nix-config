@@ -5,6 +5,7 @@
       text = builtins.readFile ./herdr-cli.sh;
       runtimeInputs = with pkgs; [
         coreutils
+        jq
         util-linux
       ];
     })

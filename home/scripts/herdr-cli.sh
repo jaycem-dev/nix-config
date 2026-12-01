@@ -6,6 +6,7 @@ Usage: herdr-cli <command>
 
 Commands:
   picker    Toggle the picker mod (starts Herdr if needed)
+  app <pkg>  Open <pkg> in a tab, or focus its existing tab in the current space
 EOF
 }
 
@@ -38,17 +39,74 @@ ensure_herdr() {
     esac
 }
 
+open_app() {
+    local app="$1"
+    local spaces space_id tab_id argv
+
+    ensure_herdr || return 1
+
+    if ! spaces=$(herdr-app ls); then
+        echo "herdr-cli: could not list Herdr spaces" >&2
+        return 1
+    fi
+    if ! spaces=$(jq -ce '
+        if type == "array" then .
+        elif (.spaces | type) == "array" then .spaces
+        else error("unexpected Herdr space list")
+        end
+    ' <<<"$spaces"); then
+        echo "herdr-cli: could not parse Herdr spaces" >&2
+        return 1
+    fi
+
+    # Only look for a matching tab in the currently shown space.
+    space_id=$(jq -r '[.[] | select(.active == true)] | .[0].id // empty' <<<"$spaces")
+
+    if [[ -n $space_id ]]; then
+        tab_id=$(jq -r --arg space "$space_id" --arg name "$app" '
+            .[]
+            | select(.id == $space)
+            | .tabs[]
+            | select(.name == $name)
+            | .id
+        ' <<<"$spaces" | head -n 1)
+
+        if [[ -n $tab_id ]]; then
+            herdr-app 'do' tab.select --id "$tab_id"
+            return
+        fi
+    fi
+
+    argv=$(jq -cn --arg app "$app" '[$app]')
+    if [[ -n $space_id ]]; then
+        herdr-app 'do' tab.new --name "$app" --space "$space_id" --argv "$argv"
+    else
+        herdr-app 'do' tab.new --name "$app" --argv "$argv"
+    fi
+}
+
 main() {
     # One herdr-cli at a time, so rapid presses cannot launch Herdr twice.
     exec 9>"${XDG_RUNTIME_DIR:-/tmp}/herdr-cli.lock"
     flock -n 9 || exit 0
 
     if [[ ${1:-} == picker ]]; then
+        if [[ $# -ne 1 ]]; then
+            usage >&2
+            exit 1
+        fi
         ensure_herdr || exit 1
         herdr-app 'do' "mod.open:picker"
-    else
-        usage >&2
-        exit 1
+        return
+    fi
+
+    if [[ ${1:-} == app ]]; then
+        if [[ $# -ne 2 || -z ${2:-} ]]; then
+            usage >&2
+            exit 1
+        fi
+        open_app "$2"
+        return
     fi
 }
 

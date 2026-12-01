@@ -61,8 +61,8 @@ hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
 -- Toggle Herdr's picker; starts Herdr if it isn't running.
 hl.bind(mod .. "k", hl.dsp.exec_cmd("herdr-cli picker"))
 hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
-hl.bind(mod .. "n", hl.dsp.exec_cmd("rex do toggle_app app=nvim"))
-hl.bind(mod .. "a", hl.dsp.exec_cmd("rex do toggle_app app=opencode"))
+hl.bind(mod .. "n", hl.dsp.exec_cmd("herdr-cli app nvim"))
+hl.bind(mod .. "a", hl.dsp.exec_cmd("herdr-cli app opencode"))
 
 for i = 1, 9 do
     hl.bind(mod .. i, hl.dsp.focus({ workspace = i }))
