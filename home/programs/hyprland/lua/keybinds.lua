@@ -58,9 +58,9 @@ hl.bind(mod .. "g", utils.spawn_or_focus("steam"))
 hl.bind(mod .. "b", utils.spawn_or_focus("brave-origin"))
 hl.bind(mod .. "w", utils.spawn_or_focus("zapfast"))
 hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
--- Focus or create the session's tab; starts a Home session if Kitty isn't running.
-hl.bind(mod .. "k", hl.dsp.exec_cmd("kitty-sessions"))
-hl.bind(mod .. "t", utils.spawn_or_focus({ cmd = "rex-rune", class = "dev.shuv.rex-rune" }))
+-- Toggle Herdr's picker; starts Herdr if it isn't running.
+hl.bind(mod .. "k", hl.dsp.exec_cmd("herdr-cli picker"))
+hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
 hl.bind(mod .. "n", hl.dsp.exec_cmd("rex do toggle_app app=nvim"))
 hl.bind(mod .. "a", hl.dsp.exec_cmd("rex do toggle_app app=opencode"))
 
