@@ -18,4 +18,24 @@ in
 
   xdg.configFile."herdr-app/layouts/minimal.json".source =
     config.lib.file.mkOutOfStoreSymlink "${herdrDir}/layouts/minimal.json";
+
+  # Start herdr-core in the background so terminals/agents persist without
+  # opening the Herdr app. `herdr-core serve` is the foreground daemon command.
+  systemd.user.services.herdr-core = {
+    Unit = {
+      Description = "Herdr core";
+      After = [ "default.target" ];
+    };
+
+    Service = {
+      ExecStart = "${pkgs.herdr-core}/bin/herdr-core serve";
+      Restart = "on-failure";
+      RestartSec = 5;
+      KillMode = "process";
+    };
+
+    Install = {
+      WantedBy = [ "default.target" ];
+    };
+  };
 }
