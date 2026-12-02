@@ -27,6 +27,10 @@ For changes to a module, run `nix flake check` or evaluate/build the affected ho
 
 Recent commits use short, imperative, mostly lower-case subjects; script and feature changes often include a scope, such as `kitty-sessions: focus or launch tabs by title`. Keep commits focused. A pull request should describe the affected host or shared module, summarize behavior changes, and include the evaluation or manual checks performed. Include screenshots only when a change affects a visual interface.
 
+## Herdr Configuration
+
+When asked about Herdr modifications, read `~/.config/herdr-app/AGENTS.md` once at the first Herdr request in a conversation and reuse it for later Herdr requests. Read it again if it may have changed, for example after a Herdr update. Herdr generates that file, and it documents the current commands, arguments, and configuration formats. Treat it as generated documentation and do not edit it.
+
 ## Security & Configuration Tips
 
 Do not commit secrets, private keys, or machine-specific credentials. Never edit any `hardware-configuration.nix`; treat those files as host-generated hardware records. Put other host-specific settings in the matching host directory.
