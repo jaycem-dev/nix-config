@@ -1,15 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
-  jsonFormat = pkgs.formats.json { };
-
-  settings = {
-    sounds.enabled = true;
-    font_ligatures = true;
-    font = "Geist Mono";
-    telemetry = false;
-  };
-
-  minimalLayout = builtins.fromJSON (builtins.readFile ./layouts/minimal.json);
+  # Herdr watches its config files, so link them to the checkout instead of the
+  # store; edits then apply live without a rebuild.
+  herdrDir = "${config.home.homeDirectory}/Projects/nix-config/home/programs/herdr";
 in
 {
   home.packages = with pkgs; [
@@ -18,8 +11,11 @@ in
   ];
 
   xdg.configFile."herdr-app/settings.json".source =
-    jsonFormat.generate "herdr-settings.json" settings;
+    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/settings.json";
+
+  xdg.configFile."herdr-app/keys.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/keys.json";
 
   xdg.configFile."herdr-app/layouts/minimal.json".source =
-    jsonFormat.generate "herdr-minimal-layout.json" minimalLayout;
+    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/layouts/minimal.json";
 }

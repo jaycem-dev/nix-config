@@ -7,6 +7,8 @@
         coreutils
         jq
         util-linux
+        herdr-core
+        herdr-desktop
       ];
     })
 

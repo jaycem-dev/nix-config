@@ -1,0 +1,8 @@
+{
+  "font": "Geist Mono",
+  "font_ligatures": true,
+  "sounds": {
+    "enabled": true
+  },
+  "telemetry": false
+}
