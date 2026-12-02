@@ -453,16 +453,16 @@
         "zig": "zig"
       },
       "locked": {
-        "lastModified": 1795993199,
-        "narHash": "sha256-ZAlcG0cZFavR7FoESsk8L7g0m3eRwk5xnLqsHXKRPjQ=",
+        "lastModified": 1796238391,
+        "narHash": "sha256-F7yfC9MIfhMdCTISNAxzzUhdcgTzrZkk8m/h3rZbi8k=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "421d9e569a849b96ca1baa3984dc52cce4f72592",
+        "rev": "e025bf4a00fe48c987727f79e168f75fa121ed28",
         "type": "github"
       },
       "original": {
         "owner": "shuv1337",
-        "ref": "v0.15.0",
+        "ref": "v0.16.1",
         "repo": "rex-rune",
         "type": "github"
       }

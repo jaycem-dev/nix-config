@@ -6,7 +6,7 @@
     aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     stylix.url = "github:nix-community/stylix";
-    rex-rune.url = "github:shuv1337/rex-rune/v0.15.0";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.16.1";
 
     home-manager = {
       url = "github:nix-community/home-manager";
