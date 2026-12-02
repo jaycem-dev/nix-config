@@ -9,8 +9,8 @@ in
     before = [ "sleep.target" ];
     wantedBy = [ "sleep.target" ];
     path = [ pkgs.util-linux ]; # for rtcwake; date comes from systemd.defaultPath
-
     serviceConfig.Type = "oneshot";
+
     script = ''
       target=$(date -d "today ${wakeTime}" +%s)
       if [ "$target" -le "$(date +%s)" ]; then
@@ -28,14 +28,23 @@ in
     path = [ pkgs.systemd ];
 
     serviceConfig.Type = "oneshot";
-    script = "systemctl suspend";
+    script = ''
+      now=$(date +%s)
+      scheduled=$(date -d "today ${suspendTime}" +%s)
+
+      # Timers missed while suspended fire on resume (e.g. at the ${wakeTime}
+      # wake), so only suspend close to ${suspendTime}.
+      if [ "$now" -lt "$scheduled" ] || [ $((now - scheduled)) -gt 600 ]; then
+        echo "Not suspending: it is $(date +%H:%M), scheduled for ${suspendTime}"
+        exit 0
+      fi
+
+      systemctl suspend
+    '';
   };
 
   systemd.timers.auto-suspend = {
     wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = suspendTime;
-      Persistent = false; # don't suspend right after boot if 2am was missed
-    };
+    timerConfig.OnCalendar = suspendTime;
   };
 }
