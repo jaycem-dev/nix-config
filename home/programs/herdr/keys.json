@@ -46,7 +46,7 @@
         "ctrl-shift-/": "app.help",
         "ctrl-shift-?": "app.help",
         "ctrl-shift-b": "layout.toggle:sidebar",
-        "ctrl-shift-n": "space.new",
+        "ctrl-shift-s": "space.new",
         "ctrl-shift-t": "tab.new",
         "ctrl-shift-k": "mod.open:picker",
         "ctrl-shift-p": "app.palette",
@@ -63,9 +63,21 @@
             "command": "tab.new",
             "args": {
                 "name": "lazygit",
-                "argv": [
-                    "lazygit"
-                ]
+                "argv": ["lazygit"]
+            }
+        },
+        "ctrl-shift-a": {
+            "command": "tab.new",
+            "args": {
+                "name": "opencode",
+                "argv": ["opencode"]
+            }
+        },
+        "ctrl-shift-n": {
+            "command": "tab.new",
+            "args": {
+                "name": "nvim",
+                "argv": ["nvim"]
             }
         }
     },
