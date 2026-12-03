@@ -1,9 +1,9 @@
 {
-  "font": "Geist Mono",
-  "font_ligatures": true,
-  "theme": "base16",
-  "sounds": {
-    "enabled": true
-  },
-  "telemetry": false
+    "font": "Geist Mono",
+    "font_ligatures": true,
+    "theme": "base16",
+    "telemetry": false,
+    "sounds": {
+        "enabled": true
+    }
 }
