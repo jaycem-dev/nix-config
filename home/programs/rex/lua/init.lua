@@ -12,3 +12,7 @@ rex.bind("ctrl+6", "client.tab.goto", { index = 6 })
 rex.bind("ctrl+7", "client.tab.goto", { index = 7 })
 rex.bind("ctrl+8", "client.tab.goto", { index = 8 })
 rex.bind("ctrl+9", "client.tab.goto", { index = 9 })
+
+rex.bind("ctrl+shift+n", "toggle_app", { app = "nvim" })
+rex.bind("ctrl+shift+a", "toggle_app", { app = "opencode" })
+rex.bind("ctrl+shift+g", "toggle_app", { app = "lazygit" })

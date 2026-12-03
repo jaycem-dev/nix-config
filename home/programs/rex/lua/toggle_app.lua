@@ -6,23 +6,7 @@ rex.action{
     run = function(ctx, args)
         local session_id = ctx.session_id
         if not session_id then
-            local result, clients_err = rex.call("client.list", { kinds = { "app" } })
-            if clients_err then error(clients_err, 0) end
-
-            local app_client
-            for _, client in ipairs(result.clients or {}) do
-                if client.connection_state == "connected" then
-                    if app_client then return true end
-                    app_client = client
-                end
-            end
-
-            local attached_sessions = app_client and app_client.session_ids or {}
-            if #attached_sessions ~= 1 then return true end
-            session_id = attached_sessions[1]
-
-            local _, attach_err = rex.call("session.attach", { session_id = session_id })
-            if attach_err then error(attach_err, 0) end
+            error("toggle_app requires a session context", 0)
         end
 
         local view, err = rex.session.view{ session_id = session_id }
@@ -55,14 +39,11 @@ rex.action{
 
         local cwd
         if focused_terminal then
-            local focused_processes, process_err = rex.block.call(
-                "com.superlogical.terminal",
-                "process",
-                { session_id = session_id, block_id = focused_terminal.block_id }
-            )
-            if not process_err then
-                cwd = focused_processes.foreground and focused_processes.foreground.cwd
-                    or (focused_processes.child and focused_processes.child.cwd)
+            local proc = rex.block.call("com.superlogical.terminal", "process", {
+                block_id = focused_terminal.block_id,
+            })
+            if proc then
+                cwd = (proc.foreground and proc.foreground.cwd) or (proc.child and proc.child.cwd)
             end
         end
 
