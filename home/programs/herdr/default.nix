@@ -19,6 +19,9 @@ in
   xdg.configFile."herdr-app/layouts/minimal.json".source =
     config.lib.file.mkOutOfStoreSymlink "${herdrDir}/layouts/minimal.json";
 
+  xdg.configFile."herdr-app/mods/topbar".source =
+    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/topbar";
+
   # Start herdr-core in the background so terminals/agents persist without
   # opening the Herdr app. `herdr-core serve` is the foreground daemon command.
   systemd.user.services.herdr-core = {
