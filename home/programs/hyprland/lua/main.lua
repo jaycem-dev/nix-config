@@ -1,6 +1,3 @@
-require("lua.keybinds")
-require("lua.rules")
-
 -- Start Hex's dictation listener with the session
 hl.on("hyprland.start", function()
     hl.exec_cmd("hex start")
@@ -70,3 +67,7 @@ hl.config({
         wrap_swapcol = false,
     },
 })
+
+-- Some files read config values, so load them at the end
+require("lua.rules")
+require("lua.keybinds")

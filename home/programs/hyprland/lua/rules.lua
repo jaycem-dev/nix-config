@@ -1,16 +1,27 @@
 local utils = require("lua.utils")
 
 -- pip
-hl.window_rule({
-    name = "Pip",
-    match = { title = "Picture in picture" },
-    float = true,
-    pin = true,
-    keep_aspect_ratio = true,
-    no_initial_focus = true,
-    size = { 384, 216 },
-    move = { "monitor_w - 384 - 5", "5 + 25" },
-})
+do
+    local pip_width = 300
+    local pip_height = math.floor(pip_width * 9 / 16 + 0.5)
+    local gaps = hl.get_config("general:gaps_out")
+    local bar_height = 25
+
+    hl.window_rule({
+        name = "Pip",
+        match = { title = "Picture in picture" },
+        float = true,
+        pin = true,
+        keep_aspect_ratio = true,
+        no_initial_focus = true,
+        border_size = 0,
+        size = { pip_width, pip_height },
+        move = {
+            "monitor_w - window_w - " .. gaps.right,
+            gaps.top .. " + " .. bar_height,
+        },
+    })
+end
 
 hl.window_rule({
     name = "disable-focus-on-activate",
