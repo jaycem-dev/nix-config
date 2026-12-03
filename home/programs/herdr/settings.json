@@ -1,6 +1,7 @@
 {
   "font": "Geist Mono",
   "font_ligatures": true,
+  "theme": "base16",
   "sounds": {
     "enabled": true
   },

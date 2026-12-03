@@ -5,6 +5,8 @@ let
   herdrDir = "${config.home.homeDirectory}/Projects/nix-config/home/programs/herdr";
 in
 {
+  imports = [ ./theme.nix ];
+
   home.packages = with pkgs; [
     herdr-desktop
     herdr-core
