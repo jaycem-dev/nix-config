@@ -7,7 +7,7 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     stylix.url = "github:nix-community/stylix";
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
-    rex-rune.url = "github:shuv1337/rex-rune/v0.16.1";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.16.2";
 
     home-manager = {
       url = "github:nix-community/home-manager";
