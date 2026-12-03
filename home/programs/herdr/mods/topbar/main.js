@@ -1,6 +1,6 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { spaces, panes, agents, run, openOverlay, theme, window, layout, settings } from "herdr";
+import { spaces, panes, agents, run, theme, window, layout, settings } from "herdr";
 
 function find(node, id) {
     if (node?.id === id) return node;
@@ -13,7 +13,6 @@ function find(node, id) {
 
 export default class Topbar extends View {
     init() {
-        this.pressed = null;
         this.scroll = ScrollHandle.new();
     }
 
@@ -29,22 +28,6 @@ export default class Topbar extends View {
             this.selectedIndex = active;
             if (active >= 0) this.scroll.scroll_to_item(active);
         }
-
-        const stop = (_e, cx) => cx.stop_propagation();
-        const button = (id, label, action) =>
-            div()
-                .id(id)
-                .size(26)
-                .flex_none()
-                .flex()
-                .items_center()
-                .justify_center()
-                .rounded(radius)
-                .text_color(t.dim)
-                .hover((s) => s.bg(t.hover).text_color(t.foreground))
-                .on_mouse_down("left", stop)
-                .on_click(action)
-                .child(label);
 
         const item = (c, i) => {
             const program =
@@ -68,33 +51,14 @@ export default class Topbar extends View {
                     }),
                 )
                 .border(1)
-                .border_color(c.active ? t.border : t.chrome)
-                .bg(c.active ? t.raised : t.chrome)
+                .border_color(c.active ? t.border : t.border)
+                .bg(c.active ? t.raised : t.canvas)
                 .text_color(c.active ? t.foreground : t.muted)
                 .hover((s) => s.bg(t.hover))
                 .on_mouse_down("left", (e, cx) => {
                     cx.stop_propagation();
-                    this.pressed = i;
                     if (e.click_count === 2) run("tab.rename", { id: c.id });
-                })
-                .on_mouse_up("left", () => {
-                    const from = this.pressed;
-                    this.pressed = null;
-                    if (from !== null && from !== i)
-                        run("tab.move", {
-                            id: shown[from].id,
-                            index: space.tabs.findIndex((x) => x.id === c.id) + 1,
-                        });
                     else run("tab.select", { id: c.id });
-                })
-                .on_mouse_down("right", (_e, cx) => {
-                    cx.stop_propagation();
-                    openOverlay({
-                        mod: "menu",
-                        kind: "popup",
-                        width: 200,
-                        props: { tab: "tab", target: { id: c.id, space: space.id } },
-                    });
                 })
                 .child(div().max_w(170).truncate().child(label))
                 .when(c.status === "working", (el) =>
@@ -149,22 +113,18 @@ export default class Topbar extends View {
             .bg(t.chrome)
             .border_b(1)
             .border_color(t.border)
-            .on_mouse_up("left", () => {
-                this.pressed = null;
-            })
-            .on_scroll_wheel((e) => {
-                if (Math.abs(e.delta.y) >= 1) run(e.delta.y > 0 ? "tab.prev" : "tab.next");
-            })
+
             .when(Boolean(space), (el) =>
                 el.child(
                     div()
                         .id("space-title")
                         .flex_none()
                         .max_w(180)
+                        .rounded(radius)
                         .truncate()
                         .text_size(12.8)
                         .font_semibold()
-                        .text_color(t.foreground)
+                        .text_color(t.accent)
                         .child(space.name),
                 ),
             )
@@ -185,11 +145,6 @@ export default class Topbar extends View {
                         }
                     })
                     .children(shown.map(item)),
-            )
-            .child(
-                button("tab-new", "+", () =>
-                    openOverlay({ mod: "new-menu", kind: "popup", width: 250, height: 512 }),
-                ),
             )
             .child(
                 h_flex()
