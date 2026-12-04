@@ -1,4 +1,5 @@
 require("toggle_app")
+require("sessionizer")
 
 rex.bind("ctrl+shift+left", "client.tab.previous")
 rex.bind("ctrl+shift+right", "client.tab.next")
@@ -7,6 +8,7 @@ rex.bind("ctrl+shift+down", "session.next")
 rex.bind("ctrl+shift+x", "session.close")
 rex.bind("ctrl+shift+s", "session.new")
 rex.bind("ctrl+shift+r", "session.rename")
+rex.bind("ctrl+shift+k", "sessionizer")
 
 rex.bind("ctrl+1", "client.tab.goto", { index = 1 })
 rex.bind("ctrl+2", "client.tab.goto", { index = 2 })
