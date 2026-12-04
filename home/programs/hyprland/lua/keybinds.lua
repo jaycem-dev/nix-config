@@ -58,7 +58,8 @@ hl.bind(mod .. "g", utils.spawn_or_focus("steam"))
 hl.bind(mod .. "b", utils.spawn_or_focus("brave-origin"))
 hl.bind(mod .. "w", utils.spawn_or_focus("zapfast"))
 hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
-hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
+-- hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
+hl.bind(mod .. "t", utils.spawn_or_focus({ cmd = "rex-rune", class = "dev.shuv.rex-rune" }))
 
 for i = 1, 9 do
     hl.bind(mod .. i, hl.dsp.focus({ workspace = i }))
