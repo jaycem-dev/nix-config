@@ -1,0 +1,2 @@
+-- Hosts this machine's Rex server advertises to clients such as Rex Rune.
+-- Hosts override this file with their own hosts.lua; the default declares none.

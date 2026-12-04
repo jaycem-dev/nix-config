@@ -1,3 +1,4 @@
+require("hosts")
 require("toggle_app")
 require("sessionizer")
 
