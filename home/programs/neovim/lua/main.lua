@@ -44,6 +44,9 @@ require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
 require("which-key").setup({ preset = "helix", delay = 500 })
 
+-- org mode (org.nvim): configure org_directory / agenda_files here as needed
+require("org").setup()
+
 require("blink.cmp").setup({
     completion = { documentation = { auto_show = true } },
     signature = { enabled = true },

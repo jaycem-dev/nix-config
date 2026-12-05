@@ -1,6 +1,18 @@
 { config, pkgs, ... }:
 let
   border = if config.userSettings.theme.borderRadius == 0 then "single" else "rounded";
+  # not in nixpkgs (no PR yet), so build from the repo
+  org-nvim = pkgs.vimUtils.buildVimPlugin {
+    name = "org.nvim";
+    # full discovery trips over org.nvim's lazy module loader; the entry point is the real check
+    nvimRequireCheck = "org";
+    src = pkgs.fetchFromGitHub {
+      owner = "xheisenbugx";
+      repo = "org.nvim";
+      rev = "v3.9.1";
+      hash = "sha256-dkc+sCOuJoXOQgCx8lzviqYG071OKAjRsWe5cBRF8pg=";
+    };
+  };
 in
 {
   programs.neovim = {
@@ -26,6 +38,7 @@ in
       nvim-lspconfig
       nvim-treesitter.withAllGrammars
       oil-nvim
+      org-nvim
       render-markdown-nvim
       which-key-nvim
     ];
