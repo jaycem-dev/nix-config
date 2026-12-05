@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   programs = {
     anki.enable = true;
     freetube.enable = true;
@@ -25,7 +25,7 @@
     signal-desktop
     transmission_4-gtk
     qalculate-gtk
-    anomaly-hex
+    inputs.hex.packages.${pkgs.stdenv.hostPlatform.system}.hex
 
     # file manager
     (thunar.override {
