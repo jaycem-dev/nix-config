@@ -1,4 +1,4 @@
-rex.action{
+rex.action({
     name = "toggle_app",
     title = "Toggle App",
     description = "Focus a tab titled after the app, or open it in a new tab at the current directory.",
@@ -9,8 +9,10 @@ rex.action{
             error("toggle_app requires a session context", 0)
         end
 
-        local view, err = rex.session.view{ session_id = session_id }
-        if err then error(err, 0) end
+        local view, err = rex.session.view({ session_id = session_id })
+        if err then
+            error(err, 0)
+        end
 
         local active_window
         for _, window in ipairs(view.windows or {}) do
@@ -18,11 +20,13 @@ rex.action{
                 active_window = window
             end
             if window.label == args.app then
-                local _, focus_err = rex.session.focus_window{
+                local _, focus_err = rex.session.focus_window({
                     session_id = session_id,
                     window_id = window.window_id,
-                }
-                if focus_err then error(focus_err, 0) end
+                })
+                if focus_err then
+                    error(focus_err, 0)
+                end
                 return true
             end
         end
@@ -47,15 +51,17 @@ rex.action{
             end
         end
 
-        local window, window_err = rex.session.new_window{
+        local window, window_err = rex.session.new_window({
             session_id = session_id,
             window_label = args.app,
-            layout = rex.layout.block{
+            layout = rex.layout.block({
                 flavor = "com.superlogical.terminal.shell",
                 options = { command = { args.app }, cwd = cwd },
-            },
-        }
-        if window_err then error(window_err, 0) end
+            }),
+        })
+        if window_err then
+            error(window_err, 0)
+        end
         return { window_id = window.window_id }
     end,
-}
+})
