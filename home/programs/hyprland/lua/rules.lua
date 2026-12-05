@@ -35,7 +35,7 @@ hl.window_rule({
     workspace = 1,
 })
 hl.window_rule({
-    match = { class = "nvim|kitty|herdr-app" },
+    match = { class = "nvim|kitty|herdr-app|dev.shuv.rex-rune" },
     workspace = 2,
 })
 hl.window_rule({
