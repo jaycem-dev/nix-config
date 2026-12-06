@@ -12,6 +12,22 @@ let
     chrome_theme = "custom:stylix";
     font_family = "Geist Mono";
     font_size = 14.0;
+    pane_padding = 5.0;
+    pane_density = "compact";
+    prompt_cancel_cooldown = false;
+    notifications.play_sounds = true;
+    terminal_theme = "follow_chrome";
+    vertical_tabs = false;
+
+    interface = {
+      pane_padding_vertical = 2;
+      close_confirm = "never";
+      tab_numbers = true;
+    };
+
+    terminal = {
+      copy_on_selection = true;
+    };
 
     hosts = [
       {
@@ -22,20 +38,7 @@ let
       }
     ];
 
-    interface = {
-      close_confirm = "never";
-      tab_numbers = true;
-    };
-
-    pane_density = "compact";
-    prompt_cancel_cooldown = false;
-    terminal = {
-      copy_on_selection = true;
-    };
-    terminal_theme = "follow_chrome";
-    vertical_tabs = false;
   };
-
   workspaceSeed = pkgs.writeText "rex-rune-workspace.json" (builtins.toJSON workspace);
 in
 {
