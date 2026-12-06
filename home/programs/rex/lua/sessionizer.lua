@@ -1,25 +1,23 @@
-local work_dir = os.getenv("HOME") .. "/Projects"
+local home = os.getenv("HOME")
+local search_dirs = {
+    home .. "/Projects",
+    home .. "/Documents",
+}
 
 local function basename(path)
-    return (path:gsub("/+$", ""):match("([^/]+)$"))
+    return path:match("([^/]+)/*$")
 end
 
 local function project_dirs()
-    local result, err = rex.exec(
-        { "find", work_dir, "-mindepth", "1", "-maxdepth", "1", "-type", "d" },
-        { timeout = 10 }
-    )
-    if result == nil or not result.ok then
-        error(err or (result and result.stderr) or "find failed", 0)
-    end
-
     local dirs = {}
-    for line in (result.stdout or ""):gmatch("[^\n]+") do
-        dirs[#dirs + 1] = line
+    for _, root in ipairs(search_dirs) do
+        local result = rex.exec({ "fd", "--type", "d", "--max-depth", "1", "--follow", ".", root }, { timeout = 5 })
+        if result and result.ok then
+            for line in result.stdout:gmatch("[^\n]+") do
+                dirs[#dirs + 1] = line
+            end
+        end
     end
-    table.sort(dirs, function(a, b)
-        return a:lower() < b:lower()
-    end)
     return dirs
 end
 
@@ -57,7 +55,7 @@ local function show_session(ctx, session_id)
     local host = os.getenv("HOSTNAME")
     if not host or host == "" then
         local r = rex.exec({ "hostname" })
-        host = r and r.ok and (r.stdout or ""):gsub("%s+$", "") or nil
+        host = r and r.ok and r.stdout:gsub("%s+$", "")
     end
     if host and host ~= "" then
         local local_clients = {}
@@ -72,7 +70,6 @@ local function show_session(ctx, session_id)
     end
 
     local last_err
-    local shown = false
     for _, client in ipairs(clients) do
         local _, err = rex.call("client.perform", {
             client_id = client.client_id,
@@ -81,20 +78,19 @@ local function show_session(ctx, session_id)
             origin = ctx.origin,
         })
         if err == nil then
-            shown = true
-        else
-            last_err = err
+            return
         end
+        last_err = err
     end
-    if not shown then
-        error(last_err or "no Rex app could show the session", 0)
-    end
+    error(last_err or "no Rex app could show the session", 0)
 end
+
+local rank = { current = 1, open = 2 }
 
 rex.action({
     name = "sessionizer",
     title = "Project Sessionizer",
-    description = "Pick a ~/Projects directory and switch to its Rex session.",
+    description = "Pick a project directory and switch to its Rex session.",
     category = "Session",
     run = function(ctx)
         local by_label, current = session_info(ctx.session_id)
@@ -106,11 +102,10 @@ rex.action({
                 id = path,
                 title = name,
                 icon = "folder",
-                detail = (name == current and "current") or (by_label[name] and "open") or nil,
+                detail = (name == current and "current") or (by_label[name] and "open"),
             }
         end
 
-        local rank = { current = 1, open = 2 }
         table.sort(items, function(a, b)
             local a_rank = rank[a.detail] or 3
             local b_rank = rank[b.detail] or 3
@@ -122,7 +117,7 @@ rex.action({
 
         local answer, why, detail = rex.ui.pick({
             title = "Project",
-            placeholder = #items > 0 and "Pick a project" or "No projects in ~/Projects",
+            placeholder = #items > 0 and "Pick a project" or "No projects found",
             items = items,
         })
         if answer == nil then
@@ -132,6 +127,7 @@ rex.action({
             error(detail or why or "pick failed", 0)
         end
 
+        -- TODO: same-named dirs in different search_dirs share one session label.
         local name = basename(answer)
         local session_id = by_label[name]
         if not session_id then
