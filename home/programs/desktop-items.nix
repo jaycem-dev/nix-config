@@ -25,22 +25,22 @@
     };
     "lazygit" = {
       name = "Lazygit";
-      exec = "kitty -1 --app-id lazygit lazygit";
+      exec = "foot --app-id lazygit lazygit";
       icon = "git";
     };
     "bluetui" = {
       name = "Bluetui (bluetooth settings)";
-      exec = "kitty -1 --app-id bluetui bluetui";
+      exec = "foot --app-id bluetui bluetui";
       icon = "preferences-bluetooth";
     };
     "impala" = {
       name = "Impala (wifi settings)";
-      exec = "kitty -1 --app-id impala impala";
+      exec = "foot --app-id impala impala";
       icon = "nm-device-wireless";
     };
     "opencode" = {
       name = "OpenCode";
-      exec = "kitty -1 --app-id opencode opencode";
+      exec = "foot --app-id opencode opencode";
       icon = builtins.fetchurl {
         url = "https://opencode.ai/favicon.svg";
         sha256 = "sha256-4pu+MzgK0cGtqRNLUvIp0w6XdtYEgVEsnYHyu2833vk=";

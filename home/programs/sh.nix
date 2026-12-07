@@ -2,7 +2,7 @@
   home = {
     sessionVariables = {
       EDITOR = "nvim";
-      TERMINAL = "kitty -1";
+      TERMINAL = "foot";
       PAGER = "nvim +Man!";
     };
 
