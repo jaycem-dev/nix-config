@@ -13,6 +13,20 @@ let
       hash = "sha256-dkc+sCOuJoXOQgCx8lzviqYG071OKAjRsWe5cBRF8pg=";
     };
   };
+  # TODO: drop once Neovim supports OSC 7577 upstream; also remove the
+  # vim.g.osc7577 setting in initLua below.
+  # https://github.com/neovim/neovim/issues/42995
+  # not in nixpkgs yet
+  nvim-osc7577 = pkgs.vimUtils.buildVimPlugin {
+    name = "nvim-osc7577";
+    nvimRequireCheck = "osc7577";
+    src = pkgs.fetchFromGitHub {
+      owner = "jeffrom";
+      repo = "nvim-osc7577";
+      rev = "fed5752f1249723f73495e7fc36ae6feff011002";
+      hash = "sha256-MDeYcc+/dZai8I1fmfPH7/2V6NqbQKvxvcW7CzSwieU=";
+    };
+  };
 in
 {
   programs.neovim = {
@@ -30,12 +44,14 @@ in
       friendly-snippets
       fzf-lua
       mini-ai
+      mini-diff
       mini-icons
       mini-pairs
       mini-surround
       neogit
       nvim-colorizer-lua
       nvim-lspconfig
+      nvim-osc7577
       nvim-treesitter.withAllGrammars
       oil-nvim
       org-nvim
@@ -50,6 +66,13 @@ in
     ];
 
     initLua = ''
+      -- nvim-osc7577: report the resume command, otherwise it uses /nix/store.
+      -- Keep session files in the global state directory, not per project. This
+      -- path must match the `resume.trust.nvim` rule in the Rex config.
+      vim.g.osc7577 = {
+        cmd = "nvim",
+        dir = "${config.xdg.stateHome}/nvim/osc7577",
+      }
       vim.opt.winborder = "${border}"
       vim.opt.pumborder = "${border}"
       ${builtins.readFile ./lua/main.lua}
