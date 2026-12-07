@@ -8,17 +8,33 @@ local function basename(path)
     return path:match("([^/]+)/*$")
 end
 
-local function project_dirs()
-    local dirs = {}
+local rank = { current = 1, open = 2 }
+
+local function project_items(by_label, current)
+    local items = {}
     for _, root in ipairs(search_dirs) do
         local result = rex.exec({ "fd", "--type", "d", "--max-depth", "1", "--follow", ".", root }, { timeout = 5 })
-        if result and result.ok then
-            for line in result.stdout:gmatch("[^\n]+") do
-                dirs[#dirs + 1] = line
-            end
+        local paths = (result and result.ok and result.stdout) or ""
+        for path in paths:gmatch("[^\n]+") do
+            local name = basename(path)
+            items[#items + 1] = {
+                id = path,
+                title = name,
+                icon = "folder",
+                detail = (name == current and "current") or (by_label[name] and "open"),
+            }
         end
     end
-    return dirs
+
+    table.sort(items, function(a, b)
+        local a_rank = rank[a.detail] or 3
+        local b_rank = rank[b.detail] or 3
+        if a_rank ~= b_rank then
+            return a_rank < b_rank
+        end
+        return a.title:lower() < b.title:lower()
+    end)
+    return items
 end
 
 local function session_info(current_id)
@@ -41,8 +57,9 @@ local function session_info(current_id)
 end
 
 local function show_session(ctx, session_id)
+    local args = { session_id = session_id }
     if ctx.origin == "key" or ctx.origin == "palette" then
-        rex.client.queue("session.select", { session_id = session_id })
+        rex.client.queue("session.select", args)
         return
     end
 
@@ -64,9 +81,7 @@ local function show_session(ctx, session_id)
                 local_clients[#local_clients + 1] = client
             end
         end
-        if #local_clients > 0 then
-            clients = local_clients
-        end
+        clients = (#local_clients > 0 and local_clients) or clients
     end
 
     local last_err
@@ -74,7 +89,7 @@ local function show_session(ctx, session_id)
         local _, err = rex.call("client.perform", {
             client_id = client.client_id,
             action = "session.select",
-            args = { session_id = session_id },
+            args = args,
             origin = ctx.origin,
         })
         if err == nil then
@@ -85,7 +100,24 @@ local function show_session(ctx, session_id)
     error(last_err or "no Rex app could show the session", 0)
 end
 
-local rank = { current = 1, open = 2 }
+local function create_session(name, path)
+    local created, err = rex.call("session.create", {
+        label = name,
+        initial_windows = {
+            {
+                window_label = "terminal",
+                layout = rex.layout.block({
+                    flavor = "com.superlogical.terminal.shell",
+                    options = { cwd = path },
+                }),
+            },
+        },
+    })
+    if created == nil then
+        error(err, 0)
+    end
+    return created.session_id
+end
 
 rex.action({
     name = "sessionizer",
@@ -94,62 +126,24 @@ rex.action({
     category = "Session",
     run = function(ctx)
         local by_label, current = session_info(ctx.session_id)
-        local items = {}
-
-        for _, path in ipairs(project_dirs()) do
-            local name = basename(path)
-            items[#items + 1] = {
-                id = path,
-                title = name,
-                icon = "folder",
-                detail = (name == current and "current") or (by_label[name] and "open"),
-            }
-        end
-
-        table.sort(items, function(a, b)
-            local a_rank = rank[a.detail] or 3
-            local b_rank = rank[b.detail] or 3
-            if a_rank ~= b_rank then
-                return a_rank < b_rank
-            end
-            return a.title:lower() < b.title:lower()
-        end)
+        local items = project_items(by_label, current)
 
         local answer, why, detail = rex.ui.pick({
             title = "Project",
             placeholder = #items > 0 and "Pick a project" or "No projects found",
             items = items,
         })
-        if answer == nil then
-            if why == "cancelled" or why == "timeout" then
-                return { cancelled = true }
-            end
-            error(detail or why or "pick failed", 0)
+        if answer ~= nil then
+            -- TODO: same-named dirs in different search_dirs share one session label.
+            local name = basename(answer)
+            local session_id = by_label[name] or create_session(name, answer)
+            show_session(ctx, session_id)
+            return { session_id = session_id, path = answer }
         end
 
-        -- TODO: same-named dirs in different search_dirs share one session label.
-        local name = basename(answer)
-        local session_id = by_label[name]
-        if not session_id then
-            local created, err = rex.call("session.create", {
-                label = name,
-                initial_windows = {
-                    {
-                        window_label = "terminal",
-                        layout = rex.layout.block({
-                            flavor = "com.superlogical.terminal.shell",
-                            options = { cwd = answer },
-                        }),
-                    },
-                },
-            })
-            if created == nil then
-                error(err, 0)
-            end
-            session_id = created.session_id
+        if why == "cancelled" or why == "timeout" then
+            return { cancelled = true }
         end
-
-        show_session(ctx, session_id)
-        return { session_id = session_id, path = answer }
+        error(detail or why or "pick failed", 0)
     end,
 })
