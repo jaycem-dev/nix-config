@@ -1,11 +1,18 @@
 local home = os.getenv("HOME")
+local home_prefix = home .. "/"
+local session_title_dir_length = 2
 local search_dirs = {
     home .. "/Projects",
     home .. "/Documents",
 }
 
-local function basename(path)
-    return path:match("([^/]+)/*$")
+local function session_label(path)
+    local components = {}
+    for component in path:gmatch("[^/]+") do
+        components[#components + 1] = component
+    end
+    local first = math.max(1, #components - session_title_dir_length + 1)
+    return table.concat(components, "/", first)
 end
 
 local rank = { current = 1, open = 2 }
@@ -16,12 +23,13 @@ local function project_items(by_label, current)
         local result = rex.exec({ "fd", "--type", "d", "--max-depth", "1", "--follow", ".", root }, { timeout = 5 })
         local paths = (result and result.ok and result.stdout) or ""
         for path in paths:gmatch("[^\n]+") do
-            local name = basename(path)
+            local label = session_label(path)
             items[#items + 1] = {
                 id = path,
-                title = name,
+                title = path:match("([^/]+)/*$"),
+                subtitle = path:sub(1, #home_prefix) == home_prefix and "~" .. path:sub(#home_prefix) or path,
                 icon = "folder",
-                detail = (name == current and "current") or (by_label[name] and "open"),
+                detail = (label == current and "current") or (by_label[label] and "open"),
             }
         end
     end
@@ -134,9 +142,8 @@ rex.action({
             items = items,
         })
         if answer ~= nil then
-            -- TODO: same-named dirs in different search_dirs share one session label.
-            local name = basename(answer)
-            local session_id = by_label[name] or create_session(name, answer)
+            local label = session_label(answer)
+            local session_id = by_label[label] or create_session(label, answer)
             show_session(ctx, session_id)
             return { session_id = session_id, path = answer }
         end
