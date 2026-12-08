@@ -38,6 +38,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 -- plugins installed on default.nix
 require("colorizer").setup()
 require("mini.pairs").setup()
+require("mini.diff").setup()
 require("mini.surround").setup()
 require("mini.ai").setup()
 require("mini.icons").setup()
