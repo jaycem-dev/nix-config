@@ -13,6 +13,7 @@
     yazi.enable = true;
     impala.enable = true;
     wiremix.enable = true;
+    devenv.enable = true;
 
     fzf = {
       enable = true;
