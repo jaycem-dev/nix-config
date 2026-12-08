@@ -6,7 +6,7 @@
     aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     stylix.url = "github:nix-community/stylix";
-    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
     rex-rune.url = "github:shuv1337/rex-rune/e085ae0580538bf872cf4ea18341acaa4405798c";
     # TODO: swap to nixpkgs once it ships Hex >= 3.5.0, the first release
     # with the Asahi Vulkan fix (rune#1052).
