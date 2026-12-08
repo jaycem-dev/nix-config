@@ -31,7 +31,6 @@ in
 
         start = [
           "workspaces"
-          "taskbar"
         ];
         center = [
           "notifications"
@@ -42,7 +41,6 @@ in
         ];
         end = [
           "privacy"
-          "tray"
           "network"
           "bluetooth"
           "volume"
@@ -68,7 +66,7 @@ in
         corner_radius_scale = radiusScale;
         launch_apps_as_systemd_services = true;
         polkit_agent = true;
-        panel.transparency_mode = "soft";
+        # panel.transparency_mode = "soft";
       };
 
       widget = {
@@ -79,13 +77,6 @@ in
         privacy.hide_inactive = true;
         workspaces.occupied_color = "surface_container_highest";
         clock.format = "%A %H:%M";
-
-        taskbar = {
-          inactive_opacity = 0.6;
-          only_active_workspace = true;
-          scale = 1.2;
-          capsule = true;
-        };
       };
     };
   };
