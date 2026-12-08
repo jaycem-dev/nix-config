@@ -5,31 +5,24 @@ local mod2 = mod .. "SHIFT+"
 
 hl.bind(mod2 .. "F", hl.dsp.window.fullscreen())
 hl.bind(mod .. "Q", hl.dsp.window.close())
-hl.bind(mod .. "F", function()
-    local win = hl.get_active_window()
-    if win then
-        hl.dispatch(
-            hl.dsp.layout(
-                "colresize " .. (win.layout.column.width == 1 and hl.get_config("scrolling.column_width") or 1)
-            )
-        )
-    end
-end, { desc = "Toggle between full width and default size (scrolling)" })
+hl.bind(mod .. "F", hl.dsp.window.fullscreen({ mode = 1 }), { desc = "Fullscreen (maximize)" })
 
-hl.bind(mod .. "r", hl.dsp.layout("colresize +conf"))
-hl.bind(mod2 .. "r", hl.dsp.layout("fit visible"))
-hl.bind(mod2 .. "left", hl.dsp.layout("swapcol l"))
-hl.bind(mod2 .. "right", hl.dsp.layout("swapcol r"))
-hl.bind(mod .. "c", hl.dsp.layout("center"))
-hl.bind(mod .. "comma", hl.dsp.layout("consume_or_expel prev"))
-hl.bind(mod .. "period", hl.dsp.layout("consume_or_expel next"))
-hl.bind(mod .. "left", hl.dsp.layout("focus l"))
-hl.bind(mod .. "right", hl.dsp.layout("focus r"))
+hl.bind(mod .. "r", hl.dsp.layout("mfact +0.05"))
+hl.bind(mod2 .. "r", hl.dsp.layout("mfact -0.05"))
+hl.bind(mod .. "c", hl.dsp.layout("orientationnext"), { desc = "Cycle layout next" })
+hl.bind(mod2 .. "c", hl.dsp.layout("orientationprev"), { desc = "Cycle layout prev" })
+hl.bind(mod .. "comma", hl.dsp.layout("addmaster"), { desc = "Add master" })
+hl.bind(mod .. "period", hl.dsp.layout("removemaster"), { desc = "Remove master" })
 
-hl.bind(mod .. "up", utils.focus_column_or_workspace("u"))
-hl.bind(mod .. "down", utils.focus_column_or_workspace("d"))
+hl.bind(mod .. "left", hl.dsp.focus({ direction = "left" }))
+hl.bind(mod .. "right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mod .. "up", hl.dsp.focus({ direction = "up" }))
+hl.bind(mod .. "down", hl.dsp.focus({ direction = "down" }))
+hl.bind(mod2 .. "left", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mod2 .. "right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mod2 .. "up", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mod2 .. "down", hl.dsp.window.move({ direction = "down" }))
+
 hl.bind(mod2 .. "g", hl.dsp.window.pin())
 hl.bind(mod2 .. "v", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. "v", function()

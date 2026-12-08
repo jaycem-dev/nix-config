@@ -2,7 +2,7 @@ local utils = require("lua.utils")
 
 -- pip
 do
-    local pip_width = 300
+    local pip_width = 400
     local pip_height = math.floor(pip_width * 9 / 16 + 0.5)
     local gaps = hl.get_config("general:gaps_out")
     local bar_height = 25

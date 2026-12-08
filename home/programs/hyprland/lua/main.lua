@@ -5,7 +5,7 @@ end)
 
 -- Speed up global animation and use vertical workspace transition
 hl.animation({ leaf = "global", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "default", style = "slidevert" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "default" })
 
 hl.monitor({ output = "eDP-1", mode = "preferred", scale = "1.67" })
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@72" })
@@ -35,18 +35,18 @@ hl.config({
     general = {
         gaps_out = 5,
         gaps_in = 2.5,
-        border_size = 3,
+        border_size = 4,
         allow_tearing = false,
-        layout = "scrolling",
+        layout = "master",
         no_focus_fallback = true,
         snap = { enabled = true, respect_gaps = true },
     },
 
     decoration = {
-        inactive_opacity = 0.9,
+        -- inactive_opacity = 0.9,
         shadow = { enabled = false },
         blur = {
-            enabled = true,
+            enabled = false,
             xray = true,
             size = 10,
             passes = 1,
@@ -59,12 +59,9 @@ hl.config({
         focus_on_activate = true,
     },
 
-    scrolling = {
-        fullscreen_on_one_column = true,
-        column_width = 0.5,
-        explicit_column_widths = "0.5, 0.7",
-        wrap_focus = false,
-        wrap_swapcol = false,
+    master = {
+        -- new_status = "master",
+        mfact = 0.55,
     },
 })
 
