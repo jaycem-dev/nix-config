@@ -2,6 +2,7 @@ local utils = require("lua.utils")
 
 local mod = "SUPER+"
 local mod2 = mod .. "SHIFT+"
+local mod3 = mod .. "CTRL+"
 
 hl.bind(mod2 .. "F", hl.dsp.window.fullscreen())
 hl.bind(mod .. "Q", hl.dsp.window.close())
@@ -22,6 +23,8 @@ hl.bind(mod2 .. "left", hl.dsp.window.move({ direction = "left" }))
 hl.bind(mod2 .. "right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mod2 .. "up", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mod2 .. "down", hl.dsp.window.move({ direction = "down" }))
+hl.bind(mod3 .. "left", hl.dsp.focus({ workspace = "-1" }))
+hl.bind(mod3 .. "right", hl.dsp.focus({ workspace = "+1" }))
 
 hl.bind(mod2 .. "g", hl.dsp.window.pin())
 hl.bind(mod2 .. "v", hl.dsp.window.float({ action = "toggle" }))
