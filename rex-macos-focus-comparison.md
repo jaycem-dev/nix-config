@@ -1,171 +1,81 @@
-# Instructions: compare official Rex macOS focus/select behavior vs Rex Rune (Linux)
+# Rex Rune: session select fails when no session is focused (remote host configured)
 
-## Goal
+## Summary
 
-Determine exactly which session-state variable differs between the official
-Rex macOS client and Rex Rune (Linux) when `session.select` fails or no-ops
-because no session is focused.
+On Rex Rune (Linux), closing the last local session while a remote host is
+configured can leave the client with **no focused session**. Creating a
+session and selecting it from the project picker then fails with
+`no session with that id, could not focus`.
 
-## Safety
+The official Rex client for macOS does not reproduce this. It maintains a
+client-wide selection across hosts: closing the last local session selects
+the first session on another host, and any session created while nothing is
+selected is attached and selected immediately. The failing state therefore
+only exists on Rune.
 
-- Do all destructive steps (closing sessions) only on throwaway sessions
-  created for this test, labelled e.g. `focus-probe-*`. Never close the
-  user's real sessions without explicit approval.
-- Record the session/window the user is focused in before testing, and
-  restore it afterwards if you changed focus.
-- Back up any config file you modify, and remove temporary debug actions
-  and reload the config when done.
-- If a `rex` skill is available in your environment, load it first and
-  follow its guidance for inspecting sessions/clients.
+## Environment
 
-## Linux baseline (already gathered from Rex Rune 0.16.5, Rex server 1.0.1, API 31)
+| | Official macOS client | Rex Rune (Linux) |
+|---|---|---|
+| Client | `Rex.app` 1.0.1-snapshot.2335, speaks API 0–34 | Rex Rune 0.16.5 |
+| Local server | 1.0.2-preview.2, API 37 | 1.0.1, API 31 |
+| Remote host | `desktop` (`ssh://desktop`), server 1.0.1, API 31 | configured remote host |
 
-- Unfocused state is reachable: close the focused session and Rune does
-  **not** auto-focus another; `client.inspect` reports
-  `focused_session_id = null`, `focused_window_id = null`.
-- Server `session.list` contains the target session (creation succeeds).
-- The target id is **missing** from the app client's attached
-  `session_ids` (from `client.list`) when it was just created server-side
-  in the unfocused state; it appears later, after being opened manually.
-- Queued `session.select` from a config action fails client-side with
-  approximately: `no session with that id, could not focus`.
-- Remote `client.perform session.select` is acknowledged with `err = nil`
-  but does not visibly focus the session and `focused_session_id` remains
-  null afterwards. Variants already tried on Rune: `window_id` added,
-  perform-level `session_id` added/removed, `block_id` context, origins
-  `key`/`cli`/`palette` — all ack, none focus. `session.refresh` and
-  `session.expand` are not offered remotely by Rune.
+## Actual results
 
-## Variables to collect at every stage
+| Variable | Official macOS (final run) | Rex Rune baseline |
+|---|---|---|
+| Focus after closing the last local session, remote host has sessions | First remote session becomes focused (non-null) | No session selected; `focused_session_id = null` |
+| Focus when every configured host has zero sessions | null; UI shows “No Sessions” | — |
+| First session created while nothing is focused | Attached and **auto-focused** immediately | Not auto-focused; `focused_session_id` stays null |
+| New session in the client’s `session_ids` after a server-side create | Present immediately | Missing until the session is opened manually |
+| Queued `session.select` while a remote session is focused | Succeeds; switches to the local session | — |
+| Queued `session.select` with no focused session | Unreachable while any session exists | Fails: `no session with that id, could not focus` |
+| Remote `client.perform session.select` | Valid id: succeeds. Nonexistent id: shows a failure toast but never replies (caller gets a 504) | Acks with `err = nil` but does not focus; focus fields stay null |
 
-Record these **before** and **after** each selection attempt:
+## Expected behavior
 
-1. Versions/connectivity:
-   - `rex whoami --json` — `rex_version`, `api_revision`, session/window/block ids.
-   - App client entry from `rex client ls --json` — `info.label`, `info.name`,
-     `info.version`, `info.platform`, `session_ids` (attached set).
-2. Client focus (`client.inspect` for the app client):
-   - `focused_session_id`, `focused_window_id` (and any `session_id`/`window_id` fields).
-3. Server truth:
-   - `rex ls --json` — target id present?
-   - Target `session.view` — `active_window_id`.
-4. Selection attempt result:
-   - Exact error string returned/raised, or `nil`.
-   - Actual visible focus in the UI afterwards (ask the user/screenshot —
-     do not rely only on inspect fields, which may lag local interaction).
-5. Action context, only obtainable by invoking a config action from the
-   palette/keybind in the unfocused state (see debug action below):
-   - `ctx.origin`, `ctx.session_id`, `ctx.block_id`, `ctx.client_id`.
+Selecting a session should focus it regardless of the client’s prior focus,
+or closing the last local session should select a remaining session on
+another configured host.
 
-## Procedure
+## Root cause / diverging variable
 
-### 0. Record versions and initial state
+**The diverging variable is the client-wide focused-session / selection
+invariant, not attach-on-create timing and not the picker’s item list.**
 
-Run the gathers above and note the starting focused session.
+- macOS keeps exactly one session selected whenever any session exists on
+  any configured host. Focus becomes null only when every host has zero
+  sessions, and then the first session that appears is selected at once.
+- Rune can keep a window open with sessions attached but no focused session
+  after the last local session closes. A newly created local session is not
+  selected automatically, so the picker’s queued `session.select` has no
+  focused origin to resolve against and fails with the error above.
 
-### 1. Focused baseline
+Attach-on-create is a secondary difference (macOS attaches new sessions
+immediately; Rune attaches them after they are opened), but it is not
+sufficient by itself: if a session were focused, the queued select would
+resolve even with a delayed attach.
 
-1. Create two throwaway sessions or use two existing sacrificial ones.
-2. Focus session A in the UI. Record variables.
-3. Perform `session.select` for session B (see variants below). Record
-   variables and ask/confirm the UI actually switched to B.
+## Additional findings
 
-### 2. Enter the unfocused state
+- macOS `client.inspect` exposes no `focused_session_id` or
+  `focused_window_id` fields at all; those fields in Rune are a Rune-specific
+  extension, so cross-client comparison of that variable is not possible.
+- The macOS client offers `session.refresh` and `session.expand` remotely;
+  Rune does not.
+- On macOS, `client.perform session.select` with a nonexistent id shows an
+  “Action failed” toast but never sends `client.reply`, so the caller sees a
+  504 timeout instead of the session-not-found error. The queued path reports
+  `SessionNotFoundOnServerError` correctly.
+- The app spans API 0–34 while the local server is API 37; the remote host is
+  API 31. The invariant was the same on the earlier 1.0.0/API 24 app, so this
+  is not an API-version artifact.
+- The empty project picker was a separate bug: the app starts the server with
+  a minimal `PATH`, so `rex.exec({ "fd", … })` could not find `fd`. Fixed by
+  passing an explicit `PATH`; it is unrelated to the focus failure.
 
-1. Focus session A again, then close session A (UI close or
-   `rex kill <session_id>` from a terminal — note which you used).
-2. **Immediately**, before clicking anything, record all variables.
-   Key questions: Is `focused_session_id` null, or auto-set to the first
-   remaining session? Is the surviving session in the client's
-   `session_ids`?
+## Evidence
 
-### 3. Create/select a target while unfocused
-
-1. Create a new throwaway session server-side (e.g.
-   `rex new focus-probe --window terminal --json` from a terminal, or the
-   equivalent API call). Record its id and whether it appears in the
-   client's `session_ids` *before* any selection attempt.
-2. Try selection variants in order, recording result + focus vars after
-   each. Stop when one focuses:
-   - `client.perform` action `session.select`, args `{session_id}` only.
-   - Plus perform-level `session_id`.
-   - Plus `window_id` (target view's `active_window_id`).
-   - Plus target `block_id` context.
-   - Try origins `cli`, `key`, `palette` for the perform.
-3. Try the queued path: invoke a minimal picker config action from the
-   palette (below) and record the **verbatim** error text/toast and any
-   matching line in the server log
-   (`~/.local/state/rex/servers/*/*.log`).
-
-### 4. Capture palette action context while unfocused
-
-Temporarily append this debug action to the user's Rex config
-(`init.lua` or a file it requires; back up first, `rex config reload`
-after, remove afterwards):
-
-```lua
-rex.action({
-    name = "focus_debug",
-    title = "Focus debug",
-    run = function(ctx)
-        local clients = rex.call("client.list", { kinds = { "app" } })
-        local c = clients.clients[1]
-        local ins = c and rex.call("client.inspect", { client_id = c.client_id })
-        rex.log("warn", rex.json.encode({
-            origin = ctx.origin,
-            ctx_session_id = ctx.session_id,
-            ctx_block_id = ctx.block_id,
-            ctx_client_id = ctx.client_id,
-            focused_session_id = ins and ins.client.focused_session_id,
-            focused_window_id = ins and ins.client.focused_window_id,
-            attached_session_ids = c and c.session_ids,
-        }))
-    end,
-})
-```
-
-While still unfocused, invoke "Focus debug" from the command palette,
-then read the `focus_debug`/`ctx_session_id` line from the server log.
-
-## Minimal picker (queued select repro)
-
-```lua
-rex.action({
-    name = "pick_session",
-    title = "Pick session",
-    run = function()
-        local list = rex.call("session.list")
-        local items = {}
-        for _, s in ipairs(list.sessions or {}) do
-            items[#items + 1] = { id = s.session_id, title = s.label }
-        end
-        local answer = rex.ui.pick({ title = "Session", items = items })
-        if answer then
-            rex.client.queue("session.select", { session_id = answer })
-        end
-    end,
-})
-```
-
-## How to interpret the comparison
-
-- **Mac auto-focuses first session on close** (`focused_session_id`
-  never null while sessions exist): the divergence is close behavior;
-  the Rune fix proposal is auto-focus first remaining session on close.
-- **Mac unfocused but select works, and new sessions appear in
-  `session_ids` immediately**: the divergence is attach-on-create/list
-  sync; Rune only attaches sessions after they're opened.
-- **Mac perform acks but inspect stays null, yet UI visibly focused**:
-  inspect focus fields are laggy/local-interaction-only on both
-  clients; trust the visual result, not the fields.
-- **Mac fails the same way**: it's shared client/protocol design, not
-  a Rune bug — report upstream with both datasets.
-
-## Report back
-
-A table: variables × (focused baseline, unfocused-before-select,
-unfocused-after-select) for macOS, next to the Linux baseline above,
-plus client/server versions, verbatim error strings, which variant (if
-any) focused the target, and a one-line conclusion naming the diverging
-variable. Clean up throwaway sessions and the debug action, and restore
-the user's original focus if you changed it.
+The full step-by-step writeups, measurements, and cleanup logs are in
+`rex-macos-focus-followups.md`.
