@@ -7,13 +7,6 @@ require("hosts")
 require("toggle_app")
 require("sessionizer")
 
--- Resume Neovim with the session saved by nvim-osc7577.
--- `-S` runs the file as a script, so only trust session files in its directory.
-rex.set("resume.trust.nvim", {
-    command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/osc7577") },
-    flags = { ["-S"] = { "drop", values = 1 } },
-})
-
 rex.bind("ctrl+shift+left", "client.tab.previous")
 rex.bind("ctrl+shift+right", "client.tab.next")
 rex.bind("ctrl+shift+up", "session.previous")

@@ -1,22 +1,11 @@
 {
   inputs,
   config,
-  pkgs,
   ...
 }:
 let
   skills = {
     caveman = "${inputs.caveman}/skills/caveman";
-  };
-
-  # OpenCode does not report its session to the terminal yet, so Rex cannot
-  # resume it. This plugin implements the program side of OSC 7577.
-  # TODO: remove when https://github.com/anomalyco/opencode/pull/66586 lands.
-  opencodeOsc7577 = pkgs.fetchFromGitHub {
-    owner = "oriori1703";
-    repo = "opencode-osc7577";
-    rev = "eb9d782983dce1c12092ad17e640bc05c6632b41";
-    hash = "sha256-shWQIW0iR2uS2y9snyE+caCInc+mozo5ETsGwEUBSfs=";
   };
 in
 {
@@ -72,7 +61,6 @@ in
         attention.notifications = true;
       };
       settings = {
-        plugins = [ "${opencodeOsc7577}" ];
         permission = {
           external_directory = {
             "/nix/store/**" = "allow";
