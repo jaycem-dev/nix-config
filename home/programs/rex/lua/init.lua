@@ -1,3 +1,8 @@
+-- Shared by sessionizer (creates the window) and toggle_app (finds
+-- the marker block): label of the window whose first block carries
+-- the sessionizer project-root marker.
+SESSIONIZER_TERMINAL_WINDOW = "terminal"
+
 require("hosts")
 require("toggle_app")
 require("sessionizer")

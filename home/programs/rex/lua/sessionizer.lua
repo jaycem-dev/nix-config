@@ -53,20 +53,27 @@ local function session_info(current_id)
 
     local by_label = {}
     local current_label
+    local origin_exists = false
     for _, session in ipairs(list.sessions or {}) do
         if session.label then
             by_label[session.label] = session.session_id
         end
         if session.session_id == current_id then
             current_label = session.label
+            origin_exists = true
         end
     end
-    return by_label, current_label
+    return by_label, current_label, origin_exists
 end
 
-local function show_session(ctx, session_id)
+local function show_session(ctx, session_id, has_origin_session)
     local args = { session_id = session_id }
-    if ctx.origin == "key" or ctx.origin == "palette" then
+
+    -- Locally queued select is what actually switches the client's
+    -- workspace, but it needs a focused, still-existing origin
+    -- session to resolve against. Without one it fails lookup
+    -- client-side; perform below is then a silent no-op at worst.
+    if (ctx.origin == "key" or ctx.origin == "palette") and has_origin_session then
         rex.client.queue("session.select", args)
         return
     end
@@ -92,10 +99,10 @@ local function show_session(ctx, session_id)
         clients = (#local_clients > 0 and local_clients) or clients
     end
 
-    local last_err
     for _, client in ipairs(clients) do
         local _, err = rex.call("client.perform", {
             client_id = client.client_id,
+            session_id = session_id,
             action = "session.select",
             args = args,
             origin = ctx.origin,
@@ -103,9 +110,7 @@ local function show_session(ctx, session_id)
         if err == nil then
             return
         end
-        last_err = err
     end
-    error(last_err or "no Rex app could show the session", 0)
 end
 
 local function create_session(name, path)
@@ -113,9 +118,10 @@ local function create_session(name, path)
         label = name,
         initial_windows = {
             {
-                window_label = "terminal",
+                window_label = SESSIONIZER_TERMINAL_WINDOW,
                 layout = rex.layout.block({
                     flavor = "com.superlogical.terminal.shell",
+                    label = path,
                     options = { cwd = path },
                 }),
             },
@@ -133,7 +139,7 @@ rex.action({
     description = "Pick a project directory and switch to its Rex session.",
     category = "Session",
     run = function(ctx)
-        local by_label, current = session_info(ctx.session_id)
+        local by_label, current, has_origin_session = session_info(ctx.session_id)
         local items = project_items(by_label, current)
 
         local answer, why, detail = rex.ui.pick({
@@ -144,7 +150,7 @@ rex.action({
         if answer ~= nil then
             local label = session_label(answer)
             local session_id = by_label[label] or create_session(label, answer)
-            show_session(ctx, session_id)
+            show_session(ctx, session_id, has_origin_session)
             return { session_id = session_id, path = answer }
         end
 
