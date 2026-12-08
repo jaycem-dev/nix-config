@@ -58,7 +58,7 @@ local function session_info(current_id)
         if session.label then
             by_label[session.label] = session.session_id
         end
-        if session.session_id == current_id then
+        if current_id ~= nil and session.session_id == current_id then
             current_label = session.label
             origin_exists = true
         end
@@ -66,51 +66,70 @@ local function session_info(current_id)
     return by_label, current_label, origin_exists
 end
 
+-- The picker does not need a focused session. When there is no origin,
+-- select through whichever app clients this server has, preferring the one
+-- that still hosts the origin session if there is one.
+local function app_clients(origin_session_id)
+    local listed, err = rex.call("client.list", { kinds = { "app" } })
+    if listed == nil then
+        return nil, err
+    end
+
+    local preferred, others = {}, {}
+    for _, client in ipairs(listed.clients or {}) do
+        if client.connection_state == "connected" then
+            local attached = false
+            if origin_session_id ~= nil then
+                for _, id in ipairs(client.session_ids or {}) do
+                    if id == origin_session_id then
+                        attached = true
+                        break
+                    end
+                end
+            end
+            if attached then
+                preferred[#preferred + 1] = client
+            else
+                others[#others + 1] = client
+            end
+        end
+    end
+    for _, client in ipairs(others) do
+        preferred[#preferred + 1] = client
+    end
+    return preferred
+end
+
 local function show_session(ctx, session_id, has_origin_session)
     local args = { session_id = session_id }
 
-    -- Locally queued select is what actually switches the client's
-    -- workspace, but it needs a focused, still-existing origin
-    -- session to resolve against. Without one it fails lookup
-    -- client-side; perform below is then a silent no-op at worst.
+    -- A queued select resolves against the focused origin session, so it
+    -- only works when that session still exists. Otherwise select through
+    -- the app client directly, which also works with no session focused.
     if (ctx.origin == "key" or ctx.origin == "palette") and has_origin_session then
         rex.client.queue("session.select", args)
-        return
+        return true
     end
 
-    local apps = rex.call("client.list", { kinds = { "app" }, session_id = ctx.session_id })
-    if apps == nil or #(apps.clients or {}) == 0 then
-        apps = rex.call("client.list", { kinds = { "app" } })
-    end
-
-    local clients = apps and apps.clients or {}
-    local host = os.getenv("HOSTNAME")
-    if not host or host == "" then
-        local r = rex.exec({ "hostname" })
-        host = r and r.ok and r.stdout:gsub("%s+$", "")
-    end
-    if host and host ~= "" then
-        local local_clients = {}
-        for _, client in ipairs(clients) do
-            if client.info and client.info.label == host then
-                local_clients[#local_clients + 1] = client
-            end
-        end
-        clients = (#local_clients > 0 and local_clients) or clients
+    local clients, err = app_clients(ctx.session_id)
+    if clients == nil then
+        error(err, 0)
     end
 
     for _, client in ipairs(clients) do
-        local _, err = rex.call("client.perform", {
+        local _, perr = rex.call("client.perform", {
             client_id = client.client_id,
             session_id = session_id,
             action = "session.select",
             args = args,
             origin = ctx.origin,
         })
-        if err == nil then
-            return
+        if perr == nil then
+            return true
         end
     end
+
+    return false
 end
 
 local function create_session(name, path)
