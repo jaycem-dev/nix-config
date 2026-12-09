@@ -10,8 +10,7 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "default
 hl.monitor({ output = "eDP-1", mode = "preferred", scale = "1.67" })
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@72" })
 
-hl.gesture({ fingers = 3, direction = "vertical", action = "workspace" })
-hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.config({
     animations = { enabled = true },
