@@ -538,11 +538,11 @@
         "zig": "zig"
       },
       "locked": {
-        "lastModified": 1796773260,
-        "narHash": "sha256-0QdYsQBhg7klVJI80Ye3vfK1uCnUG004hQIYk4wumLU=",
+        "lastModified": 1796915419,
+        "narHash": "sha256-jD2iw8EwNh07JfOaQidOXD1+r0WAVZowScMU3EBWEi0=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "e09f69eb9b84042e6bd3049e0717a037fe32993c",
+        "rev": "49f81f994a491d3d5d79f302de19b87d1bc564c6",
         "type": "github"
       },
       "original": {
