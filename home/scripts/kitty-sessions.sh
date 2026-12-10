@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 dir=$(realpath -m "${KITTY_SESSIONS_DIR:-$HOME/Projects}")
-extra_dirs=("$HOME" "$HOME/Pictures" "$HOME/Documents" "$HOME/Music" "$HOME/Videos")
+extra_dirs=("$dir" "$HOME" "$HOME/Documents")
 CACHE_DIR="${KITTY_SESSIONS_CACHE:-$HOME/.cache/kitty-sessions}"
 SOCKET="${KITTY_SESSIONS_SOCKET:-unix:@sessions}"
 
@@ -71,14 +71,13 @@ open_app() {
 }
 
 pick_and_open() {
-  local selection path session label display_path row active_session path_fd
+  local selection path session label display_path active_session path_fd
   local -a active_rows=() inactive_rows=() active_sessions=()
-  local -A active=() known=()
+  local -A active=() known=() seen_paths=()
 
   # Start directory discovery while Kitty reports its active sessions.
   exec {path_fd}< <(
-    fd -t d . "$dir" --max-depth 1 --format '{}'
-    printf '%s\n' "${extra_dirs[@]}"
+    fd -t d --max-depth 1 --format '{}' . "${extra_dirs[@]}"
   ) || return 1
   mapfile -t active_sessions < <(
     kitten_at ls --match-tab 'session:.*' 2>/dev/null |
@@ -89,26 +88,27 @@ pick_and_open() {
   done
 
   while IFS= read -r -u "$path_fd" path || [[ -n $path ]]; do
+    [[ -z $path || ${seen_paths[$path]+yes} ]] && continue
+    seen_paths["$path"]=1
     label=${path##*/}
     session_key "$path" session
     known["$session"]=1
     display_path=$path
-    if [[ $path == "$HOME" || $path == "$HOME/"* ]]; then
+    if [[ $path == "$HOME/"* ]]; then
       display_path=\~${path#"$HOME"}
     fi
-    [[ $path == "$HOME" ]] && label='home'
-    row="$path"$'\t'"$label ($display_path)"
+    label="$label ($display_path)"
     if [[ ${active[$session]+yes} ]]; then
-      active_rows+=("$row  󰧞")
+      active_rows+=("$path"$'\t'"󰧞 $label")
     else
-      inactive_rows+=("$row")
+      inactive_rows+=("$path"$'\t'"$label")
     fi
   done
   exec {path_fd}<&-
   for active_session in "${active_sessions[@]}"; do
     [[ ${known[$active_session]+yes} ]] && continue
     known["$active_session"]=1
-    active_rows+=("@session:$active_session"$'\t'"$active_session  󰧞")
+    active_rows+=("@session:$active_session"$'\t'"󰧞 $active_session")
   done
 
   selection=$(printf '%s\n' "${active_rows[@]}" "${inactive_rows[@]}" |
