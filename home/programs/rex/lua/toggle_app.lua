@@ -14,19 +14,14 @@ local function terminal_cwd(window, block_id)
     end
 end
 
--- The sessionizer stores the project root on the first block in its terminal window.
-local function project_root(view)
-    local wanted = SESSIONIZER_TERMINAL_WINDOW
-    for _, window in ipairs(view.windows or {}) do
-        if wanted and window.label == wanted then
-            local layer = window.layers and window.layers[1]
-            local block = layer and layer.blocks and layer.blocks[1]
-            local label = block and block.label
-            if label and label:sub(1, 1) == "/" then
-                return label
-            end
-            return
-        end
+local function git_root(cwd)
+    if not cwd or cwd == "" then
+        return
+    end
+
+    local result = rex.exec({ "git", "-C", cwd, "rev-parse", "--show-toplevel" }, { timeout = 5 })
+    if result and result.ok then
+        return (result.stdout:gsub("\n$", ""))
     end
 end
 
@@ -56,7 +51,8 @@ local function toggle_app(ctx, args)
         end
     end
 
-    local candidate = project_root(view) or terminal_cwd(active_window, ctx.block_id)
+    local cwd = terminal_cwd(active_window, ctx.block_id)
+    local candidate = git_root(cwd) or cwd
     local command = { app }
     -- if there's a devenv.nix in the current directory, run the app in a devenv shell
     if candidate and candidate ~= "" then

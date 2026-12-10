@@ -140,7 +140,6 @@ local function create_session(name, path)
                 window_label = SESSIONIZER_TERMINAL_WINDOW,
                 layout = rex.layout.block({
                     flavor = "com.superlogical.terminal.shell",
-                    label = path,
                     options = { cwd = path },
                 }),
             },
