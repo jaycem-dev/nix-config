@@ -16,8 +16,10 @@
       name = "kitty-sessions";
       text = builtins.readFile ./kitty-sessions.sh;
       runtimeInputs = with pkgs; [
+        coreutils
         fd
         fzf
+        jq
         kitty
         libnotify
       ];

@@ -4,7 +4,6 @@ dir=$(realpath -m "${KITTY_SESSIONS_DIR:-$HOME/Projects}")
 extra_dirs=("$HOME" "$HOME/Pictures" "$HOME/Documents" "$HOME/Music" "$HOME/Videos")
 CACHE_DIR="${KITTY_SESSIONS_CACHE:-$HOME/.cache/kitty-sessions}"
 SOCKET="${KITTY_SESSIONS_SOCKET:-unix:@sessions}"
-self=$(readlink -f "$0")
 
 mkdir -p "$CACHE_DIR"
 
@@ -12,9 +11,18 @@ notify_error() { notify-send -u normal "Kitty Sessionizer" "Failed to open sessi
 kitten_at() { kitten @ --to "$SOCKET" "$@"; }
 running() { kitten_at ls &>/dev/null; }
 
+session_key() {
+  local path=$1 parent name
+  name=${path##*/}
+  parent=${path%/*}
+  parent=${parent##*/}
+  printf -v "$2" '%s_%s' "$parent" "$name"
+}
+
 open_session_file() {
   local file=$1
-  if running; then
+  local mode=${2:-auto}
+  if [[ $mode == auto ]] && running; then
     # goto_session focuses the session's tabs if it is already open,
     # otherwise loads them into the existing window.
     kitten_at action goto_session "$file"
@@ -26,9 +34,9 @@ open_session_file() {
 # Write the session file for the directory at $1 and open it: switch to its
 # tabs if the sessionizer is already running, otherwise start one with it.
 open_session() {
-  local name=${1##*/}
-  local file="$CACHE_DIR/${name//./_}"
-  local content
+  local session file content
+  session_key "$1" session
+  file="$CACHE_DIR/$session"
 
   mkdir -p "$1" || return 1
 
@@ -41,7 +49,7 @@ open_session() {
     printf '%s\n' "$content" >"$file" || return 1
   fi
 
-  open_session_file "$file"
+  open_session_file "$file" "${2:-auto}"
 }
 
 open_app() {
@@ -49,7 +57,7 @@ open_app() {
   shift
 
   if ! running; then
-    open_session "$HOME" || return 1
+    open_session "$HOME" start || return 1
     # wait for kitty to spawn before trying to use socket
     for _ in {1..50}; do
       running && break
@@ -63,36 +71,42 @@ open_app() {
 }
 
 pick_and_open() {
-  local selection path session label active_session
-  local -a paths active_rows=() inactive_rows=() active_sessions=()
+  local selection path session label display_path row active_session path_fd
+  local -a active_rows=() inactive_rows=() active_sessions=()
   local -A active=() known=()
 
-  mapfile -t active_sessions < <(
-    kitten_at ls --match-tab 'session:.*' 2>/dev/null |
-      jq -r '.. | objects | .session_name? // empty'
-  )
-  for active_session in "${active_sessions[@]}"; do
-    [[ -n $active_session ]] && active["$active_session"]=1
-  done
-
-  mapfile -t paths < <(
+  # Start directory discovery while Kitty reports its active sessions.
+  exec {path_fd}< <(
     fd -t d . "$dir" --max-depth 1 --format '{}'
     printf '%s\n' "${extra_dirs[@]}"
+  ) || return 1
+  mapfile -t active_sessions < <(
+    kitten_at ls --match-tab 'session:.*' 2>/dev/null |
+      jq -r '.[].tabs[].windows[].session_name | strings | select(length > 0)'
   )
-  for path in "${paths[@]}"; do
-    session=${path##*/}
-    session=${session//./_}
-    known["$session"]=1
+  for active_session in "${active_sessions[@]}"; do
+    active["$active_session"]=1
+  done
+
+  while IFS= read -r -u "$path_fd" path || [[ -n $path ]]; do
     label=${path##*/}
+    session_key "$path" session
+    known["$session"]=1
+    display_path=$path
+    if [[ $path == "$HOME" || $path == "$HOME/"* ]]; then
+      display_path=\~${path#"$HOME"}
+    fi
     [[ $path == "$HOME" ]] && label='home'
+    row="$path"$'\t'"$label ($display_path)"
     if [[ ${active[$session]+yes} ]]; then
-      active_rows+=("$path"$'\t'"$label  󰧞")
+      active_rows+=("$row  󰧞")
     else
-      inactive_rows+=("$path"$'\t'"$label")
+      inactive_rows+=("$row")
     fi
   done
+  exec {path_fd}<&-
   for active_session in "${active_sessions[@]}"; do
-    [[ -z $active_session || ${known[$active_session]+yes} ]] && continue
+    [[ ${known[$active_session]+yes} ]] && continue
     known["$active_session"]=1
     active_rows+=("@session:$active_session"$'\t'"$active_session  󰧞")
   done
@@ -110,6 +124,23 @@ pick_and_open() {
   open_session "$selection" || notify_error "${selection##*/}"
 }
 
+open_picker() {
+  if [[ -n ${KITTY_WINDOW_ID:-} ]]; then
+    pick_and_open
+    return
+  fi
+
+  local self
+  self=$(readlink -f "$0") || return 1
+  if running; then
+    # Overlays do not raise a backgrounded window, so focus it first.
+    kitten_at focus-window --match recent:0 || true
+    kitten_at launch --type=overlay --title "kitty-sessions" "$self"
+  else
+    kitty --detach --listen-on "$SOCKET" "$self"
+  fi
+}
+
 case "${1:-}" in
   --home)
     open_session "$HOME" || notify_error "home"
@@ -123,18 +154,7 @@ case "${1:-}" in
     open_app "$@" || notify_error "$1"
     ;;
   '')
-    if [[ -n ${KITTY_WINDOW_ID:-} ]]; then
-      pick_and_open
-    elif running; then
-      # Overlays do not raise a backgrounded window, so focus it first.
-      kitten_at focus-window --match recent:0 || true
-      # Overlay the picker on the current window. It exits after switching
-      # sessions, which closes the overlay.
-      kitten_at launch --type=overlay --title "kitty-sessions" "$self"
-    else
-      # No sessionizer yet: start one with the picker as its first window.
-      kitty --detach --listen-on "$SOCKET" "$self"
-    fi
+    open_picker
     ;;
   *)
     open_session "$dir/$1" || notify_error "$1"
