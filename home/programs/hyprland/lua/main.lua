@@ -18,9 +18,9 @@ hl.config({
     cursor = { inactive_timeout = 0.5, hide_on_key_press = true },
 
     input = {
-        kb_layout = "us,us",
-        kb_variant = "colemak_dh_iso,",
-        kb_options = "caps:escape,grp:alt_shift_toggle",
+        kb_layout = "us",
+        kb_variant = "colemak_dh_iso",
+        kb_options = "caps:escape",
         repeat_rate = 30,
         repeat_delay = 400,
         follow_mouse = 1,
@@ -60,7 +60,7 @@ hl.config({
 
     master = {
         -- new_status = "master",
-        mfact = 0.55,
+        mfact = 0.5,
     },
 })
 
