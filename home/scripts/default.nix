@@ -19,6 +19,7 @@
         coreutils
         fd
         fzf
+        git
         jq
         kitty
         libnotify

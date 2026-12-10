@@ -53,21 +53,24 @@ open_session() {
 }
 
 open_app() {
-  local app=$1
-  shift
+    local app=$1 cwd git_root
+    shift
 
-  if ! running; then
-    open_session "$HOME" start || return 1
-    # wait for kitty to spawn before trying to use socket
-    for _ in {1..50}; do
-      running && break
-      sleep 0.1
-    done
-  fi
+    if ! running; then
+        open_session "$HOME" start || return 1
+        # wait for kitty to spawn before trying to use socket
+        for _ in {1..50}; do
+            running && break
+            sleep 0.1
+        done
+    fi
 
-  kitten_at focus-window --match recent:0 || true
-  kitten_at launch --type=tab --cwd=current --tab-title "$app" \
-    --focus-existing=@title --add-to-session=. "$app" "$@"
+    kitten_at focus-window --match recent:0 || true
+    cwd=$(kitten_at ls --match recent:0 |
+        jq -r 'first(.[].tabs[].windows[].cwd // empty)') || cwd=
+    git_root=$([[ -n $cwd ]] && git -C "$cwd" rev-parse --show-toplevel 2>/dev/null) || git_root=
+    kitten_at launch --type=tab --cwd="${git_root:-current}" --tab-title "$app" \
+        --focus-existing=@title --add-to-session=. "$app" "$@"
 }
 
 pick_and_open() {
