@@ -1,6 +1,29 @@
 { pkgs, ... }: {
   home.packages = [
     (pkgs.writeShellApplication {
+      name = "herdr-cli";
+      text = builtins.readFile ./herdr-cli.sh;
+      runtimeInputs = with pkgs; [
+        coreutils
+        jq
+        util-linux
+        herdr-core
+        herdr-desktop
+      ];
+    })
+
+    (pkgs.writeShellApplication {
+      name = "kitty-sessions";
+      text = builtins.readFile ./kitty-sessions.sh;
+      runtimeInputs = with pkgs; [
+        fd
+        fzf
+        kitty
+        libnotify
+      ];
+    })
+
+    (pkgs.writeShellApplication {
       name = "steam-exes";
       text = builtins.readFile ./steam-exes.sh;
       runtimeInputs = with pkgs; [
