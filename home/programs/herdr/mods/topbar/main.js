@@ -1,6 +1,6 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { spaces, panes, agents, run, theme, window, layout, settings } from "herdr";
+import { spaces, panes, run, theme, window, layout, settings } from "herdr";
 
 function find(node, id) {
     if (node?.id === id) return node;
@@ -51,7 +51,7 @@ export default class Topbar extends View {
                     }),
                 )
                 .border(1)
-                .border_color(c.active ? t.border : t.border)
+                .border_color(t.border)
                 .bg(c.active ? t.raised : t.canvas)
                 .text_color(c.active ? t.foreground : t.muted)
                 .hover((s) => s.bg(t.hover))
@@ -89,19 +89,6 @@ export default class Topbar extends View {
                           (sidebar?.hidden ? 0 : (sidebar?.size?.px ?? 0)),
                   )
                 : 10;
-
-        const list = agents();
-        const needs = list.filter((a) => a.status === "blocked").length;
-        const statusLabel = (id, icon, text) =>
-            h_flex()
-                .id(id)
-                .gap(6)
-                .items_center()
-                .flex_none()
-                .text_size(11.8)
-                .text_color(t.muted)
-                .child(svg(`mods/workspace-chrome/${icon}.svg`).size(13))
-                .child(div().max_w(160).truncate().child(text));
 
         return h_flex()
             .size_full()
@@ -145,37 +132,6 @@ export default class Topbar extends View {
                         }
                     })
                     .children(shown.map(item)),
-            )
-            .child(
-                h_flex()
-                    .id("workspace-status")
-                    .gap(12)
-                    .items_center()
-                    .flex_none()
-                    .child(
-                        statusLabel(
-                            "status-machine",
-                            space?.machine ? "server" : "monitor",
-                            space?.machine ?? "This computer",
-                        ),
-                    )
-                    .when(Boolean(space?.branch), (el) =>
-                        el.child(statusLabel("status-branch", "branch", space.branch)),
-                    )
-                    .child(
-                        h_flex()
-                            .id("status-agents")
-                            .gap(6)
-                            .items_center()
-                            .flex_none()
-                            .text_size(11.8)
-                            .text_color(t.muted)
-                            .child(div().size(6).rounded(radius).bg(t.dim))
-                            .child(`${list.length} agents`)
-                            .when(needs > 0, (el) =>
-                                el.child(div().text_color(t.blocked).child(`· ${needs} needs you`)),
-                            ),
-                    ),
             );
     }
 }

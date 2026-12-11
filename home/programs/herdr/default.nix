@@ -24,6 +24,15 @@ in
   xdg.configFile."herdr-app/mods/topbar".source =
     config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/topbar";
 
+  xdg.configFile."herdr-app/mods/minimal-spaces".source =
+    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/minimal-spaces";
+
+  xdg.configFile."herdr-app/mods/minimal-agents".source =
+    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/minimal-agents";
+
+  xdg.configFile."herdr-app/mods/minimal-pane".source =
+    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/minimal-pane";
+
   # Start herdr-core in the background so terminals/agents persist without
   # opening the Herdr app. `herdr-core serve` is the foreground daemon command.
   systemd.user.services.herdr-core = {
