@@ -7,8 +7,10 @@ vim.keymap.set("n", "<leader>u", require("undotree").open, { desc = "Toggle undo
 
 map("t", "<esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlights" })
-map("n", "<leader>l", "<cmd>buffer #<cr>", { desc = "Last buffer" })
--- map("n", "<C-c>", "<cmd>bwipeout<cr>", { desc = "Close current buffer" })
+
+-- buffers
+map("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Delete current buffer" })
+map("n", "<leader>bl", "<cmd>buffer #<cr>", { desc = "Last buffer" })
 
 -- clipboard and registers
 map("v", "<leader>y", '"+y', { desc = "Yank to system clipboard" })

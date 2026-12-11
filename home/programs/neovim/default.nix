@@ -25,7 +25,7 @@ in
       blink-cmp
       conform-nvim
       copilot-vim
-      diffview-nvim
+      codediff-nvim
       flash-nvim
       friendly-snippets
       fzf-lua

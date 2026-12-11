@@ -13,8 +13,9 @@ fzf.setup({
 map("n", "<leader>gb", fzf.git_branches, { desc = "Git branches" })
 map("n", "<leader>gc", fzf.git_commits, { desc = "Git commits" })
 
--- files & buffers
-map("n", "<leader>fb", fzf.buffers, { desc = "Buffers" })
+-- buffers
+map("n", "<leader>bb", fzf.buffers, { desc = "Buffers" })
+
 map("n", "<leader>ff", fzf.files, { desc = "Files" })
 
 -- search
@@ -26,14 +27,15 @@ map("n", "<leader><space>", fzf.resume, { desc = "Resume last picker" })
 map("n", "<leader>fo", fzf.oldfiles, { desc = "Old files" })
 
 -- LSP
-map("n", "<leader>fa", fzf.lsp_code_actions, { desc = "Code actions" })
-map("n", "<leader>fr", fzf.lsp_references, { desc = "LSP references" })
-map("n", "<leader>fi", fzf.lsp_implementations, { desc = "LSP implementations" })
-map("n", "<leader>ft", fzf.lsp_typedefs, { desc = "LSP Type definition" })
-map("n", "<leader>fD", fzf.diagnostics_workspace, { desc = "LSP workspace diagnostics" })
-map("n", "<leader>fd", fzf.diagnostics_document, { desc = "LSP diagnostics" })
-map("n", "<leader>fs", fzf.lsp_document_symbols, { desc = "LSP symbols" })
-map("n", "<leader>fS", fzf.lsp_workspace_symbols, { desc = "LSP workspace symbols" })
+map("n", "<leader>ca", fzf.lsp_code_actions, { desc = "Code actions" })
+map("n", "<leader>cr", fzf.lsp_references, { desc = "LSP references" })
+map("n", "<leader>ci", fzf.lsp_implementations, { desc = "LSP implementations" })
+map("n", "<leader>ct", fzf.lsp_typedefs, { desc = "LSP Type definition" })
+map("n", "<leader>ss", fzf.lsp_document_symbols, { desc = "LSP symbols" })
+map("n", "<leader>sS", fzf.lsp_workspace_symbols, { desc = "LSP workspace symbols" })
+
+map("n", "<leader>cD", fzf.diagnostics_workspace, { desc = "LSP workspace diagnostics" })
+map("n", "<leader>cd", fzf.diagnostics_document, { desc = "LSP diagnostics" })
 
 -- neovim
 map("n", "<leader>fm", fzf.marks, { desc = "Marks" })
