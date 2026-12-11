@@ -55,6 +55,10 @@ Row {
             text: modelData.name.replace(/^special:/, "")
             palette.windowText: active ? workspaces.accent : workspaces.palette.windowText
 
+            HoverHandler {
+                cursorShape: Qt.PointingHandCursor
+            }
+
             TapHandler {
                 acceptedButtons: Qt.LeftButton
                 onTapped: workspace.modelData.activate()
