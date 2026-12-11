@@ -27,6 +27,17 @@ Row {
         }
     }
 
+    WheelHandler {
+        target: null
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+
+        onWheel: event => {
+            const delta = event.angleDelta.y;
+            if (delta !== 0)
+                Hyprland.dispatch(`hl.dsp.focus({ workspace = "${delta > 0 ? "m-1" : "m+1"}" })`);
+        }
+    }
+
     Repeater {
         model: ScriptModel {
             values: [...Hyprland.workspaces.values].sort((a, b) => {
