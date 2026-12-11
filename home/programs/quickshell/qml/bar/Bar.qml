@@ -6,8 +6,6 @@ PanelWindow {
     id: bar
 
     required property QtObject theme
-    property font defaultFont
-    readonly property color accent: theme?.accent ?? contentItem.palette.windowText
 
     anchors {
         top: true
@@ -15,34 +13,37 @@ PanelWindow {
         right: true
     }
 
-    implicitHeight: 25
-    visible: bar.theme !== null
-    color: bar.theme?.background ?? "transparent"
+    implicitHeight: 26
+    color: bar.theme.background
+    contentItem.palette.windowText: bar.theme.foreground
 
     Control {
         id: content
 
         anchors.fill: bar.contentItem
-        font.family: bar.theme?.sansSerifFont ?? bar.defaultFont.family
-        font.pointSize: bar.theme?.desktopFontSize ?? bar.defaultFont.pointSize
+        font.family: "monospace"
+        font.bold: true
+        font.pointSize: 10
 
         Workspaces {
             anchors.left: content.left
             anchors.leftMargin: 8
             anchors.verticalCenter: content.verticalCenter
-            accent: bar.accent
+            accent: bar.theme.accent
         }
 
         DateTime {
             id: dateTime
 
             anchors.centerIn: content
-            accent: bar.accent
+            accent: bar.theme.accent
         }
 
         SystemControls {
             id: systemControls
 
+            batteryWarningColor: bar.theme.error
+            mutedColor: bar.theme.muted
             anchors.right: content.right
             anchors.rightMargin: 8
             anchors.verticalCenter: content.verticalCenter
@@ -53,7 +54,7 @@ PanelWindow {
         screen: bar.screen
         barContent: content
         targets: [dateTime, ...systemControls.hoverTargets]
-        background: bar.theme?.surface ?? bar.color
-        borderRadius: bar.theme?.borderRadius ?? 0
+        background: bar.theme.surface
+        borderRadius: bar.theme.borderRadius
     }
 }
