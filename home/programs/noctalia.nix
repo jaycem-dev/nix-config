@@ -7,7 +7,7 @@ let
 in
 {
   programs.noctalia = {
-    enable = true;
+    enable = false;
     systemd.enable = true;
     settings = {
       brightness.enable_ddcutil = true;
