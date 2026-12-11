@@ -1,6 +1,7 @@
 {
   imports = [
     ./neovim
+    ./emacs
     ./hyprland
     ./stylix
     ./kitty
