@@ -75,8 +75,8 @@ in
       };
 
       monospace = {
-        package = pkgs.geist-font;
-        name = "Geist Mono";
+        package = pkgs.jetbrains-mono;
+        name = "JetBrains Mono";
       };
 
       emoji = {
