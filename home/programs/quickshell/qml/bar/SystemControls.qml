@@ -12,6 +12,8 @@ import Quickshell.Services.UPower
 RowLayout {
     id: controls
 
+    required property color batteryWarningColor
+    required property color mutedColor
     readonly property list<Item> hoverTargets: [network, bluetooth, volume, battery]
 
     spacing: 12
@@ -24,6 +26,7 @@ RowLayout {
         id: status
 
         required property string icon
+        property color iconColor: palette.windowText
         property string value: ""
         property string desktopEntryId: ""
         property Component hoverContent
@@ -32,6 +35,7 @@ RowLayout {
         spacing: 4
 
         Label {
+            color: status.iconColor
             font.family: "Symbols Nerd Font Mono"
             text: status.icon
         }
@@ -61,10 +65,11 @@ RowLayout {
         readonly property bool wifiEnabled: Networking.wifiEnabled && Networking.wifiHardwareEnabled
 
         desktopEntryId: "impala"
+        palette.windowText: device ? controls.palette.windowText : controls.mutedColor
         icon: {
             if (device)
-                return wired ? "\u{f0200}" : "\u{f05a9}";
-            return wifiEnabled ? "\u{f092f}" : "\u{f05aa}";
+                return wired ? "󰈀" : "󰤥";
+            return wifiEnabled ? "󰤫" : "󰤮";
         }
 
         hoverContent: Component {
@@ -85,10 +90,11 @@ RowLayout {
         readonly property var connectedDevices: Bluetooth.devices.values.filter(device => device.connected)
 
         desktopEntryId: "bluetui"
+        palette.windowText: powered && connectedDevices.length > 0 ? controls.palette.windowText : controls.mutedColor
         icon: {
             if (!powered)
-                return "\u{f00b2}";
-            return connectedDevices.length > 0 ? "\u{f00b1}" : "\u{f00af}";
+                return "󰂲";
+            return connectedDevices.length > 0 ? "󰂱" : "󰂯";
         }
 
         hoverContent: Component {
@@ -125,7 +131,8 @@ RowLayout {
         }
 
         desktopEntryId: "org.pulseaudio.pavucontrol"
-        icon: output?.audio?.muted ? "\u{f075f}" : "\u{f057e}"
+        palette.windowText: output?.audio?.muted ? controls.mutedColor : controls.palette.windowText
+        icon: output?.audio?.muted ? "󰝟" : "󰕾"
         value: output?.audio ? controls.percent(output.audio.volume) : ""
 
         PwObjectTracker {
@@ -168,7 +175,8 @@ RowLayout {
         readonly property int level: Math.max(0, Math.min(4, Math.floor(power.percentage * 5)))
 
         visible: power.ready && power.isLaptopBattery && power.isPresent
-        icon: ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"][level]
+        iconColor: power.percentage < 0.4 ? controls.batteryWarningColor : palette.windowText
+        icon: charging ? "󰂄" : ["󰁻", "󰁽", "󰁿", "󰂁", "󰁹"][level]
         value: controls.percent(power.percentage)
         hoverContent: secondsRemaining > 0 ? batteryDetails : null
 
