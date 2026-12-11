@@ -16,7 +16,6 @@
     ./cli.nix
     ./ai.nix
     ./dev.nix
-    ./noctalia.nix
     ./quickshell
     ./hyprlock.nix
     ./rex
