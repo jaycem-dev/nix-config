@@ -39,6 +39,24 @@ PanelWindow {
             accent: bar.theme.accent
         }
 
+        PowerMode {
+            id: powerMode
+
+            anchors.right: dateTime.left
+            anchors.rightMargin: 8
+            anchors.verticalCenter: dateTime.verticalCenter
+        }
+
+        IdleControl {
+            id: idleControl
+
+            barWindow: bar
+            mutedColor: bar.theme.muted
+            anchors.left: dateTime.right
+            anchors.leftMargin: 8
+            anchors.verticalCenter: dateTime.verticalCenter
+        }
+
         SystemControls {
             id: systemControls
 
@@ -53,7 +71,7 @@ PanelWindow {
     BarHover {
         screen: bar.screen
         barContent: content
-        targets: [dateTime, ...systemControls.hoverTargets]
+        targets: [powerMode, dateTime, idleControl, ...systemControls.hoverTargets]
         background: bar.theme.surface
         borderRadius: bar.theme.borderRadius
     }
