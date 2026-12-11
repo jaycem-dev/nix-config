@@ -71,7 +71,7 @@ in
 
       sansSerif = {
         package = pkgs.geist-font;
-        name = "Geist Sans";
+        name = "Geist";
       };
 
       monospace = {
