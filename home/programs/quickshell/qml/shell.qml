@@ -1,8 +1,10 @@
 import QtCore
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 import "bar"
+import "launcher"
 
 ShellRoot {
     Loader {
@@ -13,8 +15,28 @@ ShellRoot {
     Loader {
         active: themeLoader.status === Loader.Ready
 
-        sourceComponent: Bar {
-            theme: themeLoader.item
+        sourceComponent: Scope {
+            Bar {
+                theme: themeLoader.item
+            }
+
+            LazyLoader {
+                id: launcherLoader
+
+                AppLauncher {
+                    theme: themeLoader.item
+                    onDismissed: launcherLoader.active = false
+                }
+            }
+
+            IpcHandler {
+                target: "launcher"
+
+                function toggle(): void {
+                    launcherLoader.active = !launcherLoader.active;
+                    launcherLoader.item?.open();
+                }
+            }
         }
     }
 }
