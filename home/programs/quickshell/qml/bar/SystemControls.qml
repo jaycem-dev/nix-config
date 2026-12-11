@@ -2,13 +2,14 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 
-Row {
+RowLayout {
     id: controls
 
     readonly property list<Item> hoverTargets: [network, bluetooth, volume, battery]
@@ -19,7 +20,7 @@ Row {
         return Math.round(value * 100) + "%";
     }
 
-    component Status: Row {
+    component Status: RowLayout {
         id: status
 
         required property string icon
@@ -31,12 +32,11 @@ Row {
         spacing: 4
 
         Label {
-            anchors.verticalCenter: parent.verticalCenter
+            font.family: "Symbols Nerd Font Mono"
             text: status.icon
         }
 
         Label {
-            anchors.verticalCenter: parent.verticalCenter
             visible: text !== ""
             text: status.value
         }
