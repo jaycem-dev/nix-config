@@ -39,13 +39,20 @@ PanelWindow {
             anchors.centerIn: content
             accent: bar.accent
         }
+
+        SystemControls {
+            id: systemControls
+
+            anchors.right: content.right
+            anchors.rightMargin: 8
+            anchors.verticalCenter: content.verticalCenter
+        }
     }
 
     BarHover {
         screen: bar.screen
         barContent: content
-        trigger: dateTime
-        popupContent: dateTime.hoverContent
+        targets: [dateTime, ...systemControls.hoverTargets]
         background: bar.theme?.surface ?? bar.color
         borderRadius: bar.theme?.borderRadius ?? 0
     }

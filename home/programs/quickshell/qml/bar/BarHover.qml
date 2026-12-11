@@ -1,3 +1,6 @@
+pragma ComponentBehavior: Bound
+
+import QtQml.Models
 import QtQuick
 import QtQuick.Controls
 import Quickshell
@@ -6,12 +9,12 @@ PanelWindow {
     id: popup
 
     required property Control barContent
-    required property Item trigger
-    required property Component popupContent
+    required property list<Item> targets
     required property color background
     required property real borderRadius
 
-    readonly property bool hovered: triggerHover.hovered || popupHover.hovered
+    property var currentHandler: null
+    readonly property bool hovered: (currentHandler?.hovered ?? false) || popupHover.hovered
 
     anchors {
         top: true
@@ -21,7 +24,11 @@ PanelWindow {
     margins {
         top: 5
         left: {
-            const center = popup.trigger.mapToItem(popup.barContent, popup.trigger.width / 2, 0).x;
+            const trigger = popup.currentHandler?.modelData;
+            if (!trigger)
+                return 0;
+
+            const center = trigger.mapToItem(popup.barContent, trigger.width / 2, 0).x;
             const left = Math.round(center - popup.implicitWidth / 2);
             return Math.max(0, Math.min(left, popup.barContent.width - popup.implicitWidth));
         }
@@ -33,20 +40,33 @@ PanelWindow {
     color: "transparent"
     visible: false
 
-    onHoveredChanged: {
-        if (hovered)
-            visible = true;
-    }
+    Instantiator {
+        model: popup.targets
 
-    HoverHandler {
-        id: triggerHover
-        parent: popup.trigger
+        delegate: HoverHandler {
+            id: triggerHover
+
+            required property var modelData
+            parent: modelData
+            enabled: modelData.visible && modelData.hoverContent !== null
+            cursorShape: modelData.hoverCursor ?? Qt.ArrowCursor
+
+            onHoveredChanged: {
+                if (hovered) {
+                    popup.currentHandler = triggerHover;
+                    popup.visible = true;
+                }
+            }
+        }
     }
 
     Timer {
         interval: 180
         running: popup.visible && !popup.hovered
-        onTriggered: popup.visible = false
+        onTriggered: {
+            popup.visible = false;
+            popup.currentHandler = null;
+        }
     }
 
     Control {
@@ -64,7 +84,7 @@ PanelWindow {
         }
 
         contentItem: Loader {
-            sourceComponent: popup.popupContent
+            sourceComponent: popup.currentHandler?.modelData.hoverContent ?? null
         }
 
         HoverHandler {
