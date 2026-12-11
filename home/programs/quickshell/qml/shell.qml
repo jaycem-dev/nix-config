@@ -5,6 +5,7 @@ import Quickshell.Io
 
 import "bar"
 import "launcher"
+import "osd"
 
 ShellRoot {
     Loader {
@@ -16,8 +17,25 @@ ShellRoot {
         active: themeLoader.status === Loader.Ready
 
         sourceComponent: Scope {
+            Brightness {
+                id: brightnessService
+
+                onLevelChanged: percentage => osd.present("Brightness " + percentage + "%")
+            }
+
             Bar {
+                id: bar
+
                 theme: themeLoader.item
+                brightness: brightnessService
+                onVolumeChanged: message => osd.present(message)
+            }
+
+            OsdPopup {
+                id: osd
+
+                theme: themeLoader.item
+                screen: bar.screen
             }
 
             LazyLoader {

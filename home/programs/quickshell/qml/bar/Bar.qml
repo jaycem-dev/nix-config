@@ -2,10 +2,15 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 
+import ".."
+
 PanelWindow {
     id: bar
 
     required property QtObject theme
+    required property Brightness brightness
+
+    signal volumeChanged(string message)
 
     anchors {
         top: true
@@ -60,11 +65,13 @@ PanelWindow {
         SystemControls {
             id: systemControls
 
+            displayBrightness: bar.brightness
             batteryWarningColor: bar.theme.error
             mutedColor: bar.theme.muted
             anchors.right: content.right
             anchors.rightMargin: 8
             anchors.verticalCenter: content.verticalCenter
+            onVolumeChanged: message => bar.volumeChanged(message)
         }
     }
 

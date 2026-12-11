@@ -9,12 +9,17 @@ import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 
+import ".."
+
 RowLayout {
     id: controls
 
     required property color batteryWarningColor
     required property color mutedColor
-    readonly property list<Item> hoverTargets: [network, bluetooth, volume, battery]
+    required property Brightness displayBrightness
+    readonly property list<Item> hoverTargets: [network, bluetooth, brightness, volume, battery]
+
+    signal volumeChanged(string message)
 
     spacing: 12
 
@@ -119,6 +124,12 @@ RowLayout {
         }
     }
 
+    DisplayBrightness {
+        id: brightness
+
+        brightness: controls.displayBrightness
+    }
+
     Status {
         id: volume
 
@@ -130,6 +141,12 @@ RowLayout {
             return node.audio ? name + " · " + controls.percent(node.audio.volume) : name;
         }
 
+        function announceVolume(): void {
+            const audio = output?.audio;
+            if (audio && output.ready)
+                controls.volumeChanged(audio.muted ? "Volume muted" : "Volume " + controls.percent(audio.volume));
+        }
+
         desktopEntryId: "org.pulseaudio.pavucontrol"
         palette.windowText: output?.audio?.muted ? controls.mutedColor : controls.palette.windowText
         icon: output?.audio?.muted ? "󰝟" : "󰕾"
@@ -137,6 +154,18 @@ RowLayout {
 
         PwObjectTracker {
             objects: [volume.output, volume.input]
+        }
+
+        Connections {
+            target: volume.output?.ready ? volume.output.audio : null
+
+            function onVolumesChanged(): void {
+                volume.announceVolume();
+            }
+
+            function onMutedChanged(): void {
+                volume.announceVolume();
+            }
         }
 
         WheelHandler {
