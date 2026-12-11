@@ -68,8 +68,8 @@ PanelWindow {
                 onTextChanged: results.currentIndex = 0
                 onAccepted: launcher.launch(results.currentItem?.modelData ?? null)
                 Keys.onEscapePressed: launcher.dismissed()
-                Keys.onUpPressed: results.decrementCurrentIndex()
-                Keys.onDownPressed: results.incrementCurrentIndex()
+                Keys.onUpPressed: results.moveSelection(-1)
+                Keys.onDownPressed: results.moveSelection(1)
             }
 
             ListView {
@@ -79,6 +79,17 @@ PanelWindow {
                 Layout.fillHeight: true
                 clip: true
                 reuseItems: true
+                highlightMoveDuration: 0
+
+                function moveSelection(step: int): void {
+                    if (step < 0)
+                        decrementCurrentIndex();
+                    else
+                        incrementCurrentIndex();
+
+                    if (currentIndex >= 0)
+                        positionViewAtIndex(currentIndex, ListView.Contain);
+                }
 
                 model: ScriptModel {
                     values: {
