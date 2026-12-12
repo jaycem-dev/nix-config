@@ -29,7 +29,7 @@
 
       keybindings = {
         "kitty_mod+t" = "launch_tab";
-        "kitty_mod+g" = "launch_tab --tab-title git --focus-existing=@title lazygit";
+        "kitty_mod+g" = "launch_tab --tab-title lazygit --focus-existing=@title lazygit";
         "kitty_mod+a" = "launch_tab --tab-title opencode --focus-existing=@title opencode";
         "ctrl+1" = "goto_tab 1";
         "ctrl+2" = "goto_tab 2";
