@@ -1,0 +1,1 @@
+("~/Projects/nix-config/")

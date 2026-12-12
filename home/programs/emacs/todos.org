@@ -1,0 +1,97 @@
+#+title: Doom leader `p` binds still to port
+#+filetags: :emacs:todo:
+
+Bindings from Doom's `leader p` project map are set in =el/init.el= when the
+command comes from a package we already load (=projectile=, plus
+=find-sibling-file= from Emacs itself).
+
+Everything below depends on Doom internals or packages we do not have, so it
+is not bound yet. Source: Doom v2.1.1,
+=modules/config/default/+evil-bindings.el= (=leader p=).
+
+* TODO Bindings
+
+** =SPC p .= - browse project
+:PROPERTIES:
+:COMMAND: +default/browse-project
+:STATUS: todo
+:END:
+
+Doom autoload (=modules/config/default/autoload/files.el=) that calls
+=doom-project-browse= from Doom's project library.
+
+Replacement without Doom:
+
+#+begin_src emacs-lisp
+(defun +project-browse ()
+  (interactive)
+  (dired (or (projectile-project-root) default-directory)))
+#+end_src
+
+** =SPC p >= - browse other project
+:PROPERTIES:
+:COMMAND: doom/browse-in-other-project
+:STATUS: todo
+:END:
+
+Doom project library helper; prompts over =projectile-relevant-known-projects=
+and browses the chosen root.
+
+Replacement: a =completing-read= over =projectile-relevant-known-projects=
+followed by =dired=, or set =projectile-switch-project-action= to =dired=.
+
+** =SPC p D= - discover projects
+:PROPERTIES:
+:COMMAND: +default/discover-projects
+:STATUS: todo
+:END:
+
+Doom wrapper over Projectile that scans =projectile-project-search-path=
+(a prefix argument prompts for a directory).
+
+Replacement: bind =projectile-discover-projects-in-directory= directly, or set
+=projectile-project-search-path= and use
+=projectile-discover-projects-in-search-path=.
+
+** =SPC p F= - find file in other project
+:PROPERTIES:
+:COMMAND: doom/find-file-in-other-project
+:STATUS: todo
+:END:
+
+Doom project library helper; prompts for a known project and runs
+=projectile-find-file= with that project as =default-directory=.
+
+Replacement:
+
+#+begin_src emacs-lisp
+(defun +project-find-file-in-other ()
+  (interactive)
+  (let ((default-directory
+         (completing-read "Find file in project: "
+                          projectile-known-projects nil t)))
+    (call-interactively #'projectile-find-file)))
+#+end_src
+
+** =SPC p x= - toggle project scratch buffer
+:PROPERTIES:
+:COMMAND: doom/toggle-project-scratch-buffer
+:STATUS: todo
+:END:
+
+Depends on Doom's persistent scratch system (=doom-scratch-buffer=,
+=doom-persist-scratch-buffer-h=), which saves scratch contents under Doom's
+state directory.
+
+Replacement: a plain buffer named =*project-scratch*= with
+=default-directory= set to the project root, toggled with
+=get-buffer-window=/=pop-to-buffer=. No persistence.
+
+** =SPC p X= - switch to project scratch buffer
+:PROPERTIES:
+:COMMAND: doom/switch-to-project-scratch-buffer
+:STATUS: todo
+:END:
+
+Same dependency as =SPC p x=, but switches in the current window instead of
+popping to it.
