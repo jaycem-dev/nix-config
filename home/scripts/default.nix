@@ -5,6 +5,7 @@
       text = builtins.readFile ./brightness-osd.sh;
       runtimeInputs = with pkgs; [
         brightnessctl
+        ddcutil
         quickshell
       ];
     })
