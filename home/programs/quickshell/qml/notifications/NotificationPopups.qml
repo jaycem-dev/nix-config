@@ -1,0 +1,199 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Services.Notifications
+import Quickshell.Wayland
+
+PanelWindow {
+    id: popup
+
+    required property QtObject theme
+    property int gap: 8
+
+    anchors {
+        top: true
+        right: true
+    }
+
+    margins {
+        top: popup.gap
+        right: popup.gap
+    }
+
+    implicitWidth: 340
+    implicitHeight: Math.min(stack.implicitHeight, Math.max(1, (screen?.height ?? 720) - 64))
+    exclusiveZone: 0
+    visible: cards.count > 0
+    color: "transparent"
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "quickshell-notifications"
+
+    NotificationServer {
+        id: server
+
+        bodySupported: true
+        actionsSupported: true
+        imageSupported: true
+        onNotification: notification => notification.tracked = true
+    }
+
+    Flickable {
+        anchors.fill: parent
+        contentWidth: width
+        contentHeight: stack.implicitHeight
+        boundsBehavior: Flickable.StopAtBounds
+        clip: true
+
+        Column {
+            id: stack
+
+            width: popup.implicitWidth
+            spacing: popup.gap
+
+            Repeater {
+                id: cards
+
+                model: server.trackedNotifications
+
+                delegate: Rectangle {
+                    id: card
+
+                    required property Notification modelData
+                    readonly property bool critical: modelData?.urgency === NotificationUrgency.Critical
+                    // Quickshell exposes the D-Bus timeout in milliseconds.
+                    readonly property int timeout: modelData ? (modelData.expireTimeout < 0 ? 5000 : modelData.expireTimeout) : 0
+
+                    width: stack.width
+                    height: content.implicitHeight + 24
+                    color: popup.theme.surface
+                    radius: popup.theme.borderRadius
+                    border.width: 2
+                    border.color: popup.theme.accent
+
+                    TapHandler {
+                        acceptedButtons: Qt.LeftButton
+                        onTapped: {
+                            const notification = card.modelData;
+                            const action = notification?.actions.find(action => action.identifier === "default");
+                            if (action)
+                                action.invoke();
+                            else if (notification?.desktopEntry)
+                                DesktopEntries.byId(notification.desktopEntry)?.execute();
+                        }
+                    }
+
+                    TapHandler {
+                        acceptedButtons: Qt.RightButton
+                        onTapped: card.modelData?.dismiss()
+                    }
+
+                    Timer {
+                        interval: card.timeout
+                        running: card.timeout > 0 && !card.critical
+                        onTriggered: card.modelData?.expire()
+                    }
+
+                    ColumnLayout {
+                        id: content
+
+                        anchors {
+                            top: parent.top
+                            left: parent.left
+                            right: parent.right
+                            margins: 12
+                        }
+                        spacing: 8
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            visible: appIcon.status === Image.Ready || appName.text.length > 0
+                            spacing: 6
+
+                            Image {
+                                id: appIcon
+
+                                Layout.preferredWidth: 16
+                                Layout.preferredHeight: 16
+                                sourceSize.width: 16
+                                sourceSize.height: 16
+                                fillMode: Image.PreserveAspectFit
+                                visible: status === Image.Ready
+                                source: {
+                                    const icon = card.modelData?.appIcon ?? "";
+                                    if (icon.startsWith("file:"))
+                                        return icon;
+                                    if (icon.startsWith("/"))
+                                        return Qt.resolvedUrl(icon);
+                                    return icon ? Quickshell.iconPath(icon, true) : "";
+                                }
+                            }
+
+                            Label {
+                                id: appName
+
+                                Layout.fillWidth: true
+                                visible: text.length > 0
+                                color: popup.theme.muted
+                                font.pixelSize: 12
+                                textFormat: Text.PlainText
+                                wrapMode: Text.Wrap
+                                text: card.modelData?.appName ?? ""
+                            }
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            visible: attachment.status === Image.Ready
+                                || (summary.text.length > 0 && summary.text !== appName.text)
+                                || body.text.length > 0
+                            spacing: 12
+
+                            Image {
+                                id: attachment
+
+                                Layout.preferredWidth: 48
+                                Layout.preferredHeight: 48
+                                sourceSize.width: 48
+                                sourceSize.height: 48
+                                fillMode: Image.PreserveAspectFit
+                                visible: status === Image.Ready
+                                source: card.modelData?.image ?? ""
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                Label {
+                                    id: summary
+
+                                    Layout.fillWidth: true
+                                    visible: text.length > 0 && text !== appName.text
+                                    color: popup.theme.foreground
+                                    font.bold: true
+                                    textFormat: Text.PlainText
+                                    wrapMode: Text.Wrap
+                                    text: card.modelData?.summary ?? ""
+                                }
+
+                                Label {
+                                    id: body
+
+                                    Layout.fillWidth: true
+                                    visible: text.length > 0
+                                    color: popup.theme.foreground
+                                    textFormat: Text.PlainText
+                                    wrapMode: Text.Wrap
+                                    text: card.modelData?.body ?? ""
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

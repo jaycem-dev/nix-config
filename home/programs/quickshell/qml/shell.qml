@@ -5,6 +5,7 @@ import Quickshell.Io
 
 import "bar"
 import "launcher"
+import "notifications"
 import "osd"
 import "services"
 
@@ -35,6 +36,11 @@ ShellRoot {
             OsdPopup {
                 id: osd
 
+                theme: themeLoader.item
+                screen: bar.screen
+            }
+
+            NotificationPopups {
                 theme: themeLoader.item
                 screen: bar.screen
             }

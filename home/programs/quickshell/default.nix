@@ -1,8 +1,6 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 {
   imports = [ ./theme.nix ];
-
-  home.packages = [ pkgs.pulseaudio ];
 
   programs.quickshell = {
     enable = true;

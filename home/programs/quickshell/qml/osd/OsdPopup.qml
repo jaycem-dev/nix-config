@@ -44,6 +44,8 @@ PanelWindow {
         background: Rectangle {
             color: popup.theme.surface
             radius: popup.theme.borderRadius
+            border.width: 2
+            border.color: popup.theme.accent
         }
 
         contentItem: RowLayout {
