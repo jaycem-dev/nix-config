@@ -23,7 +23,7 @@ PanelWindow {
     }
 
     margins {
-        top: 5
+        top: 2
         left: {
             const trigger = popup.currentHandler?.modelData;
             if (!trigger)
