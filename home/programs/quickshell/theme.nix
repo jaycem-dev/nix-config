@@ -1,4 +1,13 @@
-{ config, ... }:
+{ config, lib, ... }:
+let
+  surfaceOpacity = config.userSettings.theme.opacity;
+  surfaceColor =
+    color:
+    let
+      argb = lib.removePrefix "0x" (config.lib.stylix.mkOpacityHexColor color surfaceOpacity);
+    in
+    "#${lib.fixedWidthString 8 "0" argb}";
+in
 {
   xdg.dataFile."quickshell/Theme.qml".text = with config.lib.stylix.colors.withHashtag; ''
     import QtQuick
@@ -8,6 +17,8 @@
 
         readonly property color background: "${base00}"
         readonly property color surface: "${base01}"
+        readonly property color backgroundFill: "${surfaceColor base00}"
+        readonly property color surfaceFill: "${surfaceColor base01}"
         readonly property color selection: "${base02}"
         readonly property color dim: "${base03}"
         readonly property color muted: "${base04}"

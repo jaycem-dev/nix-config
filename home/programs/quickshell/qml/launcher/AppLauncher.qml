@@ -18,6 +18,10 @@ PanelWindow {
     implicitWidth: 500
     implicitHeight: 700
     color: "transparent"
+    BackgroundEffect.blurRegion: Region {
+        item: panel
+        radius: panel.radius
+    }
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
@@ -37,8 +41,10 @@ PanelWindow {
     }
 
     Rectangle {
+        id: panel
+
         anchors.fill: parent
-        color: launcher.theme.background
+        color: launcher.theme.backgroundFill
         radius: launcher.theme.borderRadius
         border.width: 2
         border.color: launcher.theme.accent

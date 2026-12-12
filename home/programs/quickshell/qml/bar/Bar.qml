@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Wayland
 
 import "../services"
 
@@ -20,7 +21,10 @@ PanelWindow {
     }
 
     implicitHeight: 26
-    color: bar.theme.background
+    color: bar.theme.backgroundFill
+    BackgroundEffect.blurRegion: Region {
+        item: bar.contentItem
+    }
     contentItem.palette.windowText: bar.theme.foreground
 
     Control {
@@ -107,7 +111,7 @@ PanelWindow {
         screen: bar.screen
         barContent: content
         targets: [powerMode, dateTime, idleControl, network, bluetooth, displayBrightness, volume, battery]
-        background: bar.theme.surface
+        background: bar.theme.surfaceFill
         borderRadius: bar.theme.borderRadius
     }
 }

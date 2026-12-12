@@ -29,6 +29,9 @@ PanelWindow {
     exclusiveZone: 0
     visible: cards.count > 0
     color: "transparent"
+    BackgroundEffect.blurRegion: Region {
+        id: cardBlur
+    }
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell-notifications"
 
@@ -42,6 +45,8 @@ PanelWindow {
     }
 
     Flickable {
+        id: viewport
+
         anchors.fill: parent
         contentWidth: width
         contentHeight: stack.implicitHeight
@@ -59,6 +64,13 @@ PanelWindow {
 
                 model: server.trackedNotifications
 
+                onItemAdded: (_, item) => cardBlur.regions.push(item.blurRegion)
+                onItemRemoved: (_, item) => {
+                    const remaining = Array.from(cardBlur.regions).filter(region => region !== item.blurRegion);
+                    cardBlur.regions.length = 0;
+                    cardBlur.regions.push(...remaining);
+                }
+
                 delegate: Rectangle {
                     id: card
 
@@ -66,10 +78,16 @@ PanelWindow {
                     readonly property bool critical: modelData?.urgency === NotificationUrgency.Critical
                     // Quickshell exposes the D-Bus timeout in milliseconds.
                     readonly property int timeout: modelData ? (modelData.expireTimeout < 0 ? 5000 : modelData.expireTimeout) : 0
+                    readonly property Region blurRegion: Region {
+                        y: Math.round(card.y - viewport.contentY)
+                        width: card.width
+                        height: card.height
+                        radius: card.radius
+                    }
 
                     width: stack.width
                     height: content.implicitHeight + 24
-                    color: popup.theme.surface
+                    color: popup.theme.surfaceFill
                     radius: popup.theme.borderRadius
                     border.width: 2
                     border.color: popup.theme.accent

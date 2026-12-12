@@ -11,11 +11,11 @@ Row {
     required property color accent
     required property color activeTextColor
     required property real borderRadius
-    property int sidePadding: 4
+    property int sidePadding: 8
     readonly property var activeAddresses: Hyprland.monitors.values.map(monitor =>
         monitor.lastIpcObject?.specialWorkspace?.address || monitor.activeWorkspace?.address || "")
 
-    spacing: 2
+    spacing: 0
 
     function isSpecial(address: string): bool {
         return /^special(?::|$)/.test(address);

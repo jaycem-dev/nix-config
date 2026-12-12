@@ -4,6 +4,7 @@ import QtQml.Models
 import QtQuick
 import QtQuick.Controls
 import Quickshell
+import Quickshell.Wayland
 
 PanelWindow {
     id: popup
@@ -39,6 +40,10 @@ PanelWindow {
     implicitHeight: frame.implicitHeight
     color: "transparent"
     visible: false
+    BackgroundEffect.blurRegion: Region {
+        item: frame.background
+        radius: popup.borderRadius
+    }
 
     Instantiator {
         model: popup.targets

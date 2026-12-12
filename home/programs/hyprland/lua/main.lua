@@ -45,7 +45,7 @@ hl.config({
         -- inactive_opacity = 0.9,
         shadow = { enabled = false },
         blur = {
-            enabled = false,
+            enabled = true,
             xray = true,
             size = 10,
             passes = 1,

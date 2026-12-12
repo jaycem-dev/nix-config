@@ -18,6 +18,10 @@ PanelWindow {
     implicitWidth: frame.implicitWidth
     implicitHeight: frame.implicitHeight
     mask: Region {}
+    BackgroundEffect.blurRegion: Region {
+        item: frame.background
+        radius: popup.theme.borderRadius
+    }
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell-osd"
 
@@ -42,7 +46,7 @@ PanelWindow {
         padding: 12
 
         background: Rectangle {
-            color: popup.theme.surface
+            color: popup.theme.surfaceFill
             radius: popup.theme.borderRadius
             border.width: 2
             border.color: popup.theme.accent
