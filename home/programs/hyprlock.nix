@@ -2,6 +2,8 @@
   programs.hyprlock = {
     enable = true;
     settings = {
+      auth."fingerprint:enabled" = true;
+
       label = {
         text = "<b>$TIME</b>";
         font_size = 96;
