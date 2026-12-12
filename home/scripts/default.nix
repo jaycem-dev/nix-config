@@ -6,6 +6,7 @@
       runtimeInputs = with pkgs; [
         brightnessctl
         ddcutil
+        libnotify
         quickshell
       ];
     })
