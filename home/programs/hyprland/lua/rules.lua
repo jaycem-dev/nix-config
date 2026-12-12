@@ -71,6 +71,10 @@ hl.window_rule({
     no_focus = true,
 })
 
+for i = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end
+
 hl.workspace_rule({ workspace = "s[true]", gaps_out = 50 })
 
 -- scratchpads https://wiki.hypr.land/configuring/code-snippets/#launching-programs-on-workspace-creation
@@ -88,11 +92,3 @@ hl.on("workspace.created", function(ws)
         workspace = ws.name .. " silent",
     })
 end)
-
-hl.layer_rule({
-    name = "noctalia",
-    match = {
-        namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
-    },
-    no_anim = true,
-})

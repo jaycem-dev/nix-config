@@ -40,7 +40,7 @@ in
     targets = {
       neovim.enable = !(theme ? neovim); # use theme colorscheme when set
       fzf.enable = false; # env variables only update on logout, not useful
-      hyprland.hyprpaper.enable = false; # it auto enables with hyprland
+      # hyprland.hyprpaper.enable = false; # it auto enables with hyprland
     };
 
     opacity = {
@@ -71,12 +71,12 @@ in
 
       sansSerif = {
         package = pkgs.geist-font;
-        name = "Geist Sans";
+        name = "Geist";
       };
 
       monospace = {
-        package = pkgs.geist-font;
-        name = "Geist Mono";
+        package = pkgs.jetbrains-mono;
+        name = "JetBrains Mono";
       };
 
       emoji = {

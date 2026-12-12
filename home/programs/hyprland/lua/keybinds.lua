@@ -39,15 +39,15 @@ hl.bind(mod .. "v", function()
     }))
 end, { desc = "Switch focus between tiled and floating windows" })
 
-hl.bind(mod .. "space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-hl.bind(mod .. "p", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
-hl.bind(mod2 .. "b", hl.dsp.exec_cmd("noctalia msg bar-toggle"))
-hl.bind(mod .. "i", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"))
--- Hex voice dictation (GlobalShortcuts portal); notification clear moved to SUPER+SHIFT+D
+hl.bind(mod .. "space", hl.dsp.exec_cmd("qs -c custom ipc call launcher toggle"))
+-- Hex voice dictation (GlobalShortcuts portal)
 hl.bind(mod .. "d", hl.dsp.global("anomaly.hex:dictation"), { desc = "Hex dictation" })
-hl.bind(mod2 .. "d", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
 hl.bind(mod2 .. "q", hl.dsp.exec_cmd("hyprshutdown"))
-hl.bind(mod2 .. "s", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
+hl.bind(
+    mod2 .. "s",
+    hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | wl-copy']]),
+    { desc = "Screenshot region to clipboard" }
+)
 
 hl.bind(mod .. "e", utils.spawn_or_focus_tui("yazi"))
 hl.bind(mod2 .. "g", utils.spawn_or_focus("steam"))
@@ -80,32 +80,21 @@ hl.bind(mod .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("noctalia msg media next"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("noctalia msg media toggle"), { locked = true })
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("noctalia msg mic-mute"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), { locked = true, repeating = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("volume-osd up"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("volume-osd down"), { locked = true, repeating = true })
 hl.bind(
-    "SHIFT + XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("noctalia msg brightness-up 20"),
+    "XF86AudioMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && volume-osd"),
     { locked = true, repeating = true }
 )
 hl.bind(
-    "SHIFT + XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("noctalia msg brightness-down 20"),
+    "XF86AudioMicMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
     { locked = true, repeating = true }
 )
-hl.bind(
-    "CTRL + XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("noctalia msg brightness-up 1"),
-    { locked = true, repeating = true }
-)
-hl.bind(
-    "CTRL + XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("noctalia msg brightness-down 1"),
-    { locked = true, repeating = true }
-)
+-- Builtin screen backlight only for now
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightness-osd up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightness-osd down"), { locked = true, repeating = true })

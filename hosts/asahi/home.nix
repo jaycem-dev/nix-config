@@ -14,10 +14,12 @@
 
   # Sleep/suspend does not work reliably on Asahi, so don't suspend
   # Lid close is handled as a regular poweroff in hosts/asahi/default.nix instead until there's a fix
-  # programs.noctalia.settings.idle.behavior."lock-and-suspend" = {
-  #   action = "lock_and_suspend";
-  #   timeout = 300;
-  # };
+  # services.hypridle.settings.listener = [
+  #   {
+  #     timeout = 300;
+  #     on-timeout = "systemctl suspend";
+  #   }
+  # ];
 
   # asahi needs --impure to build
   home.shellAliases.ns = lib.mkForce "nh os switch --impure";

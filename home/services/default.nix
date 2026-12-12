@@ -1,4 +1,8 @@
 {
+  imports = [
+    ./hypridle.nix
+  ];
+
   services = {
     udiskie.enable = true;
     playerctld.enable = true;
