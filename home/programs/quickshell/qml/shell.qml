@@ -6,6 +6,7 @@ import Quickshell.Io
 import "bar"
 import "launcher"
 import "osd"
+import "services"
 
 ShellRoot {
     Loader {
@@ -20,7 +21,7 @@ ShellRoot {
             Brightness {
                 id: brightnessService
 
-                onLevelChanged: percentage => osd.present("Brightness " + percentage + "%")
+                onLevelChanged: percentage => osd.present(brightnessService.icon, percentage)
             }
 
             Bar {
@@ -28,7 +29,7 @@ ShellRoot {
 
                 theme: themeLoader.item
                 brightness: brightnessService
-                onVolumeChanged: message => osd.present(message)
+                onVolumeChanged: (icon, percentage) => osd.present(icon, percentage)
             }
 
             OsdPopup {

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 
@@ -7,21 +8,22 @@ PanelWindow {
     id: popup
 
     required property QtObject theme
-    property int gap: 8
+    property int gap: 15
 
     anchors.top: true
     margins.top: gap
     exclusiveZone: 0
     visible: false
     color: "transparent"
-    implicitWidth: message.implicitWidth
-    implicitHeight: message.implicitHeight
+    implicitWidth: frame.implicitWidth
+    implicitHeight: frame.implicitHeight
     mask: Region {}
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell-osd"
 
-    function present(text: string): void {
-        message.text = text;
+    function present(glyph: string, percentage: int): void {
+        icon.text = glyph;
+        progress.value = Math.max(0, Math.min(100, percentage));
         popup.visible = true;
         hideTimer.restart();
     }
@@ -33,16 +35,51 @@ PanelWindow {
         onTriggered: popup.visible = false
     }
 
-    Label {
-        id: message
+    Control {
+        id: frame
 
         anchors.fill: parent
-        padding: 10
-        color: popup.theme.foreground
+        padding: 12
 
         background: Rectangle {
             color: popup.theme.surface
             radius: popup.theme.borderRadius
+        }
+
+        contentItem: RowLayout {
+            spacing: 10
+
+            Label {
+                id: icon
+
+                color: popup.theme.foreground
+                font.family: "Symbols Nerd Font Mono"
+                font.pixelSize: 20
+            }
+
+            ProgressBar {
+                id: progress
+
+                Layout.fillWidth: true
+                Layout.preferredWidth: 160
+                padding: 0
+                to: 100
+
+                background: Rectangle {
+                    implicitHeight: 6
+                    radius: height / 2
+                    color: popup.theme.selection
+                }
+
+                contentItem: Item {
+                    Rectangle {
+                        width: progress.visualPosition * parent.width
+                        height: parent.height
+                        radius: height / 2
+                        color: popup.theme.accent
+                    }
+                }
+            }
         }
     }
 }

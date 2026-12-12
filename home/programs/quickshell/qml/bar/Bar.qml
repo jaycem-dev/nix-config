@@ -1,8 +1,9 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import Quickshell
 
-import ".."
+import "../services"
 
 PanelWindow {
     id: bar
@@ -10,7 +11,7 @@ PanelWindow {
     required property QtObject theme
     required property Brightness brightness
 
-    signal volumeChanged(string message)
+    signal volumeChanged(string icon, int percentage)
 
     anchors {
         top: true
@@ -62,23 +63,44 @@ PanelWindow {
             anchors.verticalCenter: dateTime.verticalCenter
         }
 
-        SystemControls {
-            id: systemControls
-
-            displayBrightness: bar.brightness
-            batteryWarningColor: bar.theme.error
-            mutedColor: bar.theme.muted
+        RowLayout {
             anchors.right: content.right
             anchors.rightMargin: 8
             anchors.verticalCenter: content.verticalCenter
-            onVolumeChanged: message => bar.volumeChanged(message)
+            spacing: 12
+
+            NetworkStatus {
+                id: network
+                mutedColor: bar.theme.muted
+            }
+
+            BluetoothStatus {
+                id: bluetooth
+                mutedColor: bar.theme.muted
+            }
+
+            DisplayBrightness {
+                id: displayBrightness
+                brightness: bar.brightness
+            }
+
+            VolumeStatus {
+                id: volume
+                mutedColor: bar.theme.muted
+                onLevelChanged: (icon, percentage) => bar.volumeChanged(icon, percentage)
+            }
+
+            BatteryStatus {
+                id: battery
+                warningColor: bar.theme.error
+            }
         }
     }
 
     BarHover {
         screen: bar.screen
         barContent: content
-        targets: [powerMode, dateTime, idleControl, ...systemControls.hoverTargets]
+        targets: [powerMode, dateTime, idleControl, network, bluetooth, displayBrightness, volume, battery]
         background: bar.theme.surface
         borderRadius: bar.theme.borderRadius
     }

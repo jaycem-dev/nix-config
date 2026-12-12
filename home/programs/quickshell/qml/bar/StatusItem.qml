@@ -1,0 +1,40 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import Quickshell
+
+RowLayout {
+    id: status
+
+    required property string icon
+    property color iconColor: palette.windowText
+    property color valueColor: palette.windowText
+    property string value: ""
+    property string desktopEntryId: ""
+    property Component hoverContent
+    readonly property int hoverCursor: desktopEntryId !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+    spacing: 4
+
+    function percent(value: real): string {
+        return Math.round(value * 100) + "%";
+    }
+
+    Label {
+        color: status.iconColor
+        font.family: "Symbols Nerd Font Mono"
+        text: status.icon
+    }
+
+    Label {
+        color: status.valueColor
+        visible: text !== ""
+        text: status.value
+    }
+
+    TapHandler {
+        enabled: status.desktopEntryId !== ""
+        acceptedButtons: Qt.LeftButton
+        onTapped: DesktopEntries.byId(status.desktopEntryId)?.execute()
+    }
+}

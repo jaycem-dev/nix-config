@@ -2,31 +2,22 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 
-import ".."
+import "../services"
 
-RowLayout {
+StatusItem {
     id: display
 
     required property Brightness brightness
-    readonly property Component hoverContent: Component {
+    hoverContent: Component {
         Label {
             text: "Display brightness"
         }
     }
 
-    spacing: 4
     visible: brightness.percentage >= 0
-
-    Label {
-        font.family: "Symbols Nerd Font Mono"
-        text: "󰃠"
-    }
-
-    Label {
-        text: display.brightness.percentage + "%"
-    }
+    icon: brightness.icon
+    value: brightness.percentage + "%"
 
     WheelHandler {
         target: null
