@@ -18,28 +18,24 @@ Scope {
         if (delta === 0)
             return;
 
-        pendingAdjustments.push(delta > 0 ? "5%+" : "5%-");
+        pendingAdjustments.push(delta > 0 ? "up" : "down");
         runAdjustment();
     }
 
     function runAdjustment(): void {
         if (!writer.running && pendingAdjustments.length > 0)
-            writer.exec(["brightnessctl", "--class=backlight", "--machine-readable",
-                "--min-value=2", "set", pendingAdjustments.shift()]);
+            writer.exec(["brightness-osd", pendingAdjustments.shift()]);
     }
 
-    function readLevel(text: string, announce: bool): void {
+    function readLevel(text: string): void {
         const fields = text.trim().split(",");
         const level = parseInt(fields[2], 10);
         const percentage = parseInt(fields[3], 10);
         if (!(level >= 0 && percentage >= 0))
             return;
 
-        const changed = rawLevel >= 0 && level !== rawLevel;
         rawLevel = level;
         brightness.percentage = percentage;
-        if (announce && changed)
-            levelChanged(percentage);
     }
 
     IpcHandler {
@@ -55,10 +51,6 @@ Scope {
     Process {
         id: writer
 
-        stdout: StdioCollector {
-            onStreamFinished: brightness.readLevel(text, true)
-        }
-
         onExited: Qt.callLater(brightness.runAdjustment)
     }
 
@@ -69,7 +61,7 @@ Scope {
         stdout: StdioCollector {
             onStreamFinished: {
                 if (brightness.rawLevel < 0)
-                    brightness.readLevel(text, false);
+                    brightness.readLevel(text);
             }
         }
     }
