@@ -9,10 +9,13 @@ Row {
     id: workspaces
 
     required property color accent
+    required property color activeTextColor
+    required property real borderRadius
+    property int sidePadding: 4
     readonly property var activeAddresses: Hyprland.monitors.values.map(monitor =>
         monitor.lastIpcObject?.specialWorkspace?.address || monitor.activeWorkspace?.address || "")
 
-    spacing: 8
+    spacing: 2
 
     function isSpecial(address: string): bool {
         return /^special(?::|$)/.test(address);
@@ -46,14 +49,30 @@ Row {
             })
         }
 
-        delegate: Label {
+        delegate: Item {
             id: workspace
 
             required property HyprlandWorkspace modelData
             readonly property bool active: workspaces.activeAddresses.includes(modelData.address)
 
-            text: modelData.name.replace(/^special:/, "")
-            palette.windowText: active ? workspaces.accent : workspaces.palette.windowText
+            width: label.implicitWidth + 2 * workspaces.sidePadding
+            height: label.implicitHeight
+
+            Rectangle {
+                anchors.fill: parent
+                height: workspace.height
+                visible: workspace.active
+                color: workspaces.accent
+                radius: workspaces.borderRadius
+            }
+
+            Label {
+                id: label
+
+                anchors.centerIn: parent
+                text: workspace.modelData.name.replace(/^special:/, "")
+                palette.windowText: workspace.active ? workspaces.activeTextColor : workspaces.palette.windowText
+            }
 
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor

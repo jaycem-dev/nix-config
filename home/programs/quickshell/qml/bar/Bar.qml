@@ -33,9 +33,11 @@ PanelWindow {
 
         Workspaces {
             anchors.left: content.left
-            anchors.leftMargin: 8
+            anchors.leftMargin: 4
             anchors.verticalCenter: content.verticalCenter
             accent: bar.theme.accent
+            activeTextColor: bar.theme.background
+            borderRadius: bar.theme.borderRadius
         }
 
         DateTime {
@@ -49,8 +51,10 @@ PanelWindow {
             id: powerMode
 
             anchors.right: dateTime.left
-            anchors.rightMargin: 8
+            anchors.rightMargin: 2
             anchors.verticalCenter: dateTime.verticalCenter
+            leftPadding: 4
+            rightPadding: 4
         }
 
         IdleControl {
@@ -59,15 +63,17 @@ PanelWindow {
             barWindow: bar
             mutedColor: bar.theme.muted
             anchors.left: dateTime.right
-            anchors.leftMargin: 8
+            anchors.leftMargin: 2
             anchors.verticalCenter: dateTime.verticalCenter
+            leftPadding: 4
+            rightPadding: 4
         }
 
         RowLayout {
             anchors.right: content.right
-            anchors.rightMargin: 8
+            anchors.rightMargin: 4
             anchors.verticalCenter: content.verticalCenter
-            spacing: 12
+            spacing: 2
 
             NetworkStatus {
                 id: network

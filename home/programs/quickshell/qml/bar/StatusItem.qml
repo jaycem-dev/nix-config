@@ -14,7 +14,7 @@ RowLayout {
     property Component hoverContent
     readonly property int hoverCursor: desktopEntryId !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
 
-    spacing: 4
+    spacing: 0
 
     function percent(value: real): string {
         return Math.round(value * 100) + "%";
@@ -23,11 +23,14 @@ RowLayout {
     Label {
         color: status.iconColor
         font.family: "Symbols Nerd Font Mono"
+        leftPadding: 4
+        rightPadding: 4
         text: status.icon
     }
 
     Label {
         color: status.valueColor
+        rightPadding: 4
         visible: text !== ""
         text: status.value
     }

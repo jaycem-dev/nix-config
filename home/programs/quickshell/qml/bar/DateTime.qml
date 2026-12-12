@@ -9,6 +9,8 @@ Label {
     id: dateTime
 
     required property color accent
+    leftPadding: 4
+    rightPadding: 4
 
     readonly property Component hoverContent: Component {
         ColumnLayout {
