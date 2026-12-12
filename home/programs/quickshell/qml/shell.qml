@@ -45,12 +45,22 @@ ShellRoot {
                 screen: bar.screen
             }
 
+            LauncherApps {
+                id: launcherApps
+            }
+
             LazyLoader {
                 id: launcherLoader
 
+                function close(): void {
+                    active = false;
+                    launcherApps.query = "";
+                }
+
                 AppLauncher {
                     theme: themeLoader.item
-                    onDismissed: launcherLoader.active = false
+                    catalog: launcherApps
+                    onDismissed: launcherLoader.close()
                 }
             }
 
@@ -58,7 +68,13 @@ ShellRoot {
                 target: "launcher"
 
                 function toggle(): void {
-                    launcherLoader.active = !launcherLoader.active;
+                    if (launcherLoader.active) {
+                        launcherLoader.close();
+                        return;
+                    }
+
+                    launcherApps.populated = true;
+                    launcherLoader.active = true;
                     launcherLoader.item?.open();
                 }
             }

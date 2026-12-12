@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Notifications
@@ -23,7 +24,7 @@ PanelWindow {
         right: popup.gap
     }
 
-    implicitWidth: 340
+    implicitWidth: 350
     implicitHeight: Math.min(stack.implicitHeight, Math.max(1, (screen?.height ?? 720) - 64))
     exclusiveZone: 0
     visible: cards.count > 0
@@ -154,17 +155,36 @@ PanelWindow {
                             Image {
                                 id: attachment
 
-                                Layout.preferredWidth: 48
-                                Layout.preferredHeight: 48
-                                sourceSize.width: 48
-                                sourceSize.height: 48
+                                Layout.alignment: Qt.AlignTop
+                                Layout.preferredWidth: 56
+                                Layout.preferredHeight: 56
+                                sourceSize.width: 56
+                                sourceSize.height: 56
                                 fillMode: Image.PreserveAspectFit
                                 visible: status === Image.Ready
                                 source: card.modelData?.image ?? ""
+                                layer.enabled: visible && card.radius > 0
+                                layer.effect: MultiEffect {
+                                    maskEnabled: true
+                                    maskSource: Item {
+                                        width: attachment.width
+                                        height: attachment.height
+                                        visible: false
+                                        layer.enabled: true
+
+                                        Rectangle {
+                                            anchors.centerIn: parent
+                                            width: attachment.paintedWidth
+                                            height: attachment.paintedHeight
+                                            radius: card.radius
+                                        }
+                                    }
+                                }
                             }
 
                             ColumnLayout {
                                 Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignTop
                                 spacing: 6
 
                                 Label {
@@ -174,6 +194,7 @@ PanelWindow {
                                     visible: text.length > 0 && text !== appName.text
                                     color: popup.theme.foreground
                                     font.bold: true
+                                    font.pixelSize: 16
                                     textFormat: Text.PlainText
                                     wrapMode: Text.Wrap
                                     text: card.modelData?.summary ?? ""
@@ -185,6 +206,7 @@ PanelWindow {
                                     Layout.fillWidth: true
                                     visible: text.length > 0
                                     color: popup.theme.foreground
+                                    font.pixelSize: 14
                                     textFormat: Text.PlainText
                                     wrapMode: Text.Wrap
                                     text: card.modelData?.body ?? ""

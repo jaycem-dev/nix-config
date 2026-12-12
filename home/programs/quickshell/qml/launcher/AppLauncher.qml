@@ -11,6 +11,7 @@ PanelWindow {
     id: launcher
 
     required property QtObject theme
+    required property LauncherApps catalog
     signal dismissed()
 
     visible: false
@@ -65,8 +66,11 @@ PanelWindow {
                     radius: launcher.theme.borderRadius
                 }
 
-                onTextChanged: results.currentIndex = 0
-                onAccepted: launcher.launch(results.currentItem?.modelData ?? null)
+                onTextChanged: {
+                    launcher.catalog.query = text;
+                    results.currentIndex = 0;
+                }
+                onAccepted: launcher.launch(results.currentItem?.modelData?.app ?? null)
                 Keys.onEscapePressed: launcher.dismissed()
                 Keys.onUpPressed: results.moveSelection(-1)
                 Keys.onDownPressed: results.moveSelection(1)
@@ -91,22 +95,15 @@ PanelWindow {
                         positionViewAtIndex(currentIndex, ListView.Contain);
                 }
 
-                model: ScriptModel {
-                    values: {
-                        const query = search.text.trim().toLowerCase();
-                        return DesktopEntries.applications.values
-                            .filter(app => app.name.toLowerCase().includes(query))
-                            .sort((a, b) => a.name.localeCompare(b.name));
-                    }
-                }
+                model: launcher.catalog
 
                 delegate: ItemDelegate {
-                    required property DesktopEntry modelData
+                    required property var modelData
 
                     width: results.width
                     highlighted: ListView.isCurrentItem
                     text: modelData.name
-                    icon.source: modelData.icon ? Quickshell.iconPath(modelData.icon, true) : ""
+                    icon.source: launcher.catalog.iconSource(modelData.app.icon)
                     icon.color: "transparent"
                     font.family: search.font.family
                     font.pointSize: search.font.pointSize
@@ -119,7 +116,7 @@ PanelWindow {
                         radius: launcher.theme.borderRadius
                     }
 
-                    onClicked: launcher.launch(modelData)
+                    onClicked: launcher.launch(modelData.app)
                 }
             }
         }
