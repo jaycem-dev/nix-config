@@ -10,10 +10,11 @@ Row {
 
     required property color accent
     required property color dimColor
-    property int sidePadding: 4
+    required property color textColor
     readonly property var activeAddresses: Hyprland.monitors.values.map(monitor =>
         monitor.lastIpcObject?.specialWorkspace?.address || monitor.activeWorkspace?.address || "")
 
+    height: parent.height
     spacing: 4
 
     function isSpecial(address: string): bool {
@@ -55,18 +56,37 @@ Row {
             readonly property bool active: workspaces.activeAddresses.includes(modelData.address)
             readonly property bool empty: modelData.toplevels.values.length === 0
 
-            width: label.implicitWidth + 2 * workspaces.sidePadding
-            height: label.implicitHeight
+            height: workspaces.height
+            implicitWidth: Math.max(background.height, label.implicitWidth + 12)
+            width: implicitWidth + (active ? 20 : 0)
+
+            Behavior on width {
+                NumberAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Rectangle {
+                id: background
+
+                anchors.fill: parent
+                anchors.topMargin: 5
+                anchors.bottomMargin: 5
+                radius: height / 2
+                visible: workspace.active
+                color: workspaces.accent
+            }
 
             Label {
                 id: label
 
                 anchors.centerIn: parent
-                text: workspace.active ? "󰝥" : workspace.modelData.name.replace(/^special:/, "")
-                palette.windowText: {
+                text: workspace.modelData.name.replace(/^special:/, "") || String(workspace.modelData.id)
+                color: {
                     if (workspace.active)
-                        return workspaces.accent;
-                    return workspace.empty ? workspaces.dimColor : workspaces.palette.windowText;
+                        return workspaces.textColor;
+                    return workspace.empty ? workspaces.dimColor : palette.windowText;
                 }
             }
 
