@@ -20,6 +20,6 @@
   };
   image = {
     url = "https://rose-pine-wallpapers.pages.dev/wallpapers/mix/xavier-cuenca-w4-3.jpg";
-    hash = "sha256-67TRNxMCNlOAy/EzlXQqDzYqXKY0QCIwUrJMWbLvtTo=";
+    hash = "sha256-fB/cFwO6SW+JmXD8NfYStTO4XzNsB4bQBnArj7zJWxg=";
   };
 }
