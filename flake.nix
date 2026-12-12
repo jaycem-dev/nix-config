@@ -6,8 +6,6 @@
     aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     stylix.url = "github:nix-community/stylix";
-    rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
-    rex-rune.url = "github:shuv1337/rex-rune/v0.18.0";
     # TODO: swap to nixpkgs once it ships Hex >= 3.5.0, the first release
     # with the Asahi Vulkan fix (rune#1052).
     hex.url = "github:anomalyco/hex/v3.6.1";
@@ -27,12 +25,10 @@
     extra-substituters = [
       "https://nix-community.cachix.org"
       "https://aurorasilicon.org/nixos-aurora/cache"
-      "https://rex-rune.cachix.org"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "aurora-nixos-1:ZxmPNEWsrzgXai+W+dlTE8cachb1xaatfXKK8X8go14="
-      "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
     ];
   };
 

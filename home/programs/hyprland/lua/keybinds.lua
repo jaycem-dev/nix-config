@@ -57,8 +57,6 @@ hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
 
 -- hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
 
--- hl.bind(mod .. "t", utils.spawn_or_focus({ cmd = "rex-rune", class = "dev.shuv.rex-rune" }))
-
 hl.bind(mod .. "k", hl.dsp.exec_cmd("kitty-sessions"))
 hl.bind(mod .. "t", hl.dsp.exec_cmd("kitty-sessions --app terminal"))
 hl.bind(mod .. "n", hl.dsp.exec_cmd("kitty-sessions --app nvim"))

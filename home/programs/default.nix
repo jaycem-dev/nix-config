@@ -18,7 +18,6 @@
     ./dev.nix
     ./quickshell
     ./hyprlock.nix
-    ./rex
     ./herdr
   ];
 }
