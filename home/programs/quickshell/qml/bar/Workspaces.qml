@@ -9,6 +9,7 @@ Row {
     id: workspaces
 
     required property color accent
+    required property color dimColor
     property int sidePadding: 4
     readonly property var activeAddresses: Hyprland.monitors.values.map(monitor =>
         monitor.lastIpcObject?.specialWorkspace?.address || monitor.activeWorkspace?.address || "")
@@ -52,6 +53,7 @@ Row {
 
             required property HyprlandWorkspace modelData
             readonly property bool active: workspaces.activeAddresses.includes(modelData.address)
+            readonly property bool empty: modelData.toplevels.values.length === 0
 
             width: label.implicitWidth + 2 * workspaces.sidePadding
             height: label.implicitHeight
@@ -60,8 +62,12 @@ Row {
                 id: label
 
                 anchors.centerIn: parent
-                text: workspace.modelData.name.replace(/^special:/, "")
-                palette.windowText: workspace.active ? workspaces.accent : workspaces.palette.windowText
+                text: workspace.active ? "󰝥" : workspace.modelData.name.replace(/^special:/, "")
+                palette.windowText: {
+                    if (workspace.active)
+                        return workspaces.accent;
+                    return workspace.empty ? workspaces.dimColor : workspaces.palette.windowText;
+                }
             }
 
             HoverHandler {

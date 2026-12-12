@@ -40,6 +40,7 @@ PanelWindow {
             anchors.leftMargin: 4
             anchors.verticalCenter: content.verticalCenter
             accent: bar.theme.accent
+            dimColor: bar.theme.dim
         }
 
         DateTime {
