@@ -60,7 +60,7 @@ PanelWindow {
 
                 color: popup.theme.foreground
                 font.family: "Symbols Nerd Font Mono"
-                font.pixelSize: 20
+                font.pixelSize: 16
             }
 
             ProgressBar {

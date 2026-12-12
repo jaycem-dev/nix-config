@@ -41,6 +41,7 @@ PanelWindow {
             anchors.verticalCenter: content.verticalCenter
             accent: bar.theme.accent
             dimColor: bar.theme.dim
+            textColor: bar.theme.background
         }
 
         DateTime {

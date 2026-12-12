@@ -12,7 +12,7 @@ PanelWindow {
     id: popup
 
     required property QtObject theme
-    property int gap: 8
+    property int gap: 15
 
     anchors {
         top: true
@@ -211,7 +211,6 @@ PanelWindow {
                                     Layout.fillWidth: true
                                     visible: text.length > 0 && text !== appName.text
                                     color: popup.theme.foreground
-                                    font.bold: true
                                     font.pixelSize: 16
                                     textFormat: Text.PlainText
                                     wrapMode: Text.Wrap
