@@ -75,7 +75,7 @@ PanelWindow {
             anchors.right: content.right
             anchors.rightMargin: 4
             anchors.verticalCenter: content.verticalCenter
-            spacing: 2
+            spacing: 4
 
             NetworkStatus {
                 id: network
