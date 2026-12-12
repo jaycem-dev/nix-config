@@ -65,6 +65,14 @@ ShellRoot {
             }
 
             IpcHandler {
+                target: "shell"
+
+                function reload(): void {
+                    Quickshell.reload(true);
+                }
+            }
+
+            IpcHandler {
                 target: "launcher"
 
                 function toggle(): void {
