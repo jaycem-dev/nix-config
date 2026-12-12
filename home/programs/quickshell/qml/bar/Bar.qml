@@ -40,8 +40,6 @@ PanelWindow {
             anchors.leftMargin: 4
             anchors.verticalCenter: content.verticalCenter
             accent: bar.theme.accent
-            activeTextColor: bar.theme.background
-            borderRadius: bar.theme.borderRadius
         }
 
         DateTime {

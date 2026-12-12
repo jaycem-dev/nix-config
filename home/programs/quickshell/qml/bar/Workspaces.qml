@@ -9,13 +9,11 @@ Row {
     id: workspaces
 
     required property color accent
-    required property color activeTextColor
-    required property real borderRadius
-    property int sidePadding: 8
+    property int sidePadding: 4
     readonly property var activeAddresses: Hyprland.monitors.values.map(monitor =>
         monitor.lastIpcObject?.specialWorkspace?.address || monitor.activeWorkspace?.address || "")
 
-    spacing: 0
+    spacing: 4
 
     function isSpecial(address: string): bool {
         return /^special(?::|$)/.test(address);
@@ -58,20 +56,12 @@ Row {
             width: label.implicitWidth + 2 * workspaces.sidePadding
             height: label.implicitHeight
 
-            Rectangle {
-                anchors.fill: parent
-                height: workspace.height
-                visible: workspace.active
-                color: workspaces.accent
-                radius: workspaces.borderRadius
-            }
-
             Label {
                 id: label
 
                 anchors.centerIn: parent
                 text: workspace.modelData.name.replace(/^special:/, "")
-                palette.windowText: workspace.active ? workspaces.activeTextColor : workspaces.palette.windowText
+                palette.windowText: workspace.active ? workspaces.accent : workspaces.palette.windowText
             }
 
             HoverHandler {
