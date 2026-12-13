@@ -33,8 +33,7 @@
 (use-package flymake
     :commands flymake-show-buffer-diagnostics)
 
-(defvar-local +org-auto-sort-checkboxes nil
-    "Whether to sort checkboxes in this Org buffer, unchecked first.")
+(defvar-local +org-auto-sort-checkboxes t)
 
 (put '+org-auto-sort-checkboxes 'safe-local-variable #'booleanp)
 

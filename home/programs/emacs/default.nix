@@ -21,6 +21,7 @@ in
       epkgs.evil-collection
       epkgs.magit
       epkgs.nerd-icons-dired
+      epkgs.treesit-grammars.with-all-grammars
     ];
   };
 

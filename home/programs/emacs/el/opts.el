@@ -13,6 +13,24 @@
 
 (add-hook 'dired-mode-hook #'hl-line-mode)
 
+;; Use Nix-managed grammars with Emacs's built-in Tree-sitter modes.
+(require 'treesit)
+(when (treesit-available-p)
+    (setopt treesit-auto-install-grammar 'never
+            ;; `sh-mode' also handles Zsh and other non-Bash shells.
+            treesit-enabled-modes (delq 'bash-ts-mode (mapcar #'cdr treesit-major-mode-remap-alist)))
+    (when (treesit-language-available-p 'bash)
+        (add-to-list 'interpreter-mode-alist '("bash" . bash-ts-mode))
+        (add-to-list 'auto-mode-alist '("\\.\\(?:sh\\|bash\\)\\'\\|/\\.bashrc\\'" . bash-ts-mode)))
+    (when (treesit-language-available-p 'gomod)
+        (add-to-list 'auto-mode-alist '("/go\\.mod\\'" . go-mod-ts-mode)))
+    (when (treesit-language-available-p 'gowork)
+        (add-to-list 'auto-mode-alist '("/go\\.work\\'" . go-work-ts-mode)))
+    (when (and (treesit-language-available-p 'markdown)
+               (treesit-language-available-p 'markdown-inline))
+        (autoload 'markdown-ts-mode "markdown-ts-mode" nil t)
+        (add-to-list 'auto-mode-alist '("\\.\\(?:md\\|markdown\\)\\'" . markdown-ts-mode))))
+
 ;; Let Fido show candidates without eagerly opening a second completions window.
 (setopt completion-eager-display nil)
 (fido-vertical-mode 1)

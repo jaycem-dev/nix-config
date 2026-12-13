@@ -19,6 +19,53 @@ Notes call out where the local command behaves differently.
 - [ ] Setup LSP and Tree-sitter
 - [ ] Notify on agent state
 
+* Tree-sitter language support [26/27]
+[[file:default.nix][Nixpkgs supplies the grammars]] via
+=epkgs.treesit-grammars.with-all-grammars=. [[file:el/opts.el][The Emacs config]]
+enables the bundled Tree-sitter modes. The checked entries below are ready
+after applying the Home Manager generation and restarting Emacs.
+
+For a new language:
+
+1. Check the grammar with =M-:=, then evaluate
+   =(treesit-language-available-p 'nix)= (replace =nix= with the grammar name).
+   =t= means Emacs can load the parser; it does not mean a major mode exists.
+2. Check the mode with =C-h f nix-ts-mode RET= (replace =nix-ts-mode= with the
+   expected command). If it is missing, you need a major-mode package. If it
+   exists but isn't selected when you open the file, add a file association
+   or a major-mode remap.
+
+In an open file, =M-:= followed by =(treesit-parser-list)= confirms whether any
+Tree-sitter parsers are active in that buffer.
+
+- [ ] Nix — grammar included; requires the separate =nix-ts-mode= package
+- [X] Bash and =.sh= — =bash-ts-mode=; Zsh stays in =sh-mode=
+- [X] C — =c-ts-mode=
+- [X] C++ — =c++-ts-mode=
+- [X] C# — =csharp-ts-mode=
+- [X] CMake — =cmake-ts-mode=
+- [X] CSS — =css-ts-mode=
+- [X] Dockerfile — =dockerfile-ts-mode=
+- [X] Elixir — =elixir-ts-mode=
+- [X] Go — =go-ts-mode=
+- [X] Go modules — =go-mod-ts-mode=
+- [X] Go workspaces — =go-work-ts-mode=
+- [X] HEEx — =heex-ts-mode=
+- [X] HTML — =mhtml-ts-mode=
+- [X] Java — =java-ts-mode=
+- [X] JavaScript and JSX — =js-ts-mode=
+- [X] JSON — =json-ts-mode=
+- [X] Lua — =lua-ts-mode=
+- [X] Markdown — =markdown-ts-mode=
+- [X] PHP — =php-ts-mode=
+- [X] Python — =python-ts-mode=
+- [X] Ruby — =ruby-ts-mode=
+- [X] Rust — =rust-ts-mode=
+- [X] TOML — =toml-ts-mode=
+- [X] TSX — =tsx-ts-mode=
+- [X] TypeScript — =typescript-ts-mode=
+- [X] YAML — =yaml-ts-mode=
+
 * =SPC= — Direct commands [12/15]
 - [ ] =~= — Toggle last popup (Doom popup module)
 - [ ] =<= — Switch buffer across workspaces (built-in Emacs; workspace binding)
@@ -535,7 +582,3 @@ Locally =SPC o a= opens OpenCode (Agent Shell) instead of this prefix.
 - [X] =T= — Move window to its own tab (built-in tab-bar)
 - [X] =g t= — Next tab (Evil)
 - [X] =g T= — Previous tab (built-in tab-bar)
-
-# Local Variables:
-# +org-auto-sort-checkboxes: t
-# End:
