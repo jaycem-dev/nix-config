@@ -32,5 +32,5 @@ The pkg [nh](https://github.com/nix-community/nh) is configured to use `~/Projec
 ## Software
 
 - Compositor and tools: Hyprland, Custom Quickshell
-- Main programs: Neovim, Kitty
+- Main programs: Neovim, Emacs, Kitty
 - Theming: Stylix
