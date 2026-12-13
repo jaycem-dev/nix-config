@@ -40,8 +40,18 @@ hl.bind(mod .. "v", function()
 end, { desc = "Switch focus between tiled and floating windows" })
 
 hl.bind(mod .. "space", hl.dsp.exec_cmd("qs -c custom ipc call launcher toggle"))
+hl.bind(
+    mod .. "d",
+    hl.dsp.exec_cmd("qs -c custom ipc call notifications dismiss"),
+    { desc = "Dismiss last notification" }
+)
+hl.bind(
+    mod .. "i",
+    hl.dsp.exec_cmd("qs -c custom ipc call notifications activate"),
+    { desc = "Activate last notification" }
+)
 -- Hex voice dictation (GlobalShortcuts portal)
-hl.bind(mod .. "d", hl.dsp.global("anomaly.hex:dictation"), { desc = "Hex dictation" })
+hl.bind(mod2 .. "d", hl.dsp.global("anomaly.hex:dictation"), { desc = "Hex dictation" })
 hl.bind(mod2 .. "q", hl.dsp.exec_cmd("hyprshutdown"))
 hl.bind(
     mod2 .. "s",

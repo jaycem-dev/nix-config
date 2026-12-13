@@ -5,6 +5,7 @@ import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
 
@@ -42,6 +43,28 @@ PanelWindow {
         actionsSupported: true
         imageSupported: true
         onNotification: notification => notification.tracked = true
+    }
+
+    IpcHandler {
+        target: "notifications"
+
+        function dismiss(): void {
+            popup.lastNotification()?.dismiss();
+        }
+
+        function activate(): void {
+            popup.activateNotification(popup.lastNotification());
+        }
+    }
+
+    // IPC targets the bottom card in the stack.
+    function lastNotification(): Notification {
+        const notifications = server.trackedNotifications.values;
+        return notifications.length > 0 ? notifications[notifications.length - 1] : null;
+    }
+
+    function activateNotification(notification: Notification): void {
+        notification?.actions.find(action => action.identifier === "default")?.invoke();
     }
 
     Flickable {
@@ -94,14 +117,7 @@ PanelWindow {
 
                     TapHandler {
                         acceptedButtons: Qt.LeftButton
-                        onTapped: {
-                            const notification = card.modelData;
-                            const action = notification?.actions.find(action => action.identifier === "default");
-                            if (action)
-                                action.invoke();
-                            else if (notification?.desktopEntry)
-                                DesktopEntries.byId(notification.desktopEntry)?.execute();
-                        }
+                        onTapped: popup.activateNotification(card.modelData)
                     }
 
                     TapHandler {
