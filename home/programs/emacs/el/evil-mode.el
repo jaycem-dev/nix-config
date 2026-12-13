@@ -17,6 +17,15 @@
         (eval-region (region-beginning) (region-end))
         (eval-buffer)))
 
+(defun +toggle-shell ()
+    "Toggle the shell window without killing its process."
+    (interactive)
+    (if-let* ((window (get-buffer-window "*shell*")))
+        (quit-window nil window)
+        (shell)
+        (goto-char (point-max))
+        (evil-insert-state)))
+
 (use-package evil
     :init
     (setq evil-want-C-u-scroll t
@@ -171,6 +180,7 @@
         (+leader-key open-map "f" "Make frame" #'make-frame)
         (+leader-key open-map "F" "Select frame by name" #'select-frame-by-name)
         (+leader-key open-map "E" "Open Eshell" #'eshell)
+        (+leader-key open-map "t" "Toggle shell" #'+toggle-shell)
         (+leader-key open-map "T" "Open shell" #'shell)
 
         ;; <leader> p --- project

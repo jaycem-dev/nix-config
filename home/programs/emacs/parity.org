@@ -401,14 +401,13 @@ including Eglot suggestions when connected.
 - [ ] =J= — Create scheduled entry (Org Journal)
 - [ ] =s= — Search journal (Org Journal)
 
-* =SPC o= — Open [7/19]
+* =SPC o= — Open [8/19]
 - [ ] =d= — Start debugger (Dape, Doom helper)
 - [ ] =r= — Open REPL in other window (Doom eval helper; language REPL)
 - [ ] =R= — Open REPL in same window (Doom eval helper; language REPL)
 - [ ] =/= — Open directory in Dirvish (Dirvish)
 - [ ] =p= — Toggle project sidebar (Dirvish / Neotree / Treemacs)
 - [ ] =P= — Reveal file in project sidebar (Dirvish / Neotree / Treemacs)
-- [ ] =t= — Toggle terminal popup (built-in shell / term or vterm / GhostEL, Doom helper)
 - [ ] =e= — Toggle Eshell popup (built-in Eshell, Doom helper)
 - [ ] =o= — Reveal file in Finder (macOS Finder, Doom helper)
 - [ ] =O= — Reveal project in Finder (macOS Finder, Doom helper)
@@ -419,7 +418,8 @@ including Eglot suggestions when connected.
 - [X] =f= — Make frame (built-in Emacs)
 - [X] =F= — Select frame by name (built-in Emacs)
 - [X] =-= — Open Dired at current file (built-in Dired)
-- [X] =T= — Open shell here (built-in shell)
+- [X] =t= — Toggle the bottom shell and enter insert state when shown (built-in shell + Evil)
+- [X] =T= — Open or reuse shell in the bottom side window (built-in shell)
 - [X] =E= — Open Eshell here (built-in Eshell)
 
 ** =SPC o a= — Org agenda [0/4]

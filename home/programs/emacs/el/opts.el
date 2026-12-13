@@ -74,6 +74,12 @@
 ;; Share the filter across switchers without changing other buffer prompts.
 (advice-add 'read-buffer-to-switch :override #'+read-buffer-to-switch)
 
+;; Remove special buffers from list
+(add-to-list 'display-buffer-alist
+             '("\\`\\*shell\\*\\'" (display-buffer-in-side-window)
+               (side . bottom)
+               (window-height . 0.3)))
+
 ;; Keep generated Emacs files in XDG state.
 (require 'xdg)
 (let* ((state-directory (expand-file-name "emacs/" (xdg-state-home)))
