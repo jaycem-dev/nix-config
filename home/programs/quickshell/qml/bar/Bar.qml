@@ -40,6 +40,7 @@ PanelWindow {
             anchors.leftMargin: 4
             anchors.verticalCenter: content.verticalCenter
             accent: bar.theme.accent
+            borderRadius: bar.theme.borderRadius
             dimColor: bar.theme.dim
             textColor: bar.theme.background
         }

@@ -9,6 +9,7 @@ Row {
     id: workspaces
 
     required property color accent
+    required property real borderRadius
     required property color dimColor
     required property color textColor
     readonly property var activeAddresses: Hyprland.monitors.values.map(monitor =>
@@ -73,7 +74,7 @@ Row {
                 anchors.fill: parent
                 anchors.topMargin: 5
                 anchors.bottomMargin: 5
-                radius: height / 2
+                radius: workspaces.borderRadius
                 visible: workspace.active
                 color: workspaces.accent
             }
