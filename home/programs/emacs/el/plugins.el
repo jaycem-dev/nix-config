@@ -33,6 +33,9 @@
 (use-package flymake
     :commands flymake-show-buffer-diagnostics)
 
+(use-package nix-ts-mode
+    :mode "\\.nix\\'")
+
 (defvar-local +org-auto-sort-checkboxes t)
 
 (put '+org-auto-sort-checkboxes 'safe-local-variable #'booleanp)

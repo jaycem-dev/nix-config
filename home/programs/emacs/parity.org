@@ -18,8 +18,9 @@ Notes call out where the local command behaves differently.
 - [ ] Esc doesn't cancel key combo
 - [ ] Setup LSP and Tree-sitter
 - [ ] Notify on agent state
+- [ ] Improve LSP completion
 
-* Tree-sitter language support [26/27]
+* Tree-sitter language support [27/27]
 [[file:default.nix][Nixpkgs supplies the grammars]] via
 =epkgs.treesit-grammars.with-all-grammars=. [[file:el/opts.el][The Emacs config]]
 enables the bundled Tree-sitter modes. The checked entries below are ready
@@ -38,7 +39,6 @@ For a new language:
 In an open file, =M-:= followed by =(treesit-parser-list)= confirms whether any
 Tree-sitter parsers are active in that buffer.
 
-- [ ] Nix — grammar included; requires the separate =nix-ts-mode= package
 - [X] Bash and =.sh= — =bash-ts-mode=; Zsh stays in =sh-mode=
 - [X] C — =c-ts-mode=
 - [X] C++ — =c++-ts-mode=
@@ -57,6 +57,7 @@ Tree-sitter parsers are active in that buffer.
 - [X] JSON — =json-ts-mode=
 - [X] Lua — =lua-ts-mode=
 - [X] Markdown — =markdown-ts-mode=
+- [X] Nix — =nix-ts-mode= (Nixpkgs package)
 - [X] PHP — =php-ts-mode=
 - [X] Python — =python-ts-mode=
 - [X] Ruby — =ruby-ts-mode=
