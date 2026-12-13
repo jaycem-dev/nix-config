@@ -13,7 +13,7 @@ Parentheses name the package or built-in library that provides the behavior.
 “Doom helper” means Doom supplies the glue, not that Doom must be installed.
 For project commands, prefer built-in =project.el= where it fits; “Projectile in
 Doom” is a reference, not a recommendation to reinstall it.
-Checked items have a corresponding binding in [[file:el/evil-mode.el][the local Evil config]].
+Checked items have a corresponding binding in [[file:../home/programs/emacs/el/modules/+bindings.el][the local Evil config]].
 Notes call out where the local command behaves differently.
 
 * TODO To fix [1/5]
@@ -93,7 +93,7 @@ but do not isolate buffer lists like Doom workspaces.
 
 * TODO =SPC c= — Code [14/25]
 Eglot starts automatically for Nix, Lua, Bash, HTML, CSS, and JSON using the
-servers in [[file:../dev.nix][dev.nix]]. For other languages, use =M-x eglot=
+servers in [[file:../home/programs/dev.nix][dev.nix]]. For other languages, use =M-x eglot=
 with a compatible server installed. Use =C-SPC= for completion at point,
 including Eglot suggestions when connected.
 - [ ] =E= — Evaluate and replace region (Doom eval helper)
@@ -458,8 +458,8 @@ Locally =SPC o a= opens OpenCode (Agent Shell) instead of this prefix.
 
 * Completed
 ** DONE Tree-sitter language support [27/27]
-[[file:default.nix][Nixpkgs supplies the grammars]] via
-=epkgs.treesit-grammars.with-all-grammars=. [[file:el/opts.el][The Emacs config]]
+[[file:../home/programs/emacs/default.nix][Nixpkgs supplies the grammars]] via
+=epkgs.treesit-grammars.with-all-grammars=. [[file:../home/programs/emacs/el/modules/+programming.el][The Emacs config]]
 enables the bundled Tree-sitter modes. The checked entries below are ready
 after applying the Home Manager generation and restarting Emacs.
 

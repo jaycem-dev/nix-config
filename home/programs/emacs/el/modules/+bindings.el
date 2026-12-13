@@ -1,4 +1,12 @@
-;;; evil-mode.el --- Evil and leader keybindings -*- lexical-binding: t; -*-
+;;; +bindings.el --- Global keys and leader maps -*- lexical-binding: t; -*-
+
+(use-package which-key
+    :config
+    (setq which-key-idle-delay 0.3
+          which-key-separator " → "
+          which-key-add-column-padding 5)
+    (add-to-list 'which-key-replacement-alist '((nil . "\\`ignore\\'") . t))
+    (which-key-mode 1))
 
 (defun +leader-key (map key desc command)
     "Bind KEY in MAP to COMMAND with DESC as its which-key label."
@@ -7,22 +15,6 @@
 (defun +leader-prefix (map name prefix-map)
     "Bind PREFIX-MAP under the first letter of NAME in MAP."
     (+leader-key map (substring name 0 1) name prefix-map))
-
-(defun +eval-elisp-buffer-or-region ()
-    "Evaluate the active region or the current Emacs Lisp buffer."
-    (interactive)
-    (unless (derived-mode-p 'emacs-lisp-mode 'lisp-interaction-mode)
-        (user-error "This command evaluates Emacs Lisp buffers"))
-    (if (use-region-p)
-        (eval-region (region-beginning) (region-end))
-        (eval-buffer)))
-
-(defun +switch-project-buffer ()
-    "Switch buffers in the current project, or globally outside a project."
-    (interactive)
-    (call-interactively (if (project-current)
-                            #'project-switch-to-buffer
-                          #'switch-to-buffer)))
 
 (defun +toggle-shell ()
     "Toggle the shell window without killing its process."
@@ -33,12 +25,7 @@
         (goto-char (point-max))
         (evil-insert-state)))
 
-(use-package evil
-    :init
-    (setq evil-want-C-u-scroll t
-          evil-want-keybinding nil)
-    :config
-    (evil-mode 1)
+(with-eval-after-load 'evil
     (evil-define-key 'normal 'global (kbd "gcc") #'comment-line)
     (evil-define-key 'visual 'global (kbd "gc") #'comment-or-uncomment-region)
     (evil-set-leader '(normal visual) (kbd "SPC"))
@@ -265,10 +252,3 @@
                           open-map project-map quit-map search-map toggle-map))
             (+leader-key map "<escape>" "ignore" #'ignore))
         (evil-define-key '(normal visual) 'global (kbd "<leader>") leader-map)))
-
-(use-package evil-collection
-    :after evil
-    :custom
-    (evil-collection-key-blacklist '("SPC"))
-    :config
-    (evil-collection-init))
