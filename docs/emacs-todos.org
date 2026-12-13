@@ -1,5 +1,7 @@
-#+title: Doom Emacs leader key parity
+#+title: Emacs TODOs
+#+description: Doom keybind parity and general missing features or issues.
 #+startup: overview
+#+property: COOKIE_DATA checkbox
 
 Reference: [[https://github.com/doomemacs/modules/blob/1fa9a1377c79fc5f6b7dc79375a943640fff8c17/modules/config/default/%2Bevil-bindings.el#L352-L892][Doom's default Evil leader bindings]].
 This tracks the global leader map, including optional module bindings from that
@@ -14,14 +16,448 @@ Doom” is a reference, not a recommendation to reinstall it.
 Checked items have a corresponding binding in [[file:el/evil-mode.el][the local Evil config]].
 Notes call out where the local command behaves differently.
 
-* To fix [1/5]
+* TODO To fix [1/5]
 - [ ] Esc doesn't cancel key combo
 - [ ] Notify on agent state
 - [ ] Improve LSP completion
 - [ ] Setup autofmt on save
 - [X] Setup LSP and Tree-sitter
 
-* Tree-sitter language support [27/27]
+* TODO =SPC= — Direct commands [12/15]
+- [ ] =~= — Toggle last popup (Doom popup module)
+- [ ] =<= — Switch buffer across workspaces (built-in Emacs; workspace binding)
+- [ ] ='= — Resume last search (Vertico / Ivy / Helm)
+- [X] =RET= — Jump to bookmark (built-in bookmark)
+- [X] =;= — Evaluate Lisp expression (built-in Emacs)
+- [X] =:= — Run command by name (built-in Emacs)
+- [X] =x= — Open scratch buffer (built-in Emacs); Doom toggles it
+- [X] =X= — Capture to Org (Org)
+- [X] =u= — Universal argument (built-in Emacs)
+- [X] =.= — Find file (built-in Emacs)
+- [X] =,= — Switch buffer or workspace buffer (built-in Emacs / persp-mode); local binding is not workspace-scoped
+- [X] ~`~ — Switch to last buffer (Evil)
+- [X] =*= — Search project for symbol at point (built-in project.el); prompts with the symbol as the default
+- [X] =/= — Search project (built-in project.el alternative; Doom uses completion-specific search)
+- [X] =SPC= — Find file in project (built-in project.el; Projectile in Doom)
+
+* TODO =SPC TAB= — Workspaces (optional: Doom workspaces) [9/16]
+Locally, the checked bindings manage built-in tabs, which save window layouts
+but do not isolate buffer lists like Doom workspaces.
+- [ ] =N= — New named workspace (persp-mode, Doom helper)
+- [ ] =l= — Load workspace from file (persp-mode, Doom helper)
+- [ ] =s= — Save workspace to file (persp-mode, Doom helper)
+- [ ] =x= — Kill session (persp-mode, Doom helper)
+- [ ] =D= — Delete saved workspace (persp-mode, Doom helper)
+- [ ] =R= — Restore last session (persp-mode, Doom helper)
+- [ ] =0= — Switch to final workspace (persp-mode, Doom helper)
+- [X] =TAB= — Toggle tab bar (built-in tab-bar)
+- [X] =.= — Switch tab by name (built-in tab-bar)
+- [X] ~`~ — Switch to last tab (built-in tab-bar)
+- [X] =n= — New tab (built-in tab-bar)
+- [X] =d= — Close current tab (built-in tab-bar)
+- [X] =r= — Rename tab (built-in tab-bar)
+- [X] =]= — Next tab (built-in tab-bar)
+- [X] =[= — Previous tab (built-in tab-bar)
+- [X] =1= through =9= — Switch to numbered tab (built-in tab-bar)
+
+* TODO =SPC b= — Buffers [20/29]
+- [ ] =-= — Toggle narrowing (Doom helper)
+- [ ] =B= — Switch buffer across workspaces (built-in Emacs; workspace binding)
+- [ ] =I= — List workspace buffers (Ibuffer + persp-mode, Doom helper)
+- [ ] =K= — Kill all buffers (Doom helper)
+- [ ] =O= — Kill other buffers (Doom helper)
+- [ ] =u= — Save buffer as root (TRAMP, Doom helper)
+- [ ] =x= — Pop up scratch buffer (Doom helper)
+- [ ] =y= — Copy buffer contents (Doom helper)
+- [ ] =Z= — Kill buried buffers (Doom helper)
+- [X] =[= — Previous buffer (built-in Emacs)
+- [X] =]= — Next buffer (built-in Emacs)
+- [X] =b= — Switch buffer or workspace buffer (built-in Emacs / persp-mode); local binding switches buffers without workspace filtering
+- [X] =c= — Clone buffer (built-in Emacs)
+- [X] =C= — Clone buffer in other window (built-in Emacs)
+- [X] =d= — Kill current buffer (built-in Emacs)
+- [X] =i= — List buffers (built-in Ibuffer)
+- [X] =k= — Kill current buffer (built-in Emacs)
+- [X] =l= — Switch to last buffer (Evil)
+- [X] =m= — Set bookmark (built-in bookmark)
+- [X] =M= — Delete bookmark (built-in bookmark)
+- [X] =n= — Next buffer (built-in Emacs)
+- [X] =N= — New empty buffer (Evil)
+- [X] =p= — Previous buffer (built-in Emacs)
+- [X] =r= — Revert buffer (built-in Emacs)
+- [X] =R= — Rename buffer (built-in Emacs)
+- [X] =s= — Save buffer (built-in Emacs)
+- [X] =S= — Save all buffers (Evil)
+- [X] =X= — Switch to scratch buffer (built-in Emacs)
+- [X] =z= — Bury buffer (built-in Emacs)
+
+* TODO =SPC c= — Code [14/25]
+Eglot starts automatically for Nix, Lua, Bash, HTML, CSS, and JSON using the
+servers in [[file:../dev.nix][dev.nix]]. For other languages, use =M-x eglot=
+with a compatible server installed. Use =C-SPC= for completion at point,
+including Eglot suggestions when connected.
+- [ ] =E= — Evaluate and replace region (Doom eval helper)
+- [ ] =j= — Find symbol in current workspace (Consult Eglot / consult-lsp / lsp-ivy / helm-lsp)
+- [ ] =J= — Find symbol across workspaces (consult-lsp / lsp-ivy / helm-lsp)
+- [ ] =l= — Open LSP command map (lsp-mode, Doom helper)
+- [ ] =R= — Show references tree (lsp-treemacs)
+- [ ] =s= — Send buffer or region to REPL (Doom eval helper; language REPL)
+- [ ] =S= — Show symbol tree (lsp-treemacs)
+- [ ] =W= — Delete trailing newlines (Doom helper)
+- [ ] =X= — Show errors tree (lsp-treemacs)
+- [ ] =y= — Show incoming call hierarchy (lsp-treemacs)
+- [ ] =Y= — Show outgoing call hierarchy (lsp-treemacs)
+- [X] =a= — Apply code action (Eglot)
+- [X] =c= — Compile (built-in compile)
+- [X] =C= — Recompile (built-in compile)
+- [X] =d= — Jump to definition (built-in xref)
+- [X] =D= — Jump to references (built-in xref)
+- [X] =e= — Evaluate buffer or region (Doom eval helper); local binding supports Emacs Lisp only
+- [X] =f= — Format buffer or region (Eglot)
+- [X] =i= — Find implementations (Eglot)
+- [X] =k= — Show documentation buffer (built-in ElDoc); Doom uses its lookup dispatch
+- [X] =o= — Organize imports (Eglot; lsp-mode in Doom)
+- [X] =r= — Rename symbol (Eglot)
+- [X] =t= — Find type definition (Eglot)
+- [X] =w= — Delete trailing whitespace (built-in Emacs)
+- [X] =x= — List current buffer's diagnostics (built-in Flymake)
+
+* TODO =SPC d= — Debugger (optional: Doom debugger) [0/24]
+- [ ] =d= — Start debugging (Dape)
+- [ ] =p= — Pause (Dape)
+- [ ] =c= — Continue (Dape)
+- [ ] =n= — Step over (Dape)
+- [ ] =s= — Step in (Dape)
+- [ ] =o= — Step out (Dape)
+- [ ] =r= — Restart (Dape)
+- [ ] =i= — Open debugger info (Dape)
+- [ ] =R= — Open debug REPL (Dape)
+- [ ] =m= — Inspect memory (Dape)
+- [ ] =M= — Disassemble (Dape)
+- [ ] =l= — Set log breakpoint (Dape)
+- [ ] =e= — Set conditional breakpoint (Dape)
+- [ ] =h= — Set hit-count breakpoint (Dape)
+- [ ] =b= — Toggle breakpoint (Dape)
+- [ ] =B= — Remove all breakpoints (Dape)
+- [ ] =t= — Select thread (Dape)
+- [ ] =S= — Select stack frame (Dape)
+- [ ] =>= — Select next stack frame (Dape)
+- [ ] =<= — Select previous stack frame (Dape)
+- [ ] =x= — Evaluate expression (Dape)
+- [ ] =w= — Watch expression (Dape)
+- [ ] =D= — Disconnect and quit (Dape)
+- [ ] =q= — Quit debugger (Dape)
+
+* TODO =SPC f= — Files [7/20]
+- [ ] =C= — Copy current file (Doom helper)
+- [ ] =D= — Delete current file (Doom helper)
+- [ ] =e= — Find file in Emacs directory (Doom helper)
+- [ ] =E= — Browse Emacs directory (Dired, Doom helper)
+- [ ] =h= — Find heading in literate config (Org, Doom literate module)
+- [ ] =l= — Locate file (built-in locate; external locate command)
+- [ ] =p= — Find file in private config (Doom helper)
+- [ ] =P= — Browse private config (Dired, Doom helper)
+- [ ] =R= — Rename or move current file (Doom helper)
+- [ ] =u= — Find file as root (TRAMP, Doom helper)
+- [ ] =U= — Reopen current file as root (TRAMP, Doom helper)
+- [ ] =y= — Copy file path (Doom helper)
+- [ ] =Y= — Copy file path relative to project root (Doom helper)
+- [X] =c= — Open project .editorconfig (built-in EditorConfig)
+- [X] =d= — Browse a directory (Dired, Doom helper); local binding uses =find-file= and also opens files
+- [X] =f= — Find file (built-in Emacs)
+- [X] =F= — Find files by name below a directory (built-in Find Dired); results open in Dired
+- [X] =r= — Open recent file (built-in recentf)
+- [X] =s= — Save file (built-in Emacs)
+- [X] =S= — Save file as (built-in Emacs)
+
+* TODO =SPC g= — Git [13/21]
+- [ ] =y= — Copy remote link to file or region (git-link, Doom helper)
+- [ ] =Y= — Copy repository homepage link (git-link, Doom helper)
+- [ ] =t= — Browse file history (git-timemachine)
+- [ ] =r= — Revert hunk at point (diff-hl, Doom helper)
+- [ ] =s= — Stage hunk at point (diff-hl, Doom helper)
+- [ ] =]= — Next change hunk (diff-hl, Doom helper)
+- [ ] =[= — Previous change hunk (diff-hl, Doom helper)
+- [ ] ='= — Open forge dispatch menu (Forge)
+- [X] =R= — Revert file (built-in VC)
+- [X] =/= — Open dispatch menu (Magit)
+- [X] =.= — Open file dispatch menu (Magit)
+- [X] =b= — Check out branch (Magit)
+- [X] =g= — Show status (Magit)
+- [X] =G= — Show status here (Magit)
+- [X] =D= — Delete tracked file (Magit)
+- [X] =B= — Blame current file (Magit)
+- [X] =C= — Clone repository (Magit)
+- [X] =F= — Fetch (Magit)
+- [X] =L= — Show current file log (Magit)
+- [X] =S= — Stage current file (Magit)
+- [X] =U= — Unstage current file (Magit)
+
+** TODO =SPC g f= — Find [3/5]
+- [ ] =i= — Find issue (Forge)
+- [ ] =p= — Find pull request (Forge)
+- [X] =f= — Find file at a revision (Magit)
+- [X] =g= — Find Git config file (Magit)
+- [X] =c= — Show commit (Magit)
+
+** TODO =SPC g o= — Open in browser [0/8]
+- [ ] =o= — Open remote link to file or region (git-link, Doom helper)
+- [ ] =h= — Open repository homepage (git-link, Doom helper)
+- [ ] =r= — Browse remote (Forge)
+- [ ] =c= — Browse commit (Forge)
+- [ ] =i= — Browse an issue (Forge)
+- [ ] =p= — Browse a pull request (Forge)
+- [ ] =I= — Browse issues (Forge)
+- [ ] =P= — Browse pull requests (Forge)
+
+** TODO =SPC g l= — List [2/6]
+- [ ] =g= — List gists (Doom gist module)
+- [ ] =i= — List issues (Forge)
+- [ ] =p= — List pull requests (Forge)
+- [ ] =n= — List notifications (Forge)
+- [X] =r= — List repositories (Magit)
+- [X] =s= — List submodules (Magit)
+
+** TODO =SPC g c= — Create [5/7]
+- [ ] =i= — Create issue (Forge)
+- [ ] =p= — Create pull request (Forge)
+- [X] =r= — Initialize repository (Magit)
+- [X] =R= — Clone repository (Magit)
+- [X] =c= — Create commit (Magit)
+- [X] =f= — Create fixup commit (Magit)
+- [X] =b= — Create and check out branch (Magit)
+
+* TODO =SPC i= — Insert [4/8]
+- [ ] =f= — Insert current file name (Doom helper)
+- [ ] =F= — Insert current file path (Doom helper)
+- [ ] =p= — Prompt in Evil Ex for shell-output insertion (Evil)
+- [ ] =s= — Insert snippet (Yasnippet)
+- [X] =e= — Insert emoji (built-in emoji)
+- [X] =r= — Show registers (Evil)
+- [X] =u= — Insert Unicode character (built-in Emacs)
+- [X] =y= — Insert from kill ring (built-in Emacs)
+
+* TODO =SPC l= — Live share (optional: Doom collab) [0/16]
+- [ ] =b= — Switch to shared buffer (CRDT)
+- [ ] =c= — Connect to session (CRDT)
+- [ ] =d= — Disconnect from session (CRDT)
+- [ ] =f= — Toggle following another cursor (CRDT)
+- [ ] =F= — Stop following cursor (CRDT)
+- [ ] =g= — Jump to another user's cursor (CRDT)
+- [ ] =i= — List shared buffers (CRDT)
+- [ ] =k= — Kick user as host (CRDT)
+- [ ] =l= — List sessions (CRDT)
+- [ ] =s= — Share current buffer (CRDT)
+- [ ] =S= — Stop sharing current buffer (CRDT)
+- [ ] =u= — List connected users (CRDT)
+- [ ] =x= — Stop session as host (CRDT)
+- [ ] =y= — Copy session URL (CRDT)
+- [ ] =]= — Jump to next user's cursor (CRDT)
+- [ ] =[= — Jump to previous user's cursor (CRDT)
+
+* TODO =SPC n= — Notes [9/20]
+- [ ] =*= — Search notes for symbol at point (Doom search helper)
+- [ ] =b= — Open bibliographic notes (Citar / ivy-bibtex / helm-bibtex)
+- [ ] =c= — Toggle last clock (Org, Doom helper)
+- [ ] =d= — Open notes browser (Deft)
+- [ ] =e= — Open document notes (Org Noter)
+- [ ] =f= — Find file in notes (Doom helper)
+- [ ] =F= — Browse notes directory (Dired, Doom helper)
+- [ ] =s= — Search notes (Org, Doom helper)
+- [ ] =S= — Search agenda headlines (Org, Doom helper)
+- [ ] =y= — Export to clipboard (Org, Doom helper)
+- [ ] =Y= — Export to clipboard as rich text (Org, Doom helper)
+- [X] =a= — Open agenda (Org)
+- [X] =C= — Cancel current clock (Org)
+- [X] =l= — Store link (Org)
+- [X] =m= — Search by tag (Org)
+- [X] =n= — Capture note (Org)
+- [X] =N= — Go to capture target (Org)
+- [X] =o= — Go to active clock (Org)
+- [X] =t= — List TODOs (Org)
+- [X] =v= — Search agenda (Org)
+
+** TODO =SPC n r= — Roam [0/9]
+- [ ] =a= — Open random node (Org Roam)
+- [ ] =f= — Find node (Org Roam)
+- [ ] =F= — Find reference (Org Roam)
+- [ ] =g= — Show graph (Org Roam)
+- [ ] =i= — Insert node (Org Roam)
+- [ ] =n= — Capture to node (Org Roam)
+- [ ] =r= — Toggle Roam buffer (Org Roam)
+- [ ] =R= — Open dedicated Roam buffer (Org Roam)
+- [ ] =s= — Sync database (Org Roam)
+
+*** TODO =SPC n r d= — Browse by date [0/12]
+- [ ] =b= — Previous daily note (Org Roam)
+- [ ] =d= — Open a date (Org Roam)
+- [ ] =D= — Capture to a date (Org Roam)
+- [ ] =f= — Next daily note (Org Roam)
+- [ ] =m= — Open tomorrow (Org Roam)
+- [ ] =M= — Capture to tomorrow (Org Roam)
+- [ ] =n= — Capture to today (Org Roam)
+- [ ] =t= — Open today (Org Roam)
+- [ ] =T= — Capture to today (Org Roam)
+- [ ] =y= — Open yesterday (Org Roam)
+- [ ] =Y= — Capture to yesterday (Org Roam)
+- [ ] =-= — Browse dailies directory (Org Roam)
+
+** TODO =SPC n j= — Journal [0/3]
+- [ ] =j= — Create journal entry (Org Journal)
+- [ ] =J= — Create scheduled entry (Org Journal)
+- [ ] =s= — Search journal (Org Journal)
+
+* TODO =SPC o= — Open [8/19]
+- [ ] =d= — Start debugger (Dape, Doom helper)
+- [ ] =r= — Open REPL in other window (Doom eval helper; language REPL)
+- [ ] =R= — Open REPL in same window (Doom eval helper; language REPL)
+- [ ] =/= — Open directory in Dirvish (Dirvish)
+- [ ] =p= — Toggle project sidebar (Dirvish / Neotree / Treemacs)
+- [ ] =P= — Reveal file in project sidebar (Dirvish / Neotree / Treemacs)
+- [ ] =e= — Toggle Eshell popup (built-in Eshell, Doom helper)
+- [ ] =o= — Reveal file in Finder (macOS Finder, Doom helper)
+- [ ] =O= — Reveal project in Finder (macOS Finder, Doom helper)
+- [ ] =D= — Manage Docker (docker.el)
+- [ ] =m= — Open mail (mu4e / Notmuch / Wanderlust)
+- [X] =A= — Open agenda (Org)
+- [X] =b= — Open file in browser (built-in browse-url)
+- [X] =f= — Make frame (built-in Emacs)
+- [X] =F= — Select frame by name (built-in Emacs)
+- [X] =-= — Open Dired at current file (built-in Dired)
+- [X] =t= — Toggle the bottom shell and enter insert state when shown (built-in shell + Evil)
+- [X] =T= — Open or reuse shell in the bottom side window (built-in shell)
+- [X] =E= — Open Eshell here (built-in Eshell)
+
+** TODO =SPC o a= — Org agenda [0/4]
+Locally =SPC o a= opens OpenCode (Agent Shell) instead of this prefix.
+
+- [ ] =a= — Open agenda (Org)
+- [ ] =t= — List TODOs (Org)
+- [ ] =m= — Search tags (Org)
+- [ ] =v= — Search agenda (Org)
+
+** TODO =SPC o l= — LLM [0/10]
+- [ ] =a= — Add text to context (gptel)
+- [ ] =e= — Explain selection (gptel)
+- [ ] =f= — Add file to context (gptel)
+- [ ] =l= — Open chat (gptel)
+- [ ] =L= — Open chat in same window (gptel, Doom helper)
+- [ ] =s= — Send prompt (gptel)
+- [ ] =m= — Open menu (gptel)
+- [ ] =r= — Rewrite selection (gptel)
+- [ ] =o= — Set Org topic (gptel)
+- [ ] =O= — Set Org properties (gptel)
+
+** TODO =SPC o s= — Send to application (macOS) [0/6]
+- [ ] =t= — Send current path to Transmit (Transmit, Doom helper)
+- [ ] =T= — Send project to Transmit (Transmit, Doom helper)
+- [ ] =l= — Send current path to LaunchBar (LaunchBar, Doom helper)
+- [ ] =L= — Send project to LaunchBar (LaunchBar, Doom helper)
+- [ ] =i= — Open in iTerm (iTerm, Doom helper)
+- [ ] =I= — Open in a new iTerm window (iTerm, Doom helper)
+
+* TODO =SPC p= — Projects [15/24]
+- [ ] =>= — Browse another project (Doom helper)
+- [ ] =F= — Find file in another project (Doom helper)
+- [ ] =g= — Configure project using its project-type command (Projectile in Doom)
+- [ ] =i= — Invalidate project file cache (Projectile in Doom)
+- [ ] =r= — Find recent project files (Projectile in Doom)
+- [ ] =R= — Run project using its project-type command (Projectile in Doom)
+- [ ] =T= — Test project using its project-type command (Projectile in Doom)
+- [ ] =x= — Toggle project scratch buffer (Doom helper)
+- [ ] =X= — Switch to project scratch buffer (Doom helper)
+- [X] =.= — Browse project root (built-in project.el + Dired)
+- [X] =!= — Run shell command at project root (built-in project.el)
+- [X] =&= — Run asynchronous shell command at project root (built-in project.el)
+- [X] =a= — Remember project (built-in project.el)
+- [X] =b= — Switch to project buffer (built-in project.el)
+- [X] =c= — Compile in project (built-in project.el)
+- [X] =C= — Repeat last project task (Projectile in Doom); local binding recompiles only
+- [X] =d= — Forget project (built-in project.el)
+- [X] =D= — Discover projects under a directory (built-in project.el)
+- [X] =e= — Edit project directory locals (built-in project.el); local binding opens Customize
+- [X] =f= — Find project file (built-in project.el)
+- [X] =k= — Kill project buffers (built-in project.el)
+- [X] =o= — Find sibling file (built-in Emacs)
+- [X] =p= — Switch project (built-in project.el)
+- [X] =s= — Save project buffers (built-in project.el)
+
+* TODO =SPC q= — Quit and session [8/11]
+- [ ] =d= — Restart Emacs server (Doom helper)
+- [ ] =F= — Clear current frame's buffers (Doom helper)
+- [ ] =L= — Restore session from file (Doom session helper)
+- [X] =f= — Delete frame (built-in Emacs)
+- [X] =K= — Quit Emacs including daemon (built-in Emacs)
+- [X] =q= — Quit Emacs or close client frame (built-in Emacs)
+- [X] =Q= — Quit without saving (Evil)
+- [X] =s= — Quick-save session (built-in desktop.el)
+- [X] =l= — Restore session (built-in desktop.el); use =C-u= to choose a directory
+- [X] =S= — Save session to a directory (built-in desktop.el)
+- [X] =r= — Restart Emacs (built-in Emacs)
+
+* TODO =SPC r= — Remote deployment (optional: Doom upload) [0/14]
+- [ ] =b= — Browse remote root (ssh-deploy)
+- [ ] =B= — Browse relative remote path (ssh-deploy)
+- [ ] =d= — Download remote file (ssh-deploy)
+- [ ] =D= — Delete local and remote files (ssh-deploy)
+- [ ] =e= — Open Eshell at remote root (ssh-deploy + built-in Eshell)
+- [ ] =E= — Open Eshell at relative remote path (ssh-deploy + built-in Eshell)
+- [ ] =m= — Rename or move local and remote files (ssh-deploy)
+- [ ] =o= — Open remote counterpart to current file (ssh-deploy)
+- [ ] =s= — Run deployment script (ssh-deploy)
+- [ ] =u= — Upload local file (ssh-deploy)
+- [ ] =U= — Force upload local file (ssh-deploy)
+- [ ] =x= — Diff local and remote files (ssh-deploy)
+- [ ] =.= — Browse remote files (ssh-deploy)
+- [ ] =>= — Detect remote changes (ssh-deploy)
+
+* TODO =SPC s= — Search [12/24]
+- [ ] =d= — Search current directory (Doom completion-specific search helper)
+- [ ] =e= — Search Emacs config directory (Doom completion-specific search helper)
+- [ ] =f= — Locate file (built-in locate; external locate command)
+- [ ] =I= — Jump to symbol across open buffers (Consult / Helm)
+- [ ] =l= — Open visible link (link-hint)
+- [ ] =o= — Look up online (Doom lookup module)
+- [ ] =O= — Choose an online lookup provider (Doom lookup module)
+- [ ] =k= — Search local docsets (Doom lookup module)
+- [ ] =K= — Search all docsets (Doom lookup module)
+- [ ] =P= — Search another project (Doom completion-specific search helper)
+- [ ] =T= — Look up synonyms (Doom lookup module)
+- [ ] =u= — Visualize undo history (Vundo / undo-tree)
+- [X] =b= — Search current buffer (built-in Isearch)
+- [X] =B= — Search selected open buffers (built-in multi-isearch); Doom searches all open buffers
+- [X] =D= — Search a directory recursively (built-in Grep)
+- [X] =i= — Jump to symbol (built-in Imenu)
+- [X] =L= — Jump to link from a menu (built-in ffap)
+- [X] =j= — Show jump list (Evil)
+- [X] =m= — Jump to bookmark (built-in bookmark)
+- [X] =p= — Search project (built-in project.el alternative; Doom uses completion-specific search)
+- [X] =r= — Show marks (Evil)
+- [X] =s= — Search current buffer (built-in Isearch)
+- [X] =S= — Search buffer for symbol at point (built-in Isearch)
+- [X] =t= — Look up dictionary definition (built-in Dictionary)
+
+* TODO =SPC t= — Toggles [7/17]
+- [ ] =b= — Toggle large text (Doom helper)
+- [ ] =d= — Toggle changed-line highlights (diff-hl)
+- [ ] =g= — Toggle edit-operation highlights (Evil Goggles)
+- [ ] =i= — Toggle indent guides (indent-bars)
+- [ ] =I= — Toggle tabs vs. spaces (Doom helper)
+- [ ] =m= — Toggle minimap (demap)
+- [ ] =p= — Toggle Org presentation mode (org-tree-slide)
+- [ ] =s= — Toggle spell checking (Spell-Fu / built-in Flyspell)
+- [ ] =z= — Toggle Zen mode (writeroom-mode, Doom helper)
+- [ ] =Z= — Toggle fullscreen Zen mode (writeroom-mode, Doom helper)
+- [X] =c= — Toggle fill-column indicator (built-in Emacs)
+- [X] =f= — Toggle syntax checking (built-in Flymake)
+- [X] =F= — Toggle frame fullscreen (built-in Emacs)
+- [X] =l= — Toggle line numbers (built-in Emacs); Doom can also cycle number styles
+- [X] =r= — Toggle read-only mode (built-in Emacs)
+- [X] =v= — Toggle display of invisible text (built-in Emacs)
+- [X] =w= — Toggle soft wrapping (built-in visual-line-mode)
+
+* Completed
+** DONE Tree-sitter language support [27/27]
 [[file:default.nix][Nixpkgs supplies the grammars]] via
 =epkgs.treesit-grammars.with-all-grammars=. [[file:el/opts.el][The Emacs config]]
 enables the bundled Tree-sitter modes. The checked entries below are ready
@@ -68,211 +504,7 @@ Tree-sitter parsers are active in that buffer.
 - [X] TypeScript — =typescript-ts-mode=
 - [X] YAML — =yaml-ts-mode=
 
-* =SPC= — Direct commands [12/15]
-- [ ] =~= — Toggle last popup (Doom popup module)
-- [ ] =<= — Switch buffer across workspaces (built-in Emacs; workspace binding)
-- [ ] ='= — Resume last search (Vertico / Ivy / Helm)
-- [X] =RET= — Jump to bookmark (built-in bookmark)
-- [X] =;= — Evaluate Lisp expression (built-in Emacs)
-- [X] =:= — Run command by name (built-in Emacs)
-- [X] =x= — Open scratch buffer (built-in Emacs); Doom toggles it
-- [X] =X= — Capture to Org (Org)
-- [X] =u= — Universal argument (built-in Emacs)
-- [X] =.= — Find file (built-in Emacs)
-- [X] =,= — Switch buffer or workspace buffer (built-in Emacs / persp-mode); local binding is not workspace-scoped
-- [X] ~`~ — Switch to last buffer (Evil)
-- [X] =*= — Search project for symbol at point (built-in project.el); prompts with the symbol as the default
-- [X] =/= — Search project (built-in project.el alternative; Doom uses completion-specific search)
-- [X] =SPC= — Find file in project (built-in project.el; Projectile in Doom)
-
-* =SPC TAB= — Workspaces (optional: Doom workspaces) [9/16]
-Locally, the checked bindings manage built-in tabs, which save window layouts
-but do not isolate buffer lists like Doom workspaces.
-- [ ] =N= — New named workspace (persp-mode, Doom helper)
-- [ ] =l= — Load workspace from file (persp-mode, Doom helper)
-- [ ] =s= — Save workspace to file (persp-mode, Doom helper)
-- [ ] =x= — Kill session (persp-mode, Doom helper)
-- [ ] =D= — Delete saved workspace (persp-mode, Doom helper)
-- [ ] =R= — Restore last session (persp-mode, Doom helper)
-- [ ] =0= — Switch to final workspace (persp-mode, Doom helper)
-- [X] =TAB= — Toggle tab bar (built-in tab-bar)
-- [X] =.= — Switch tab by name (built-in tab-bar)
-- [X] ~`~ — Switch to last tab (built-in tab-bar)
-- [X] =n= — New tab (built-in tab-bar)
-- [X] =d= — Close current tab (built-in tab-bar)
-- [X] =r= — Rename tab (built-in tab-bar)
-- [X] =]= — Next tab (built-in tab-bar)
-- [X] =[= — Previous tab (built-in tab-bar)
-- [X] =1= through =9= — Switch to numbered tab (built-in tab-bar)
-
-* =SPC b= — Buffers [20/29]
-- [ ] =-= — Toggle narrowing (Doom helper)
-- [ ] =B= — Switch buffer across workspaces (built-in Emacs; workspace binding)
-- [ ] =I= — List workspace buffers (Ibuffer + persp-mode, Doom helper)
-- [ ] =K= — Kill all buffers (Doom helper)
-- [ ] =O= — Kill other buffers (Doom helper)
-- [ ] =u= — Save buffer as root (TRAMP, Doom helper)
-- [ ] =x= — Pop up scratch buffer (Doom helper)
-- [ ] =y= — Copy buffer contents (Doom helper)
-- [ ] =Z= — Kill buried buffers (Doom helper)
-- [X] =[= — Previous buffer (built-in Emacs)
-- [X] =]= — Next buffer (built-in Emacs)
-- [X] =b= — Switch buffer or workspace buffer (built-in Emacs / persp-mode); local binding switches buffers without workspace filtering
-- [X] =c= — Clone buffer (built-in Emacs)
-- [X] =C= — Clone buffer in other window (built-in Emacs)
-- [X] =d= — Kill current buffer (built-in Emacs)
-- [X] =i= — List buffers (built-in Ibuffer)
-- [X] =k= — Kill current buffer (built-in Emacs)
-- [X] =l= — Switch to last buffer (Evil)
-- [X] =m= — Set bookmark (built-in bookmark)
-- [X] =M= — Delete bookmark (built-in bookmark)
-- [X] =n= — Next buffer (built-in Emacs)
-- [X] =N= — New empty buffer (Evil)
-- [X] =p= — Previous buffer (built-in Emacs)
-- [X] =r= — Revert buffer (built-in Emacs)
-- [X] =R= — Rename buffer (built-in Emacs)
-- [X] =s= — Save buffer (built-in Emacs)
-- [X] =S= — Save all buffers (Evil)
-- [X] =X= — Switch to scratch buffer (built-in Emacs)
-- [X] =z= — Bury buffer (built-in Emacs)
-
-* =SPC c= — Code [14/25]
-Eglot starts automatically for Nix, Lua, Bash, HTML, CSS, and JSON using the
-servers in [[file:../dev.nix][dev.nix]]. For other languages, use =M-x eglot=
-with a compatible server installed. Use =C-SPC= for completion at point,
-including Eglot suggestions when connected.
-- [ ] =E= — Evaluate and replace region (Doom eval helper)
-- [ ] =j= — Find symbol in current workspace (Consult Eglot / consult-lsp / lsp-ivy / helm-lsp)
-- [ ] =J= — Find symbol across workspaces (consult-lsp / lsp-ivy / helm-lsp)
-- [ ] =l= — Open LSP command map (lsp-mode, Doom helper)
-- [ ] =R= — Show references tree (lsp-treemacs)
-- [ ] =s= — Send buffer or region to REPL (Doom eval helper; language REPL)
-- [ ] =S= — Show symbol tree (lsp-treemacs)
-- [ ] =W= — Delete trailing newlines (Doom helper)
-- [ ] =X= — Show errors tree (lsp-treemacs)
-- [ ] =y= — Show incoming call hierarchy (lsp-treemacs)
-- [ ] =Y= — Show outgoing call hierarchy (lsp-treemacs)
-- [X] =a= — Apply code action (Eglot)
-- [X] =c= — Compile (built-in compile)
-- [X] =C= — Recompile (built-in compile)
-- [X] =d= — Jump to definition (built-in xref)
-- [X] =D= — Jump to references (built-in xref)
-- [X] =e= — Evaluate buffer or region (Doom eval helper); local binding supports Emacs Lisp only
-- [X] =f= — Format buffer or region (Eglot)
-- [X] =i= — Find implementations (Eglot)
-- [X] =k= — Show documentation buffer (built-in ElDoc); Doom uses its lookup dispatch
-- [X] =o= — Organize imports (Eglot; lsp-mode in Doom)
-- [X] =r= — Rename symbol (Eglot)
-- [X] =t= — Find type definition (Eglot)
-- [X] =w= — Delete trailing whitespace (built-in Emacs)
-- [X] =x= — List current buffer's diagnostics (built-in Flymake)
-
-* =SPC d= — Debugger (optional: Doom debugger) [0/24]
-- [ ] =d= — Start debugging (Dape)
-- [ ] =p= — Pause (Dape)
-- [ ] =c= — Continue (Dape)
-- [ ] =n= — Step over (Dape)
-- [ ] =s= — Step in (Dape)
-- [ ] =o= — Step out (Dape)
-- [ ] =r= — Restart (Dape)
-- [ ] =i= — Open debugger info (Dape)
-- [ ] =R= — Open debug REPL (Dape)
-- [ ] =m= — Inspect memory (Dape)
-- [ ] =M= — Disassemble (Dape)
-- [ ] =l= — Set log breakpoint (Dape)
-- [ ] =e= — Set conditional breakpoint (Dape)
-- [ ] =h= — Set hit-count breakpoint (Dape)
-- [ ] =b= — Toggle breakpoint (Dape)
-- [ ] =B= — Remove all breakpoints (Dape)
-- [ ] =t= — Select thread (Dape)
-- [ ] =S= — Select stack frame (Dape)
-- [ ] =>= — Select next stack frame (Dape)
-- [ ] =<= — Select previous stack frame (Dape)
-- [ ] =x= — Evaluate expression (Dape)
-- [ ] =w= — Watch expression (Dape)
-- [ ] =D= — Disconnect and quit (Dape)
-- [ ] =q= — Quit debugger (Dape)
-
-* =SPC f= — Files [7/20]
-- [ ] =C= — Copy current file (Doom helper)
-- [ ] =D= — Delete current file (Doom helper)
-- [ ] =e= — Find file in Emacs directory (Doom helper)
-- [ ] =E= — Browse Emacs directory (Dired, Doom helper)
-- [ ] =h= — Find heading in literate config (Org, Doom literate module)
-- [ ] =l= — Locate file (built-in locate; external locate command)
-- [ ] =p= — Find file in private config (Doom helper)
-- [ ] =P= — Browse private config (Dired, Doom helper)
-- [ ] =R= — Rename or move current file (Doom helper)
-- [ ] =u= — Find file as root (TRAMP, Doom helper)
-- [ ] =U= — Reopen current file as root (TRAMP, Doom helper)
-- [ ] =y= — Copy file path (Doom helper)
-- [ ] =Y= — Copy file path relative to project root (Doom helper)
-- [X] =c= — Open project .editorconfig (built-in EditorConfig)
-- [X] =d= — Browse a directory (Dired, Doom helper); local binding uses =find-file= and also opens files
-- [X] =f= — Find file (built-in Emacs)
-- [X] =F= — Find files by name below a directory (built-in Find Dired); results open in Dired
-- [X] =r= — Open recent file (built-in recentf)
-- [X] =s= — Save file (built-in Emacs)
-- [X] =S= — Save file as (built-in Emacs)
-
-* =SPC g= — Git [13/21]
-- [ ] =y= — Copy remote link to file or region (git-link, Doom helper)
-- [ ] =Y= — Copy repository homepage link (git-link, Doom helper)
-- [ ] =t= — Browse file history (git-timemachine)
-- [ ] =r= — Revert hunk at point (diff-hl, Doom helper)
-- [ ] =s= — Stage hunk at point (diff-hl, Doom helper)
-- [ ] =]= — Next change hunk (diff-hl, Doom helper)
-- [ ] =[= — Previous change hunk (diff-hl, Doom helper)
-- [ ] ='= — Open forge dispatch menu (Forge)
-- [X] =R= — Revert file (built-in VC)
-- [X] =/= — Open dispatch menu (Magit)
-- [X] =.= — Open file dispatch menu (Magit)
-- [X] =b= — Check out branch (Magit)
-- [X] =g= — Show status (Magit)
-- [X] =G= — Show status here (Magit)
-- [X] =D= — Delete tracked file (Magit)
-- [X] =B= — Blame current file (Magit)
-- [X] =C= — Clone repository (Magit)
-- [X] =F= — Fetch (Magit)
-- [X] =L= — Show current file log (Magit)
-- [X] =S= — Stage current file (Magit)
-- [X] =U= — Unstage current file (Magit)
-
-** =SPC g f= — Find [3/5]
-- [ ] =i= — Find issue (Forge)
-- [ ] =p= — Find pull request (Forge)
-- [X] =f= — Find file at a revision (Magit)
-- [X] =g= — Find Git config file (Magit)
-- [X] =c= — Show commit (Magit)
-
-** =SPC g o= — Open in browser [0/8]
-- [ ] =o= — Open remote link to file or region (git-link, Doom helper)
-- [ ] =h= — Open repository homepage (git-link, Doom helper)
-- [ ] =r= — Browse remote (Forge)
-- [ ] =c= — Browse commit (Forge)
-- [ ] =i= — Browse an issue (Forge)
-- [ ] =p= — Browse a pull request (Forge)
-- [ ] =I= — Browse issues (Forge)
-- [ ] =P= — Browse pull requests (Forge)
-
-** =SPC g l= — List [2/6]
-- [ ] =g= — List gists (Doom gist module)
-- [ ] =i= — List issues (Forge)
-- [ ] =p= — List pull requests (Forge)
-- [ ] =n= — List notifications (Forge)
-- [X] =r= — List repositories (Magit)
-- [X] =s= — List submodules (Magit)
-
-** =SPC g c= — Create [5/7]
-- [ ] =i= — Create issue (Forge)
-- [ ] =p= — Create pull request (Forge)
-- [X] =r= — Initialize repository (Magit)
-- [X] =R= — Clone repository (Magit)
-- [X] =c= — Create commit (Magit)
-- [X] =f= — Create fixup commit (Magit)
-- [X] =b= — Create and check out branch (Magit)
-
-* =SPC h= — Help (inherited Emacs help-map) [47/47]
+** DONE =SPC h= — Help (inherited Emacs help-map) [47/47]
 - [X] =a= — Find commands by name (built-in Apropos)
 - [X] =b= — Describe keybindings (built-in Help)
 - [X] =c= — Describe key briefly (built-in Help)
@@ -321,236 +553,7 @@ including Eglot suggestions when connected.
 - [X] =C-t= — View Emacs development TODO (built-in Help)
 - [X] =C-w= — View warranty disclaimer (built-in Help)
 
-* =SPC i= — Insert [4/8]
-- [ ] =f= — Insert current file name (Doom helper)
-- [ ] =F= — Insert current file path (Doom helper)
-- [ ] =p= — Prompt in Evil Ex for shell-output insertion (Evil)
-- [ ] =s= — Insert snippet (Yasnippet)
-- [X] =e= — Insert emoji (built-in emoji)
-- [X] =r= — Show registers (Evil)
-- [X] =u= — Insert Unicode character (built-in Emacs)
-- [X] =y= — Insert from kill ring (built-in Emacs)
-
-* =SPC l= — Live share (optional: Doom collab) [0/16]
-- [ ] =b= — Switch to shared buffer (CRDT)
-- [ ] =c= — Connect to session (CRDT)
-- [ ] =d= — Disconnect from session (CRDT)
-- [ ] =f= — Toggle following another cursor (CRDT)
-- [ ] =F= — Stop following cursor (CRDT)
-- [ ] =g= — Jump to another user's cursor (CRDT)
-- [ ] =i= — List shared buffers (CRDT)
-- [ ] =k= — Kick user as host (CRDT)
-- [ ] =l= — List sessions (CRDT)
-- [ ] =s= — Share current buffer (CRDT)
-- [ ] =S= — Stop sharing current buffer (CRDT)
-- [ ] =u= — List connected users (CRDT)
-- [ ] =x= — Stop session as host (CRDT)
-- [ ] =y= — Copy session URL (CRDT)
-- [ ] =]= — Jump to next user's cursor (CRDT)
-- [ ] =[= — Jump to previous user's cursor (CRDT)
-
-* =SPC n= — Notes [9/20]
-- [ ] =*= — Search notes for symbol at point (Doom search helper)
-- [ ] =b= — Open bibliographic notes (Citar / ivy-bibtex / helm-bibtex)
-- [ ] =c= — Toggle last clock (Org, Doom helper)
-- [ ] =d= — Open notes browser (Deft)
-- [ ] =e= — Open document notes (Org Noter)
-- [ ] =f= — Find file in notes (Doom helper)
-- [ ] =F= — Browse notes directory (Dired, Doom helper)
-- [ ] =s= — Search notes (Org, Doom helper)
-- [ ] =S= — Search agenda headlines (Org, Doom helper)
-- [ ] =y= — Export to clipboard (Org, Doom helper)
-- [ ] =Y= — Export to clipboard as rich text (Org, Doom helper)
-- [X] =a= — Open agenda (Org)
-- [X] =C= — Cancel current clock (Org)
-- [X] =l= — Store link (Org)
-- [X] =m= — Search by tag (Org)
-- [X] =n= — Capture note (Org)
-- [X] =N= — Go to capture target (Org)
-- [X] =o= — Go to active clock (Org)
-- [X] =t= — List TODOs (Org)
-- [X] =v= — Search agenda (Org)
-
-** =SPC n r= — Roam [0/9]
-- [ ] =a= — Open random node (Org Roam)
-- [ ] =f= — Find node (Org Roam)
-- [ ] =F= — Find reference (Org Roam)
-- [ ] =g= — Show graph (Org Roam)
-- [ ] =i= — Insert node (Org Roam)
-- [ ] =n= — Capture to node (Org Roam)
-- [ ] =r= — Toggle Roam buffer (Org Roam)
-- [ ] =R= — Open dedicated Roam buffer (Org Roam)
-- [ ] =s= — Sync database (Org Roam)
-
-*** =SPC n r d= — Browse by date [0/12]
-- [ ] =b= — Previous daily note (Org Roam)
-- [ ] =d= — Open a date (Org Roam)
-- [ ] =D= — Capture to a date (Org Roam)
-- [ ] =f= — Next daily note (Org Roam)
-- [ ] =m= — Open tomorrow (Org Roam)
-- [ ] =M= — Capture to tomorrow (Org Roam)
-- [ ] =n= — Capture to today (Org Roam)
-- [ ] =t= — Open today (Org Roam)
-- [ ] =T= — Capture to today (Org Roam)
-- [ ] =y= — Open yesterday (Org Roam)
-- [ ] =Y= — Capture to yesterday (Org Roam)
-- [ ] =-= — Browse dailies directory (Org Roam)
-
-** =SPC n j= — Journal [0/3]
-- [ ] =j= — Create journal entry (Org Journal)
-- [ ] =J= — Create scheduled entry (Org Journal)
-- [ ] =s= — Search journal (Org Journal)
-
-* =SPC o= — Open [8/19]
-- [ ] =d= — Start debugger (Dape, Doom helper)
-- [ ] =r= — Open REPL in other window (Doom eval helper; language REPL)
-- [ ] =R= — Open REPL in same window (Doom eval helper; language REPL)
-- [ ] =/= — Open directory in Dirvish (Dirvish)
-- [ ] =p= — Toggle project sidebar (Dirvish / Neotree / Treemacs)
-- [ ] =P= — Reveal file in project sidebar (Dirvish / Neotree / Treemacs)
-- [ ] =e= — Toggle Eshell popup (built-in Eshell, Doom helper)
-- [ ] =o= — Reveal file in Finder (macOS Finder, Doom helper)
-- [ ] =O= — Reveal project in Finder (macOS Finder, Doom helper)
-- [ ] =D= — Manage Docker (docker.el)
-- [ ] =m= — Open mail (mu4e / Notmuch / Wanderlust)
-- [X] =A= — Open agenda (Org)
-- [X] =b= — Open file in browser (built-in browse-url)
-- [X] =f= — Make frame (built-in Emacs)
-- [X] =F= — Select frame by name (built-in Emacs)
-- [X] =-= — Open Dired at current file (built-in Dired)
-- [X] =t= — Toggle the bottom shell and enter insert state when shown (built-in shell + Evil)
-- [X] =T= — Open or reuse shell in the bottom side window (built-in shell)
-- [X] =E= — Open Eshell here (built-in Eshell)
-
-** =SPC o a= — Org agenda [0/4]
-Locally =SPC o a= opens OpenCode (Agent Shell) instead of this prefix.
-
-- [ ] =a= — Open agenda (Org)
-- [ ] =t= — List TODOs (Org)
-- [ ] =m= — Search tags (Org)
-- [ ] =v= — Search agenda (Org)
-
-** =SPC o l= — LLM [0/10]
-- [ ] =a= — Add text to context (gptel)
-- [ ] =e= — Explain selection (gptel)
-- [ ] =f= — Add file to context (gptel)
-- [ ] =l= — Open chat (gptel)
-- [ ] =L= — Open chat in same window (gptel, Doom helper)
-- [ ] =s= — Send prompt (gptel)
-- [ ] =m= — Open menu (gptel)
-- [ ] =r= — Rewrite selection (gptel)
-- [ ] =o= — Set Org topic (gptel)
-- [ ] =O= — Set Org properties (gptel)
-
-** =SPC o s= — Send to application (macOS) [0/6]
-- [ ] =t= — Send current path to Transmit (Transmit, Doom helper)
-- [ ] =T= — Send project to Transmit (Transmit, Doom helper)
-- [ ] =l= — Send current path to LaunchBar (LaunchBar, Doom helper)
-- [ ] =L= — Send project to LaunchBar (LaunchBar, Doom helper)
-- [ ] =i= — Open in iTerm (iTerm, Doom helper)
-- [ ] =I= — Open in a new iTerm window (iTerm, Doom helper)
-
-* =SPC p= — Projects [15/24]
-- [ ] =>= — Browse another project (Doom helper)
-- [ ] =F= — Find file in another project (Doom helper)
-- [ ] =g= — Configure project using its project-type command (Projectile in Doom)
-- [ ] =i= — Invalidate project file cache (Projectile in Doom)
-- [ ] =r= — Find recent project files (Projectile in Doom)
-- [ ] =R= — Run project using its project-type command (Projectile in Doom)
-- [ ] =T= — Test project using its project-type command (Projectile in Doom)
-- [ ] =x= — Toggle project scratch buffer (Doom helper)
-- [ ] =X= — Switch to project scratch buffer (Doom helper)
-- [X] =.= — Browse project root (built-in project.el + Dired)
-- [X] =!= — Run shell command at project root (built-in project.el)
-- [X] =&= — Run asynchronous shell command at project root (built-in project.el)
-- [X] =a= — Remember project (built-in project.el)
-- [X] =b= — Switch to project buffer (built-in project.el)
-- [X] =c= — Compile in project (built-in project.el)
-- [X] =C= — Repeat last project task (Projectile in Doom); local binding recompiles only
-- [X] =d= — Forget project (built-in project.el)
-- [X] =D= — Discover projects under a directory (built-in project.el)
-- [X] =e= — Edit project directory locals (built-in project.el); local binding opens Customize
-- [X] =f= — Find project file (built-in project.el)
-- [X] =k= — Kill project buffers (built-in project.el)
-- [X] =o= — Find sibling file (built-in Emacs)
-- [X] =p= — Switch project (built-in project.el)
-- [X] =s= — Save project buffers (built-in project.el)
-
-* =SPC q= — Quit and session [8/11]
-- [ ] =d= — Restart Emacs server (Doom helper)
-- [ ] =F= — Clear current frame's buffers (Doom helper)
-- [ ] =L= — Restore session from file (Doom session helper)
-- [X] =f= — Delete frame (built-in Emacs)
-- [X] =K= — Quit Emacs including daemon (built-in Emacs)
-- [X] =q= — Quit Emacs or close client frame (built-in Emacs)
-- [X] =Q= — Quit without saving (Evil)
-- [X] =s= — Quick-save session (built-in desktop.el)
-- [X] =l= — Restore session (built-in desktop.el); use =C-u= to choose a directory
-- [X] =S= — Save session to a directory (built-in desktop.el)
-- [X] =r= — Restart Emacs (built-in Emacs)
-
-* =SPC r= — Remote deployment (optional: Doom upload) [0/14]
-- [ ] =b= — Browse remote root (ssh-deploy)
-- [ ] =B= — Browse relative remote path (ssh-deploy)
-- [ ] =d= — Download remote file (ssh-deploy)
-- [ ] =D= — Delete local and remote files (ssh-deploy)
-- [ ] =e= — Open Eshell at remote root (ssh-deploy + built-in Eshell)
-- [ ] =E= — Open Eshell at relative remote path (ssh-deploy + built-in Eshell)
-- [ ] =m= — Rename or move local and remote files (ssh-deploy)
-- [ ] =o= — Open remote counterpart to current file (ssh-deploy)
-- [ ] =s= — Run deployment script (ssh-deploy)
-- [ ] =u= — Upload local file (ssh-deploy)
-- [ ] =U= — Force upload local file (ssh-deploy)
-- [ ] =x= — Diff local and remote files (ssh-deploy)
-- [ ] =.= — Browse remote files (ssh-deploy)
-- [ ] =>= — Detect remote changes (ssh-deploy)
-
-* =SPC s= — Search [12/24]
-- [ ] =d= — Search current directory (Doom completion-specific search helper)
-- [ ] =e= — Search Emacs config directory (Doom completion-specific search helper)
-- [ ] =f= — Locate file (built-in locate; external locate command)
-- [ ] =I= — Jump to symbol across open buffers (Consult / Helm)
-- [ ] =l= — Open visible link (link-hint)
-- [ ] =o= — Look up online (Doom lookup module)
-- [ ] =O= — Choose an online lookup provider (Doom lookup module)
-- [ ] =k= — Search local docsets (Doom lookup module)
-- [ ] =K= — Search all docsets (Doom lookup module)
-- [ ] =P= — Search another project (Doom completion-specific search helper)
-- [ ] =T= — Look up synonyms (Doom lookup module)
-- [ ] =u= — Visualize undo history (Vundo / undo-tree)
-- [X] =b= — Search current buffer (built-in Isearch)
-- [X] =B= — Search selected open buffers (built-in multi-isearch); Doom searches all open buffers
-- [X] =D= — Search a directory recursively (built-in Grep)
-- [X] =i= — Jump to symbol (built-in Imenu)
-- [X] =L= — Jump to link from a menu (built-in ffap)
-- [X] =j= — Show jump list (Evil)
-- [X] =m= — Jump to bookmark (built-in bookmark)
-- [X] =p= — Search project (built-in project.el alternative; Doom uses completion-specific search)
-- [X] =r= — Show marks (Evil)
-- [X] =s= — Search current buffer (built-in Isearch)
-- [X] =S= — Search buffer for symbol at point (built-in Isearch)
-- [X] =t= — Look up dictionary definition (built-in Dictionary)
-
-* =SPC t= — Toggles [7/17]
-- [ ] =b= — Toggle large text (Doom helper)
-- [ ] =d= — Toggle changed-line highlights (diff-hl)
-- [ ] =g= — Toggle edit-operation highlights (Evil Goggles)
-- [ ] =i= — Toggle indent guides (indent-bars)
-- [ ] =I= — Toggle tabs vs. spaces (Doom helper)
-- [ ] =m= — Toggle minimap (demap)
-- [ ] =p= — Toggle Org presentation mode (org-tree-slide)
-- [ ] =s= — Toggle spell checking (Spell-Fu / built-in Flyspell)
-- [ ] =z= — Toggle Zen mode (writeroom-mode, Doom helper)
-- [ ] =Z= — Toggle fullscreen Zen mode (writeroom-mode, Doom helper)
-- [X] =c= — Toggle fill-column indicator (built-in Emacs)
-- [X] =f= — Toggle syntax checking (built-in Flymake)
-- [X] =F= — Toggle frame fullscreen (built-in Emacs)
-- [X] =l= — Toggle line numbers (built-in Emacs); Doom can also cycle number styles
-- [X] =r= — Toggle read-only mode (built-in Emacs)
-- [X] =v= — Toggle display of invisible text (built-in Emacs)
-- [X] =w= — Toggle soft wrapping (built-in visual-line-mode)
-
-* =SPC w= — Windows (inherited Evil window map) [35/35]
+** DONE =SPC w= — Windows (inherited Evil window map) [35/35]
 - [X] =h= / =C-h= / =<left>= / =C-<left>= — Move left (Evil)
 - [X] =j= / =C-j= / =<down>= / =C-<down>= — Move down (Evil)
 - [X] =k= / =C-k= / =<up>= / =C-<up>= — Move up (Evil)
