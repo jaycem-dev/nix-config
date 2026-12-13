@@ -15,6 +15,7 @@
   ];
 
   aurora.desktop = "minimal"; # dont's install DE
+  aurora.sep.requirePasswordAfterBoot = false;
 
   # speakerguardd v2 (the aurora default) fails its silent speaker self-check on
   # this J313: the right amp's VSENSE/ISENSE map does not match the device tree,
