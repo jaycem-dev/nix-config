@@ -128,6 +128,28 @@
     :config
     (doom-modeline-mode 1))
 
+(use-package dired
+    :hook ((dired-mode . dired-hide-details-mode)
+           (dired-mode . (lambda () (setq-local delete-by-moving-to-trash t))))
+    :custom
+    (dired-listing-switches "-Al --group-directories-first")
+    (dired-create-empty-file-in-current-directory t)
+    (dired-mark-region 'line)
+    :config
+    (evil-define-key '(normal visual) dired-mode-map
+        (kbd "m") #'dired-mark
+        (kbd "M") #'dired-unmark-all-marks)
+
+    (evil-define-key 'normal dired-mode-map
+        (kbd "<left>") #'dired-up-directory
+        (kbd "<right>") #'dired-find-file
+        (kbd "a") #'dired-create-empty-file
+        (kbd "A") #'dired-create-directory
+        (kbd "y") #'dired-do-copy
+        (kbd "r") #'dired-do-rename
+        (kbd "d") #'dired-do-delete
+        (kbd "TAB") #'dired-hide-details-mode))
+
 (use-package diredfl
     :hook (dired-mode . diredfl-mode))
 
