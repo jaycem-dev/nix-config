@@ -4,6 +4,18 @@
 (setopt completion-eager-display nil)
 (fido-vertical-mode 1)
 
+(keymap-set icomplete-fido-mode-map "SPC" #'self-insert-command)
+
+;; Fido resets completion styles on entry. Use Orderless for multi-term searches.
+(use-package orderless
+    :demand t
+    :hook (icomplete-minibuffer-setup . +fido-completion-styles)
+    :preface
+    (defun +fido-completion-styles ()
+        (setq-local completion-flex-nospace t
+                    completion-styles '(flex orderless)
+                    completion-category-defaults nil)))
+
 ;; Some terminals report Ctrl+Space as C-@.
 (keymap-global-set "C-SPC" #'completion-at-point)
 (keymap-global-set "C-@" #'completion-at-point)

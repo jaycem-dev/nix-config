@@ -23,6 +23,7 @@ in
       epkgs.magit
       epkgs.nerd-icons-dired
       epkgs.nix-ts-mode
+      epkgs.orderless
       epkgs.treesit-grammars.with-all-grammars
     ];
   };
