@@ -94,6 +94,11 @@
 (use-package org-clock
     :commands (org-clock-cancel org-clock-goto))
 
+(use-package shell-maker
+    :defer t
+    :custom
+    (shell-maker-root-path (expand-file-name "emacs/shell-maker/" (xdg-state-home))))
+
 (use-package agent-shell
     :commands agent-shell
     :custom
