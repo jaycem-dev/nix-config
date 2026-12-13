@@ -8,6 +8,19 @@
     "Bind PREFIX-MAP under the first letter of NAME in MAP."
     (+leader-key map (substring name 0 1) name prefix-map))
 
+(defun +switch-buffer ()
+    "Switch buffers without suggesting the Messages log."
+    (interactive)
+    (let* ((current-name (buffer-name))
+           (previous (other-buffer))
+           (default (unless (equal (buffer-name previous) "*Messages*") previous)))
+        (switch-to-buffer
+         (read-buffer "Switch to buffer: " default
+                      (confirm-nonexistent-file-or-buffer)
+                      (lambda (candidate)
+                          (let ((name (if (consp candidate) (car candidate) candidate)))
+                              (not (member name (list current-name "*Messages*")))))))))
+
 (defun +eval-elisp-buffer-or-region ()
     "Evaluate the active region or the current Emacs Lisp buffer."
     (interactive)
@@ -29,12 +42,14 @@
     (let ((leader-map (make-sparse-keymap))
           (buffer-map (make-sparse-keymap))
           (code-map (make-sparse-keymap))
+          (file-map (make-sparse-keymap))
+          (open-map (make-sparse-keymap))
           (project-map (make-sparse-keymap))
           (git-map (make-sparse-keymap)))
         ;; <leader> b --- buffer
         (+leader-key buffer-map "[" "Previous buffer" #'previous-buffer)
         (+leader-key buffer-map "]" "Next buffer" #'next-buffer)
-        (+leader-key buffer-map "b" "Switch buffer" #'switch-to-buffer)
+        (+leader-key buffer-map "b" "Switch buffer" #'+switch-buffer)
         (+leader-key buffer-map "c" "Clone buffer" #'clone-indirect-buffer)
         (+leader-key buffer-map "C" "Clone buffer in other window" #'clone-indirect-buffer-other-window)
         (+leader-key buffer-map "d" "Kill buffer" #'kill-current-buffer)
@@ -72,12 +87,16 @@
         (+leader-key project-map "s" "Save project files" #'projectile-save-project-buffers)
         (+leader-key project-map "T" "Test project" #'projectile-test-project)
         (+leader-key code-map "e" "Evaluate buffer or region" #'+eval-elisp-buffer-or-region)
+        (+leader-key file-map "d" "Open file or directory" #'find-file)
+        (+leader-key open-map "-" "Dired" #'dired-jump)
         (+leader-key git-map "g" "Magit status" #'magit-status)
         (+leader-prefix leader-map "buffers" buffer-map)
         (+leader-prefix leader-map "code" code-map)
+        (+leader-prefix leader-map "file" file-map)
+        (+leader-prefix leader-map "open" open-map)
         (+leader-prefix leader-map "project" project-map)
         (+leader-prefix leader-map "git" git-map)
-        (dolist (map (list leader-map buffer-map code-map project-map git-map))
+        (dolist (map (list leader-map buffer-map code-map file-map open-map project-map git-map))
             (+leader-key map "<escape>" "ignore" #'ignore))
         (evil-define-key '(normal visual) 'global (kbd "<leader>") leader-map)))
 

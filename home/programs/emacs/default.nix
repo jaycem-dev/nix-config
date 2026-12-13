@@ -14,10 +14,12 @@ in
     package = pkgs.emacs-pgtk;
 
     extraPackages = epkgs: [
+      epkgs.diredfl
       epkgs.doom-modeline
       epkgs.evil
       epkgs.evil-collection
       epkgs.magit
+      epkgs.nerd-icons-dired
       epkgs.projectile
     ];
   };

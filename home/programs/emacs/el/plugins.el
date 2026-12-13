@@ -19,6 +19,12 @@
     :config
     (doom-modeline-mode 1))
 
+(use-package diredfl
+    :hook (dired-mode . diredfl-mode))
+
+(use-package nerd-icons-dired
+    :hook (dired-mode . nerd-icons-dired-mode))
+
 (use-package projectile
     :init
     (let ((directory (expand-file-name "emacs/projectile/" (xdg-state-home))))

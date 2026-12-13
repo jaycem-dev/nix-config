@@ -1,5 +1,7 @@
 ;;; init.el --- Emacs config -*- lexical-binding: t; -*-
 
+(setq inhibit-startup-echo-area-message "jay")
+
 (dolist (file '("opts.el" "evil-mode.el" "plugins.el"))
     (load (expand-file-name file user-emacs-directory) nil 'nomessage))
 

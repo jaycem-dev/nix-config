@@ -11,17 +11,35 @@
 (add-hook 'text-mode-hook #'display-line-numbers-mode)
 (add-hook 'conf-mode-hook #'display-line-numbers-mode)
 
+(add-hook 'dired-mode-hook #'hl-line-mode)
+
 (fido-vertical-mode 1)
 
-;; change where file backups are created
-(setq backup-directory-alist '(("." . "~/.emacs.d/backups")))
+(defun +highlight-completion-row (rendered)
+    "Extend Icomplete's selection face across the selected row in RENDERED."
+    (when-let* ((selected (text-property-any 0 (length rendered) 'icomplete-selected t rendered))
+                (newline (string-search "\n" rendered selected)))
+        (let ((start (1+ (or (cl-position ?\n rendered :end selected :from-end t) -1))))
+            (add-face-text-property start (1+ newline)
+                                    '(:inherit icomplete-selected-match :extend t)
+                                    t rendered)))
+    rendered)
 
-;; Keep auto-saves and session recovery lists outside the configuration checkout.
+(advice-add 'icomplete--render-vertical :filter-return #'+highlight-completion-row)
+
+;; Keep generated Emacs files in XDG state.
 (require 'xdg)
-(let ((directory (expand-file-name "emacs/auto-save/" (xdg-state-home))))
-    (make-directory directory t)
-    (setq auto-save-file-name-transforms `((".*" ,directory t))
-          auto-save-list-file-prefix (expand-file-name ".saves-" directory)))
+(let* ((state-directory (expand-file-name "emacs/" (xdg-state-home)))
+       (auto-save-directory (expand-file-name "auto-save/" state-directory))
+       (backup-directory (expand-file-name "backups/" state-directory))
+       (transient-directory (expand-file-name "transient/" state-directory)))
+    (make-directory auto-save-directory t)
+    (setq backup-directory-alist `(("." . ,backup-directory))
+          auto-save-file-name-transforms `((".*" ,auto-save-directory t))
+          auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
+          transient-history-file (expand-file-name "history.el" transient-directory)
+          transient-levels-file (expand-file-name "levels.el" transient-directory)
+          transient-values-file (expand-file-name "values.el" transient-directory)))
 
 ;; open a scratch buffer after startup instead of the splash screen
 (setq initial-buffer-choice t)
