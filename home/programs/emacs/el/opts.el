@@ -13,6 +13,8 @@
 
 (add-hook 'dired-mode-hook #'hl-line-mode)
 
+;; Let Fido show candidates without eagerly opening a second completions window.
+(setopt completion-eager-display nil)
 (fido-vertical-mode 1)
 
 (defun +highlight-completion-row (rendered)
