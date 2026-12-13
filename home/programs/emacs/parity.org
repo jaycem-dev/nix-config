@@ -14,11 +14,12 @@ Doom” is a reference, not a recommendation to reinstall it.
 Checked items have a corresponding binding in [[file:el/evil-mode.el][the local Evil config]].
 Notes call out where the local command behaves differently.
 
-* To fix [0/2]
+* To fix [1/5]
 - [ ] Esc doesn't cancel key combo
-- [ ] Setup LSP and Tree-sitter
 - [ ] Notify on agent state
 - [ ] Improve LSP completion
+- [ ] Setup autofmt on save
+- [X] Setup LSP and Tree-sitter
 
 * Tree-sitter language support [27/27]
 [[file:default.nix][Nixpkgs supplies the grammars]] via
@@ -136,8 +137,10 @@ but do not isolate buffer lists like Doom workspaces.
 - [X] =z= — Bury buffer (built-in Emacs)
 
 * =SPC c= — Code [14/25]
-Eglot actions need an active Eglot session and a language server that supports
-the action. These bindings do not start a server automatically.
+Eglot starts automatically for Nix, Lua, Bash, HTML, CSS, and JSON using the
+servers in [[file:../dev.nix][dev.nix]]. For other languages, use =M-x eglot=
+with a compatible server installed. Use =C-SPC= for completion at point,
+including Eglot suggestions when connected.
 - [ ] =E= — Evaluate and replace region (Doom eval helper)
 - [ ] =j= — Find symbol in current workspace (Consult Eglot / consult-lsp / lsp-ivy / helm-lsp)
 - [ ] =J= — Find symbol across workspaces (consult-lsp / lsp-ivy / helm-lsp)
