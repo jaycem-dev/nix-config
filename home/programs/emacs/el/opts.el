@@ -39,6 +39,8 @@
     (setq backup-directory-alist `(("." . ,backup-directory))
           auto-save-file-name-transforms `((".*" ,auto-save-directory t))
           auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
+          desktop-dirname state-directory
+          desktop-path (list state-directory)
           transient-history-file (expand-file-name "history.el" transient-directory)
           transient-levels-file (expand-file-name "levels.el" transient-directory)
           transient-values-file (expand-file-name "values.el" transient-directory)))
