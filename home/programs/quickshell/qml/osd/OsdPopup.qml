@@ -1,6 +1,7 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 
@@ -8,26 +9,28 @@ PanelWindow {
     id: popup
 
     required property QtObject theme
-    property int gap: 15
+    property int gap: 20
+    property string icon
+    property int level
 
     anchors.top: true
     margins.top: gap
     exclusiveZone: 0
     visible: false
     color: "transparent"
-    implicitWidth: frame.implicitWidth
-    implicitHeight: frame.implicitHeight
+    implicitWidth: 210
+    implicitHeight: 30
     mask: Region {}
     BackgroundEffect.blurRegion: Region {
-        item: frame.background
+        item: frame
         radius: popup.theme.borderRadius
     }
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell-osd"
 
     function present(glyph: string, percentage: int): void {
-        icon.text = glyph;
-        progress.value = Math.max(0, Math.min(100, percentage));
+        popup.icon = glyph;
+        popup.level = Math.max(0, Math.min(100, percentage));
         popup.visible = true;
         hideTimer.restart();
     }
@@ -39,53 +42,55 @@ PanelWindow {
         onTriggered: popup.visible = false
     }
 
-    Control {
-        id: frame
+    component LevelFace: Rectangle {
+        id: face
 
-        anchors.fill: parent
-        padding: 12
+        required property color textColor
 
-        background: Rectangle {
-            color: popup.theme.surfaceFill
-            radius: popup.theme.borderRadius
-            border.width: 2
-            border.color: popup.theme.accent
-        }
+        width: popup.width
+        height: popup.height
+        radius: popup.theme.borderRadius
+        border.width: 2
+        border.color: popup.theme.accent
 
-        contentItem: RowLayout {
-            spacing: 10
+        Row {
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            leftPadding: 10
+            spacing: 8
 
             Label {
-                id: icon
-
-                color: popup.theme.foreground
+                anchors.verticalCenter: parent.verticalCenter
+                text: popup.icon
+                color: face.textColor
                 font.family: "Symbols Nerd Font Mono"
-                font.pixelSize: 16
+		font.bold: true
             }
 
-            ProgressBar {
-                id: progress
-
-                Layout.fillWidth: true
-                Layout.preferredWidth: 160
-                padding: 0
-                to: 100
-
-                background: Rectangle {
-                    implicitHeight: 6
-                    radius: height / 2
-                    color: popup.theme.selection
-                }
-
-                contentItem: Item {
-                    Rectangle {
-                        width: progress.visualPosition * parent.width
-                        height: parent.height
-                        radius: height / 2
-                        color: popup.theme.accent
-                    }
-                }
+            Label {
+                anchors.verticalCenter: parent.verticalCenter
+                text: popup.level + "%"
+                color: face.textColor
+		font.bold: true
             }
+        }
+    }
+
+    LevelFace {
+        id: frame
+
+        color: popup.theme.surfaceFill
+        textColor: popup.theme.foreground
+    }
+
+    Item {
+        width: frame.width * popup.level / 100
+        height: frame.height
+        clip: true
+
+        LevelFace {
+            color: popup.theme.accent
+            textColor: popup.theme.background
         }
     }
 }
