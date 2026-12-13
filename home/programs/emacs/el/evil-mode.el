@@ -8,20 +8,6 @@
     "Bind PREFIX-MAP under the first letter of NAME in MAP."
     (+leader-key map (substring name 0 1) name prefix-map))
 
-(defun +switch-buffer ()
-    "Switch buffers without suggesting the Messages or Completions buffers."
-    (interactive)
-    (let* ((current-name (buffer-name))
-           (excluded-buffers (list current-name "*Messages*" "*Completions*"))
-           (previous (other-buffer))
-           (default (unless (member (buffer-name previous) excluded-buffers) previous)))
-        (switch-to-buffer
-         (read-buffer "Switch to buffer: " default
-                      (confirm-nonexistent-file-or-buffer)
-                      (lambda (candidate)
-                          (let ((name (if (consp candidate) (car candidate) candidate)))
-                              (not (member name excluded-buffers))))))))
-
 (defun +eval-elisp-buffer-or-region ()
     "Evaluate the active region or the current Emacs Lisp buffer."
     (interactive)
@@ -62,7 +48,7 @@
         (+leader-key leader-map "X" "Org capture" #'org-capture)
         (+leader-key leader-map "u" "Universal argument" #'universal-argument)
         (+leader-key leader-map "." "Find file" #'find-file)
-        (+leader-key leader-map "," "Switch buffer" #'+switch-buffer)
+        (+leader-key leader-map "," "Switch buffer" #'switch-to-buffer)
         (+leader-key leader-map "`" "Switch to last buffer" #'evil-switch-to-windows-last-buffer)
         (+leader-key leader-map "*" "Search project for symbol" #'project-find-regexp)
         (+leader-key leader-map "/" "Search project" #'project-find-regexp)
@@ -87,7 +73,7 @@
         ;; <leader> b --- buffer
         (+leader-key buffer-map "[" "Previous buffer" #'previous-buffer)
         (+leader-key buffer-map "]" "Next buffer" #'next-buffer)
-        (+leader-key buffer-map "b" "Switch buffer" #'+switch-buffer)
+        (+leader-key buffer-map "b" "Switch buffer" #'switch-to-buffer)
         (+leader-key buffer-map "c" "Clone buffer" #'clone-indirect-buffer)
         (+leader-key buffer-map "C" "Clone buffer in other window" #'clone-indirect-buffer-other-window)
         (+leader-key buffer-map "d" "Kill buffer" #'kill-current-buffer)

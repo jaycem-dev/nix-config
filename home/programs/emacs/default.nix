@@ -15,6 +15,7 @@ in
 
     extraPackages = epkgs: [
       epkgs.agent-shell
+      epkgs.corfu
       epkgs.diredfl
       epkgs.doom-modeline
       epkgs.evil

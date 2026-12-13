@@ -26,9 +26,42 @@
     :config
     (recentf-mode 1))
 
+(use-package corfu
+    :custom
+    (corfu-auto t)
+    (corfu-auto-prefix 2)
+    (corfu-auto-delay 0.24)
+    (corfu-cycle t)
+    (corfu-preselect 'prompt)
+    (corfu-count 16)
+    (corfu-max-width 120)
+    (corfu-on-exact-match nil)
+    (global-corfu-minibuffer nil)
+    :config
+    (global-corfu-mode 1))
+
+(use-package corfu-popupinfo
+    :after corfu
+    :custom
+    (corfu-popupinfo-delay '(0.5 . 1.0))
+    :config
+    (keymap-set corfu-popupinfo-map "C-h" #'corfu-popupinfo-toggle)
+    (corfu-popupinfo-mode 1))
+
 (use-package eglot
     :commands (eglot-code-actions eglot-format eglot-find-implementation
-               eglot-code-action-organize-imports eglot-rename eglot-find-typeDefinition))
+               eglot-code-action-organize-imports eglot-rename eglot-find-typeDefinition)
+    ;; These servers are installed by home/programs/dev.nix.
+    :hook ((nix-ts-mode lua-mode lua-ts-mode bash-ts-mode
+            html-mode html-ts-mode mhtml-mode mhtml-ts-mode
+            css-mode css-ts-mode js-json-mode json-ts-mode) . eglot-ensure)
+    :config
+    (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
+    (add-to-list 'eglot-server-programs
+                 '((html-mode (html-ts-mode :language-id "html")
+                    (mhtml-mode :language-id "html")
+                    (mhtml-ts-mode :language-id "html"))
+                   . ("vscode-html-language-server" "--stdio"))))
 
 (use-package flymake
     :commands flymake-show-buffer-diagnostics)
