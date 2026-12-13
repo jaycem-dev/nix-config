@@ -54,27 +54,7 @@
 
 (advice-add 'icomplete--render-vertical :filter-return #'+highlight-completion-row)
 
-(defun +read-buffer-to-switch (prompt)
-    "Read a buffer name with PROMPT, without suggesting special or internal buffers."
-    (let ((current (current-buffer))
-          (previous (other-buffer)))
-        (cl-labels ((visible-p (candidate)
-                        (let* ((name (if (consp candidate) (car candidate) candidate))
-                               (buffer (get-buffer name)))
-                            (and buffer
-                                 (not (eq buffer current))
-                                 (not (string-match-p "\\`[ *]" name))
-                                 (not (with-current-buffer buffer
-                                          (derived-mode-p 'special-mode)))))))
-            (read-buffer prompt
-                         (when (visible-p (buffer-name previous)) previous)
-                         (confirm-nonexistent-file-or-buffer)
-                         #'visible-p))))
-
-;; Share the filter across switchers without changing other buffer prompts.
-(advice-add 'read-buffer-to-switch :override #'+read-buffer-to-switch)
-
-;; Remove special buffers from list
+;; Display the shell in a bottom side window.
 (add-to-list 'display-buffer-alist
              '("\\`\\*shell\\*\\'" (display-buffer-in-side-window)
                (side . bottom)

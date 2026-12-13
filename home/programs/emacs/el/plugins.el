@@ -18,6 +18,8 @@
     :custom
     (project-list-file (expand-file-name "emacs/projects.eld" (xdg-state-home)))
     (project-switch-commands #'project-find-file)
+    (project-ignore-buffer-conditions
+     '("\\`[ *]" "\\`acp-client-stderr(" (derived-mode . special-mode)))
     (project-vc-extra-root-markers '(".projectile")))
 
 (use-package recentf
