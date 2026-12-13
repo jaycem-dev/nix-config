@@ -17,6 +17,13 @@
         (eval-region (region-beginning) (region-end))
         (eval-buffer)))
 
+(defun +switch-project-buffer ()
+    "Switch buffers in the current project, or globally outside a project."
+    (interactive)
+    (call-interactively (if (project-current)
+                            #'project-switch-to-buffer
+                          #'switch-to-buffer)))
+
 (defun +toggle-shell ()
     "Toggle the shell window without killing its process."
     (interactive)
@@ -37,6 +44,7 @@
     (evil-set-leader '(normal visual) (kbd "SPC"))
     (let ((leader-map (make-sparse-keymap))
           (tab-map (make-sparse-keymap))
+          (agent-map (make-sparse-keymap))
           (buffer-map (make-sparse-keymap))
           (code-map (make-sparse-keymap))
           (file-map (make-sparse-keymap))
@@ -57,7 +65,8 @@
         (+leader-key leader-map "X" "Org capture" #'org-capture)
         (+leader-key leader-map "u" "Universal argument" #'universal-argument)
         (+leader-key leader-map "." "Find file" #'find-file)
-        (+leader-key leader-map "," "Switch buffer" #'switch-to-buffer)
+        (+leader-key leader-map "," "Switch project buffer" #'+switch-project-buffer)
+        (+leader-key leader-map "<" "Switch buffer (all)" #'switch-to-buffer)
         (+leader-key leader-map "`" "Switch to last buffer" #'evil-switch-to-windows-last-buffer)
         (+leader-key leader-map "*" "Search project for symbol" #'project-find-regexp)
         (+leader-key leader-map "/" "Search project" #'project-find-regexp)
@@ -79,10 +88,16 @@
         (dolist (key '("1" "2" "3" "4" "5" "6" "7" "8" "9"))
             (+leader-key tab-map key (concat "Select tab " key) #'tab-bar-select-tab))
 
+        ;; <leader> a --- agent-shell
+        (+leader-key agent-map "a" "Open agent shell" #'agent-shell)
+        (+leader-key agent-map "n" "New shell" #'agent-shell-new-shell)
+        (+leader-key agent-map "b" "Switch agent buffer" #'agent-shell-switch-buffer)
+
         ;; <leader> b --- buffer
         (+leader-key buffer-map "[" "Previous buffer" #'previous-buffer)
         (+leader-key buffer-map "]" "Next buffer" #'next-buffer)
-        (+leader-key buffer-map "b" "Switch buffer" #'switch-to-buffer)
+        (+leader-key buffer-map "b" "Switch project buffer" #'+switch-project-buffer)
+        (+leader-key buffer-map "B" "Switch buffer (all)" #'switch-to-buffer)
         (+leader-key buffer-map "c" "Clone buffer" #'clone-indirect-buffer)
         (+leader-key buffer-map "C" "Clone buffer in other window" #'clone-indirect-buffer-other-window)
         (+leader-key buffer-map "d" "Kill buffer" #'kill-current-buffer)
@@ -174,7 +189,6 @@
 
         ;; <leader> o --- open
         (+leader-key open-map "-" "Dired" #'dired-jump)
-        (+leader-key open-map "a" "OpenCode" #'agent-shell)
         (+leader-key open-map "A" "Org agenda" #'org-agenda)
         (+leader-key open-map "b" "Open file in browser" #'browse-url-of-file)
         (+leader-key open-map "f" "Make frame" #'make-frame)
@@ -234,6 +248,7 @@
         (+leader-key toggle-map "w" "Toggle soft wrapping" #'visual-line-mode)
 
         (+leader-key leader-map "TAB" "tabs" tab-map)
+        (+leader-prefix leader-map "agent-shell" agent-map)
         (+leader-prefix leader-map "buffers" buffer-map)
         (+leader-prefix leader-map "code" code-map)
         (+leader-prefix leader-map "file" file-map)
@@ -245,7 +260,7 @@
         (+leader-prefix leader-map "quit/session" quit-map)
         (+leader-prefix leader-map "search" search-map)
         (+leader-prefix leader-map "toggle" toggle-map)
-        (dolist (map (list leader-map tab-map buffer-map code-map file-map git-map
+        (dolist (map (list leader-map tab-map agent-map buffer-map code-map file-map git-map
                           git-find-map git-list-map git-create-map insert-map notes-map
                           open-map project-map quit-map search-map toggle-map))
             (+leader-key map "<escape>" "ignore" #'ignore))

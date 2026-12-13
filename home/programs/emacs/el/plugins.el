@@ -100,7 +100,7 @@
     (shell-maker-root-path (expand-file-name "emacs/shell-maker/" (xdg-state-home))))
 
 (use-package agent-shell
-    :commands agent-shell
+    :commands (agent-shell agent-shell-new-shell agent-shell-switch-buffer)
     :custom
     (agent-shell-context-sources nil)
     (agent-shell-session-restore-verbosity 'full)
