@@ -90,6 +90,10 @@ PanelWindow {
                 mutedColor: bar.theme.muted
             }
 
+            NightLight {
+                id: nightLight
+            }
+
             DisplayBrightness {
                 id: displayBrightness
                 brightness: bar.brightness
@@ -111,7 +115,7 @@ PanelWindow {
     BarHover {
         screen: bar.screen
         barContent: content
-        targets: [powerMode, dateTime, idleControl, network, bluetooth, displayBrightness, volume, battery]
+        targets: [powerMode, dateTime, idleControl, network, bluetooth, nightLight, displayBrightness, volume, battery]
         background: bar.theme.surfaceFill
         borderRadius: bar.theme.borderRadius
     }
