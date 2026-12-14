@@ -16,12 +16,19 @@ Doom” is a reference, not a recommendation to reinstall it.
 Checked items have a corresponding binding in [[file:../home/programs/emacs/el/modules/+bindings.el][the local Evil config]].
 Notes call out where the local command behaves differently.
 
-* TODO To fix [1/5]
-- [ ] Esc doesn't cancel key combo
+* Extra languages lsp, treesitter and major modes
+- [ ] qml
+
+* Features
+- [ ] formatter support
+- [ ] format on save
 - [ ] Notify on agent state
-- [ ] Improve LSP completion
-- [ ] Setup autofmt on save
+- [X] Improve LSP completion
 - [X] Setup LSP and Tree-sitter
+
+* TODO To fix [0/2]
+- [ ] Esc doesn't cancel key combo
+- [ ] Improve selection contrast
 
 * TODO =SPC= — Direct commands [12/15]
 - [ ] =~= — Toggle last popup (Doom popup module)
@@ -455,6 +462,7 @@ Locally =SPC o a= opens OpenCode (Agent Shell) instead of this prefix.
 - [X] =r= — Toggle read-only mode (built-in Emacs)
 - [X] =v= — Toggle display of invisible text (built-in Emacs)
 - [X] =w= — Toggle soft wrapping (built-in visual-line-mode)
+
 
 * Completed
 ** DONE Tree-sitter language support [27/27]
