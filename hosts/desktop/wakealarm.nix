@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
-  wakeTime = "10:00";
-  suspendTime = "02:00";
+  wakeTime = "08:00";
+  suspendTime = "01:00";
 in
 {
   systemd.services.arm-rtc-wakealarm = {
