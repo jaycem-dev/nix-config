@@ -3,9 +3,11 @@
 (add-hook 'dired-mode-hook #'hl-line-mode)
 
 (use-package dired
-    :hook ((dired-mode . dired-hide-details-mode)
+    :hook ((dired-mode . auto-revert-mode)
+           (dired-mode . dired-hide-details-mode)
            (dired-mode . (lambda () (setq-local delete-by-moving-to-trash t))))
     :custom
+    (dired-auto-revert-buffer #'dired-directory-changed-p)
     (dired-listing-switches "-Al --group-directories-first")
     (dired-create-empty-file-in-current-directory t)
     (dired-mark-region 'line)
