@@ -15,6 +15,8 @@ in
 
     extraPackages = epkgs: [
       epkgs.agent-shell
+      epkgs.apheleia
+      epkgs.colorful-mode
       epkgs.corfu
       epkgs.diredfl
       epkgs.doom-modeline

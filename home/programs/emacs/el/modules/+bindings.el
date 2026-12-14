@@ -9,8 +9,14 @@
           which-key-add-column-padding 5)
     (which-key-mode 1))
 
+(defun +leader-map (&optional parent)
+    "Make a leader map where Escape cancels the prefix."
+    (define-keymap :parent parent "<escape>" #'ignore))
+
 (defun +leader-key (map key desc command)
     "Bind KEY in MAP to COMMAND with DESC as its which-key label."
+    (when (keymapp command)
+        (setq command (+leader-map command)))
     (define-key map (kbd key) (cons desc command)))
 
 (defun +leader-prefix (map name prefix-map)
@@ -30,7 +36,7 @@
     (evil-define-key 'normal 'global (kbd "gcc") #'comment-line)
     (evil-define-key 'visual 'global (kbd "gc") #'comment-or-uncomment-region)
     (evil-set-leader '(normal visual) (kbd "SPC"))
-    (let ((leader-map (make-sparse-keymap))
+    (let ((leader-map (+leader-map))
           (tab-map (make-sparse-keymap))
           (agent-map (make-sparse-keymap))
           (buffer-map (make-sparse-keymap))
@@ -111,7 +117,8 @@
         (+leader-key code-map "d" "Find definitions" #'xref-find-definitions)
         (+leader-key code-map "D" "Find references" #'xref-find-references)
         (+leader-key code-map "e" "Evaluate buffer or region" #'+eval-elisp-buffer-or-region)
-        (+leader-key code-map "f" "Format buffer or region (Eglot)" #'eglot-format)
+        (+leader-key code-map "f" "Format buffer" #'apheleia-format-buffer)
+        (+leader-key code-map "F" "Format buffer or region (LSP)" #'eglot-format)
         (+leader-key code-map "i" "Find implementations (Eglot)" #'eglot-find-implementation)
         (+leader-key code-map "k" "Show ElDoc documentation" #'eldoc-doc-buffer)
         (+leader-key code-map "o" "Organize imports (Eglot)" #'eglot-code-action-organize-imports)

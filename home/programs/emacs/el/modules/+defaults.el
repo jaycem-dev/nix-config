@@ -20,7 +20,8 @@
     (setq backup-directory-alist `(("." . ,backup-directory))
           auto-save-file-name-transforms `((".*" ,auto-save-directory t))
           auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
-          custom-file (expand-file-name "custom.el" state-directory)
+          bookmark-default-file (expand-file-name "bookmarks.eld" state-directory)
+          custom-file null-device
           desktop-dirname state-directory
           desktop-path (list state-directory)
           save-place-file (expand-file-name "places.eld" state-directory)
@@ -28,11 +29,17 @@
           transient-levels-file (expand-file-name "levels.el" transient-directory)
           transient-values-file (expand-file-name "values.el" transient-directory)))
 
-(load custom-file 'noerror 'nomessage)
 (save-place-mode 1)
 
 ;; open a scratch buffer after startup instead of the splash screen
 (setq initial-buffer-choice t)
+
+(use-package savehist
+    :custom
+    (savehist-file (expand-file-name "emacs/history" (xdg-state-home)))
+    (history-length 200)
+    :config
+    (savehist-mode 1))
 
 (use-package recentf
     :custom

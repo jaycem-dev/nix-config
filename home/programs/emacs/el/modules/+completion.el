@@ -4,6 +4,10 @@
 (setopt completion-eager-display nil)
 (fido-vertical-mode 1)
 
+;; Follow Stylix's base0D accent while keeping the row highlight.
+(custom-set-faces
+ '(icomplete-selected-match ((t (:inherit (font-lock-function-name-face highlight))))))
+
 (keymap-set icomplete-fido-mode-map "SPC" #'self-insert-command)
 
 ;; Fido resets completion styles on entry. Use Orderless for multi-term searches.

@@ -8,6 +8,7 @@
            (dired-mode . (lambda () (setq-local delete-by-moving-to-trash t))))
     :custom
     (dired-auto-revert-buffer #'dired-directory-changed-p)
+    (dired-kill-when-opening-new-dired-buffer t)
     (dired-listing-switches "-Al --group-directories-first")
     (dired-create-empty-file-in-current-directory t)
     (dired-mark-region 'line)

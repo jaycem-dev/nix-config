@@ -9,10 +9,13 @@
 (use-package project
     :custom
     (project-list-file (expand-file-name "emacs/projects.eld" (xdg-state-home)))
-    (project-switch-commands #'project-find-file)
+    (project-switch-commands #'project-dired)
     (project-ignore-buffer-conditions
      '("\\`[ *]" "\\`acp-client-stderr(" (derived-mode . special-mode)))
-    (project-vc-extra-root-markers '(".projectile")))
+    (project-vc-extra-root-markers '(".projectile"))
+    :config
+    (when (file-directory-p "~/Projects/")
+        (project-remember-projects-under "~/Projects/")))
 
 (defun +switch-project-buffer ()
     "Switch buffers in the current project, or globally outside a project."
@@ -39,8 +42,25 @@
         (autoload 'markdown-ts-mode "markdown-ts-mode" nil t)
         (add-to-list 'auto-mode-alist '("\\.\\(?:md\\|markdown\\)\\'" . markdown-ts-mode))))
 
+(use-package apheleia
+    :config
+    (setf (alist-get 'oxfmt apheleia-formatters) '("oxfmt" "--stdin-filepath" filepath))
+    (setq apheleia-mode-alist '((emacs-lisp-mode . lisp-indent)))
+    (dolist (entry '((stylua lua-mode lua-ts-mode)
+                     (nixfmt nix-mode nix-ts-mode)
+                     (oxfmt js-mode js-ts-mode js-jsx-mode js-ts-jsx-mode
+                            typescript-mode typescript-ts-mode tsx-ts-mode
+                            json-mode js-json-mode json-ts-mode jsonc-mode "\\.jsonc\\'"
+                            yaml-mode yaml-ts-mode toml-mode toml-ts-mode
+                            html-mode html-ts-mode mhtml-mode mhtml-ts-mode
+                            css-mode css-ts-mode scss-mode scss-ts-mode
+                            markdown-mode markdown-ts-mode gfm-mode)))
+        (dolist (mode (cdr entry))
+            (push (cons mode (car entry)) apheleia-mode-alist)))
+    (apheleia-global-mode 1))
+
 (use-package eglot
-    :commands (eglot-code-actions eglot-format eglot-find-implementation
+    :commands (eglot-code-actions eglot-find-implementation
                eglot-code-action-organize-imports eglot-rename eglot-find-typeDefinition)
     ;; These servers are installed by home/programs/dev.nix.
     :hook ((nix-ts-mode lua-mode lua-ts-mode bash-ts-mode
