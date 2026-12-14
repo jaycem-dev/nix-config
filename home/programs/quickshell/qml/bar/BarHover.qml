@@ -15,7 +15,6 @@ PanelWindow {
     required property real borderRadius
 
     property var currentHandler: null
-    readonly property bool hovered: (currentHandler?.hovered ?? false) || popupHover.hovered
 
     anchors {
         top: true
@@ -39,7 +38,9 @@ PanelWindow {
     implicitWidth: frame.implicitWidth
     implicitHeight: frame.implicitHeight
     color: "transparent"
-    visible: false
+    mask: Region {}
+    visible: currentHandler !== null
+
     BackgroundEffect.blurRegion: Region {
         item: frame.background
         radius: popup.borderRadius
@@ -57,21 +58,16 @@ PanelWindow {
             cursorShape: modelData.hoverCursor ?? Qt.ArrowCursor
 
             onHoveredChanged: {
-                if (hovered) {
+                if (hovered)
                     popup.currentHandler = triggerHover;
-                    popup.visible = true;
-                }
             }
         }
     }
 
     Timer {
         interval: 180
-        running: popup.visible && !popup.hovered
-        onTriggered: {
-            popup.visible = false;
-            popup.currentHandler = null;
-        }
+        running: popup.currentHandler !== null && !popup.currentHandler.hovered
+        onTriggered: popup.currentHandler = null
     }
 
     Control {
@@ -90,10 +86,6 @@ PanelWindow {
 
         contentItem: Loader {
             sourceComponent: popup.currentHandler?.modelData.hoverContent ?? null
-        }
-
-        HoverHandler {
-            id: popupHover
         }
     }
 }
