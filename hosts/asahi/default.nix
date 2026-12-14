@@ -22,6 +22,11 @@
   # which leaves the speakers at the kernel's floor (silent). Use the older
   # speakersafetyd daemon until v2 supports this board.
   aurora.speakers.stack = "speakersafetyd";
+
+  boot.initrd.luks.devices."cryptroot" = {
+    allowDiscards = true;
+    bypassWorkqueues = true;
+  };
   zramSwap.enable = true;
   networking.hostName = "asahi";
   system.stateVersion = "25.05";

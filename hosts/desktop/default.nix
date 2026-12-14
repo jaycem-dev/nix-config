@@ -7,6 +7,10 @@
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.initrd.luks.devices."luks-46a6ba01-0240-4bc9-956e-e74a1d5faf26" = {
+    allowDiscards = true;
+    bypassWorkqueues = true;
+  };
   zramSwap.enable = true;
   networking.hostName = "desktop";
   system.stateVersion = "25.11";
