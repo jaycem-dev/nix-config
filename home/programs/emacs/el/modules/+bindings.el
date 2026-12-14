@@ -1,11 +1,12 @@
 ;;; +bindings.el --- Global keys and leader maps -*- lexical-binding: t; -*-
 
+(global-set-key (kbd "<escape>") #'keyboard-escape-quit)
+
 (use-package which-key
     :config
     (setq which-key-idle-delay 0.3
           which-key-separator " → "
           which-key-add-column-padding 5)
-    (add-to-list 'which-key-replacement-alist '((nil . "\\`ignore\\'") . t))
     (which-key-mode 1))
 
 (defun +leader-key (map key desc command)
@@ -247,8 +248,4 @@
         (+leader-prefix leader-map "quit/session" quit-map)
         (+leader-prefix leader-map "search" search-map)
         (+leader-prefix leader-map "toggle" toggle-map)
-        (dolist (map (list leader-map tab-map agent-map buffer-map code-map file-map git-map
-                          git-find-map git-list-map git-create-map insert-map notes-map
-                          open-map project-map quit-map search-map toggle-map))
-            (+leader-key map "<escape>" "ignore" #'ignore))
         (evil-define-key '(normal visual) 'global (kbd "<leader>") leader-map)))

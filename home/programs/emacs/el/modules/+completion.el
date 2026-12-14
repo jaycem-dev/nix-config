@@ -53,14 +53,3 @@
     :config
     (keymap-set corfu-popupinfo-map "C-h" #'corfu-popupinfo-toggle)
     (corfu-popupinfo-mode 1))
-
-;; Workarounds
-;; TODO: Find a single Escape binding that covers the minibuffer and Fido.
-(dolist (map (list minibuffer-local-map
-                   minibuffer-local-ns-map
-                   minibuffer-local-completion-map
-                   minibuffer-local-must-match-map
-                   minibuffer-local-isearch-map
-                   read-expression-map
-                   icomplete-fido-mode-map))
-    (define-key map [escape] #'abort-recursive-edit))
