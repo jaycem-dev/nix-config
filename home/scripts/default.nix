@@ -38,6 +38,16 @@
     })
 
     (pkgs.writeShellApplication {
+      name = "plex-video-fix";
+      text = builtins.readFile ./plex-video-fix.sh;
+      runtimeInputs = with pkgs; [
+        coreutils
+        fd
+        ffmpeg
+      ];
+    })
+
+    (pkgs.writeShellApplication {
       name = "steam-exes";
       text = builtins.readFile ./steam-exes.sh;
       runtimeInputs = with pkgs; [
