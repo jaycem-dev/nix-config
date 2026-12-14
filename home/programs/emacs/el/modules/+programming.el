@@ -47,6 +47,9 @@
             html-mode html-ts-mode mhtml-mode mhtml-ts-mode
             css-mode css-ts-mode js-json-mode json-ts-mode) . eglot-ensure)
     :config
+    ;; Backport upstream Eglot's Flymake exemption for Emacs 31.1 so diagnostics
+    ;; work without trusting the entire project.
+    (put 'eglot-flymake-backend 'flymake-always-safe t)
     (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
     (add-to-list 'eglot-server-programs
                  '((html-mode (html-ts-mode :language-id "html")

@@ -3,6 +3,7 @@
 ;; remove window decorations
 (menu-bar-mode -1)
 (tool-bar-mode -1)
+(tooltip-mode -1)
 (scroll-bar-mode -1)
 (setq use-dialog-box nil)
 
@@ -14,6 +15,7 @@
 
 (use-package doom-modeline
     :custom
+    (doom-modeline-check 'simple)
     (nerd-icons-font-family "Symbols Nerd Font Mono")
     :config
     (doom-modeline-mode 1))
