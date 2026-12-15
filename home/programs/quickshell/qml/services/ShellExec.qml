@@ -13,8 +13,9 @@ Singleton {
     })
 
     function launch(entry): void {
+        // Detaching alone leaves the app in quickshell.service's cgroup.
         Quickshell.execDetached({
-            command: entry.command,
+            command: ["systemd-run", "--user", "--scope", "--quiet", "--expand-environment=no", "--", ...entry.command],
             workingDirectory: entry.workingDirectory || Quickshell.env("HOME"),
             environment: cleanEnvironment
         });
