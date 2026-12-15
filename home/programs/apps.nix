@@ -4,7 +4,7 @@
     freetube.enable = true;
     mpv.enable = true;
     zed-editor.enable = true;
-    libreoffice.enable = true;
+    # libreoffice.enable = true;
     imv.enable = true;
     foot.enable = true;
     fuzzel.enable = true;
