@@ -26,6 +26,7 @@ PanelWindow {
         radius: popup.theme.borderRadius
     }
     WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     WlrLayershell.namespace: "quickshell-osd"
 
     function present(glyph: string, percentage: int): void {

@@ -19,6 +19,11 @@ ShellRoot {
         active: themeLoader.status === Loader.Ready
 
         sourceComponent: Scope {
+            // Load Desktop entries at the start
+            QtObject {
+                readonly property var desktopApplicationModel: DesktopEntries.applications
+            }
+
             Brightness {
                 id: brightnessService
 

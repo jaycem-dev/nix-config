@@ -7,6 +7,8 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 
+import "../services"
+
 PanelWindow {
     id: launcher
 
@@ -35,7 +37,7 @@ PanelWindow {
 
     function launch(app: DesktopEntry): void {
         if (app) {
-            app.execute();
+            ShellExec.launch(app);
             launcher.dismissed();
         }
     }

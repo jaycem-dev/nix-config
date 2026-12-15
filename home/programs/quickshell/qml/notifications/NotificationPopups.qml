@@ -34,6 +34,7 @@ PanelWindow {
         id: cardBlur
     }
     WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     WlrLayershell.namespace: "quickshell-notifications"
 
     NotificationServer {

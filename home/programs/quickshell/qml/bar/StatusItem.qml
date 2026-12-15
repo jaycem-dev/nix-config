@@ -3,6 +3,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 
+import "../services"
+
 RowLayout {
     id: status
 
@@ -18,6 +20,15 @@ RowLayout {
 
     function percent(value: real): string {
         return Math.round(value * 100) + "%";
+    }
+
+    function launch(): void {
+        const entry = DesktopEntries.byId(status.desktopEntryId)
+            ?? DesktopEntries.heuristicLookup(status.desktopEntryId);
+        if (!entry)
+            return;
+
+        ShellExec.launch(entry);
     }
 
     Label {
@@ -38,6 +49,9 @@ RowLayout {
     TapHandler {
         enabled: status.desktopEntryId !== ""
         acceptedButtons: Qt.LeftButton
-        onTapped: DesktopEntries.byId(status.desktopEntryId)?.execute()
+        onPressedChanged: {
+            if (pressed)
+                status.launch();
+        }
     }
 }

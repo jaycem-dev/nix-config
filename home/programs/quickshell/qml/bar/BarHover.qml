@@ -40,6 +40,9 @@ PanelWindow {
     color: "transparent"
     mask: Region {}
     visible: currentHandler !== null
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+    WlrLayershell.namespace: "quickshell-bar-hover"
 
     BackgroundEffect.blurRegion: Region {
         item: frame.background
@@ -66,7 +69,8 @@ PanelWindow {
 
     Timer {
         interval: 180
-        running: popup.currentHandler !== null && !popup.currentHandler.hovered
+        running: popup.currentHandler !== null
+            && (!popup.currentHandler.hovered || !popup.currentHandler.modelData.visible)
         onTriggered: popup.currentHandler = null
     }
 
