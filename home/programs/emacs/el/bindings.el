@@ -1,4 +1,4 @@
-;;; +bindings.el --- Global keys and leader maps -*- lexical-binding: t; -*-
+;;; bindings.el --- Global keys and leader maps -*- lexical-binding: t; -*-
 
 (global-set-key (kbd "<escape>") #'keyboard-escape-quit)
 
@@ -8,13 +8,6 @@
           which-key-separator " → "
           which-key-add-column-padding 5)
     (which-key-mode 1))
-
-(let ((commands-file (expand-file-name "modules/+commands" user-emacs-directory)))
-    (dolist (command '(+open-ghostel-here
-                       +toggle-ghostel
-                       +copy-file-path
-                       +copy-project-relative-file-path))
-        (autoload command commands-file nil t)))
 
 (with-eval-after-load 'evil
     (evil-define-key 'normal 'global (kbd "gcc") #'comment-line)

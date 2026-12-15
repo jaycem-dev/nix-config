@@ -1,4 +1,4 @@
-;;; +org.el --- Org tasks, capture and clocking -*- lexical-binding: t; -*-
+;;; org.el --- Org tasks, capture and clocking -*- lexical-binding: t; -*-
 
 (defvar-local +org-auto-sort-checkboxes t)
 
