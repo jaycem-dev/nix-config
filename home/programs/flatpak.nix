@@ -7,6 +7,7 @@
     uninstallUnmanaged = true;
 
     packages = [
+      "org.duckstation.DuckStation" # unofficial on flathub
       {
         flatpakref = "https://flatpak.ladybird.org/ladybird.flatpakref";
         sha256 = "11yvglmzxaxzhlkiy2qvybvas2djl8rzzcad1j86dksb528csr3q";
