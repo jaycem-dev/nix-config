@@ -23,14 +23,25 @@
     "Bind PREFIX-MAP under the first letter of NAME in MAP."
     (+leader-key map (substring name 0 1) name prefix-map))
 
-(defun +toggle-shell ()
-    "Toggle the shell window without killing its process."
+(defun +open-ghostel-here ()
+    "Open a Ghostel terminal in the current window."
     (interactive)
-    (if-let* ((window (get-buffer-window "*shell*")))
-        (quit-window nil window)
-        (shell)
-        (goto-char (point-max))
-        (evil-insert-state)))
+    (let ((display-buffer-alist nil))
+        (ghostel)))
+
+(defun +toggle-ghostel ()
+    "Toggle a Ghostel terminal for the current project or directory."
+    (interactive)
+    (let* ((project (project-current))
+           (buffers (if project
+                        (ghostel-project-buffer-list)
+                      (ghostel-buffer-list))))
+        (if-let* ((window (seq-some (lambda (buffer) (get-buffer-window buffer))
+                                    buffers)))
+            (quit-window nil window)
+          (if project
+              (ghostel-project)
+            (ghostel)))))
 
 (with-eval-after-load 'evil
     (evil-define-key 'normal 'global (kbd "gcc") #'comment-line)
@@ -189,8 +200,8 @@
         (+leader-key open-map "f" "Make frame" #'make-frame)
         (+leader-key open-map "F" "Select frame by name" #'select-frame-by-name)
         (+leader-key open-map "E" "Open Eshell" #'eshell)
-        (+leader-key open-map "t" "Toggle shell" #'+toggle-shell)
-        (+leader-key open-map "T" "Open shell" #'shell)
+        (+leader-key open-map "t" "Toggle terminal" #'+toggle-ghostel)
+        (+leader-key open-map "T" "Open terminal here" #'+open-ghostel-here)
 
         ;; <leader> p --- project
         (+leader-key project-map "." "Browse project root" #'project-dired)

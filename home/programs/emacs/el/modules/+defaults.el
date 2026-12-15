@@ -4,9 +4,9 @@
 
 (global-auto-revert-mode 1)
 
-;; Display the shell in a bottom side window.
+;; Display terminals in a bottom side window.
 (add-to-list 'display-buffer-alist
-             '("\\`\\*shell\\*\\'" (display-buffer-in-side-window)
+             '("\\`\\*.*ghostel.*\\*" (display-buffer-in-side-window)
                (side . bottom)
                (window-height . 0.3)))
 

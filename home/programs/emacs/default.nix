@@ -22,6 +22,8 @@ in
       epkgs.doom-modeline
       epkgs.evil
       epkgs.evil-collection
+      epkgs.evil-ghostel
+      epkgs.ghostel
       epkgs.magit
       epkgs.nerd-icons-dired
       epkgs.nix-ts-mode
