@@ -18,6 +18,12 @@
     };
   };
 
+  # host-specific media dirs on the external SSD
+  systemd.tmpfiles.rules = import ../../nixos/lib/media-directory-rules.nix {
+    inherit user;
+    mount = "/mnt/ssd";
+  };
+
   # file sharing
   services.samba = {
     enable = true;

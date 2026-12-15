@@ -80,16 +80,7 @@
     };
 
     systemd = {
-      tmpfiles.rules = [
-        "d /DATA 2775 ${user} media -"
-        "d /DATA/Cache 2775 ${user} media -"
-        "d /DATA/Shows 2775 ${user} media -"
-        "d /DATA/Movies 2775 ${user} media -"
-        "d /DATA/Peliculas 2775 ${user} media -"
-        "d /DATA/Series 2775 ${user} media -"
-        "d /DATA/Downloads 2775 ${user} media -"
-        "d /DATA/Videos 2775 ${user} media -"
-      ];
+      tmpfiles.rules = import ../lib/media-directory-rules.nix { inherit user; };
 
       services = {
         # Fix RW permissions for media group services
