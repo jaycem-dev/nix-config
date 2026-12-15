@@ -59,7 +59,6 @@ hl.bind(
     { desc = "Screenshot region to clipboard" }
 )
 
-hl.bind(mod .. "e", utils.spawn_or_focus_tui("yazi"))
 hl.bind(mod2 .. "g", utils.spawn_or_focus("steam"))
 hl.bind(mod .. "b", utils.spawn_or_focus("brave-origin"))
 hl.bind(mod .. "w", utils.spawn_or_focus("zapfast"))
@@ -67,19 +66,21 @@ hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
 
 -- hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
 
-hl.bind(mod .. "k", hl.dsp.exec_cmd("kitty-sessions"))
-hl.bind(mod .. "t", hl.dsp.exec_cmd("kitty-sessions --app terminal"))
-hl.bind(mod .. "n", hl.dsp.exec_cmd("kitty-sessions --app nvim"))
-hl.bind(mod .. "a", hl.dsp.exec_cmd("kitty-sessions --app opencode"))
-hl.bind(mod .. "g", hl.dsp.exec_cmd("kitty-sessions --app lazygit"))
-hl.bind(mod2 .. "a", hl.dsp.exec_cmd("kitty-sessions --app codex"))
+hl.bind(
+    mod .. "e",
+    utils.spawn_or_focus({
+        cmd = [[emacsclient -c -n -F '((title . "main"))']],
+        class = "emacs",
+        initial_title = "main",
+    })
+)
 
 for i = 1, 9 do
     hl.bind(mod .. i, hl.dsp.focus({ workspace = i }))
     hl.bind(mod2 .. i, hl.dsp.window.move({ workspace = i }))
 end
 
--- scratchpads (auto-spawned via on_created_empty in rules.lua)
+-- scratchpads (auto-spawned by rules.lua)
 hl.bind(mod .. "s", hl.dsp.workspace.toggle_special("scratch"))
 hl.bind(mod .. "m", hl.dsp.workspace.toggle_special("music"))
 

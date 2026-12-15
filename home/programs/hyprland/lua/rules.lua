@@ -35,8 +35,12 @@ hl.window_rule({
     workspace = 1,
 })
 hl.window_rule({
-    match = { class = "nvim|kitty|herdr-app" },
+    match = { class = "emacs", initial_title = "main" },
     workspace = 2,
+})
+hl.window_rule({
+    match = { class = "kitty|herdr-app" },
+    workspace = 3,
 })
 hl.window_rule({
     match = {
@@ -79,16 +83,14 @@ hl.workspace_rule({ workspace = "s[true]", gaps_out = 50 })
 
 -- scratchpads https://wiki.hypr.land/configuring/code-snippets/#launching-programs-on-workspace-creation
 local workspace_programs = {
-    ["special:scratch"] = "foot --app-id scratch",
+    ["special:scratch"] = [[emacsclient -c -F '((title . "scratch"))' -e '(+ghostel-scratch)']],
     ["special:music"] = utils.webapp_cmd("open.spotify.com"),
 }
 hl.on("workspace.created", function(ws)
-    local cmd = workspace_programs[ws.name]
-    if not cmd then
+    local workspace = ws.addressable_name
+    local cmd = workspace_programs[workspace]
+    if not ws.is_empty or not cmd then
         return
     end
-    hl.exec_cmd(cmd, {
-        -- FIXME: this doesn't seem to work
-        workspace = ws.name .. " silent",
-    })
+    hl.exec_cmd(cmd, { workspace = workspace .. " silent" })
 end)
