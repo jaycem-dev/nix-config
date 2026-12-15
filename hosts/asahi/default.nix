@@ -39,6 +39,14 @@
 
   environment.systemPackages = [ pkgs.fex ];
 
+  # Flutter's ARM64 engine looks here instead of using Fontconfig:
+  # https://github.com/NixOS/nixpkgs/issues/573374
+  fonts.fontDir.enable = true;
+  systemd.tmpfiles.rules = [
+    "d /usr/share 0755 root root - -"
+    "L /usr/share/fonts - - - - /run/current-system/sw/share/X11/fonts"
+  ];
+
   # workaround for some toolkings like rune not using gpu
   environment.sessionVariables = {
     VK_DRIVER_FILES = "${pkgs.mesa}/share/vulkan/icd.d/asahi_icd.aarch64.json";
