@@ -97,7 +97,7 @@
 (use-package org
     :commands org-store-link
     :init
-    (setq org-directory "~/org/"
+    (setq org-directory "~/Documents/org/"
           org-default-notes-file (expand-file-name "inbox.org" org-directory)
           org-agenda-files (list org-directory))
     (make-directory (+org-notes-directory) t)
