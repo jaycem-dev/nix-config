@@ -80,8 +80,8 @@ PanelWindow {
                 }
                 onAccepted: launcher.launch(results.currentItem?.modelData?.app ?? null)
                 Keys.onEscapePressed: launcher.dismissed()
-                Keys.onUpPressed: results.moveSelection(-1)
-                Keys.onDownPressed: results.moveSelection(1)
+                Keys.onUpPressed: results.decrementCurrentIndex()
+                Keys.onDownPressed: results.incrementCurrentIndex()
             }
 
             ListView {
@@ -91,17 +91,8 @@ PanelWindow {
                 Layout.fillHeight: true
                 clip: true
                 reuseItems: true
+                // Follow keyboard selection immediately without changing wheel scrolling.
                 highlightMoveDuration: 0
-
-                function moveSelection(step: int): void {
-                    if (step < 0)
-                        decrementCurrentIndex();
-                    else
-                        incrementCurrentIndex();
-
-                    if (currentIndex >= 0)
-                        positionViewAtIndex(currentIndex, ListView.Contain);
-                }
 
                 model: launcher.catalog
 
