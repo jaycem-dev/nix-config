@@ -9,39 +9,12 @@
           which-key-add-column-padding 5)
     (which-key-mode 1))
 
-(defun +leader-map (&optional parent)
-    "Make a leader map where Escape cancels the prefix."
-    (define-keymap :parent parent "<escape>" #'ignore))
-
-(defun +leader-key (map key desc command)
-    "Bind KEY in MAP to COMMAND with DESC as its which-key label."
-    (when (keymapp command)
-        (setq command (+leader-map command)))
-    (define-key map (kbd key) (cons desc command)))
-
-(defun +leader-prefix (map name prefix-map)
-    "Bind PREFIX-MAP under the first letter of NAME in MAP."
-    (+leader-key map (substring name 0 1) name prefix-map))
-
-(defun +open-ghostel-here ()
-    "Open a Ghostel terminal in the current window."
-    (interactive)
-    (let ((display-buffer-alist nil))
-        (ghostel)))
-
-(defun +toggle-ghostel ()
-    "Toggle a Ghostel terminal for the current project or directory."
-    (interactive)
-    (let* ((project (project-current))
-           (buffers (if project
-                        (ghostel-project-buffer-list)
-                      (ghostel-buffer-list))))
-        (if-let* ((window (seq-some (lambda (buffer) (get-buffer-window buffer))
-                                    buffers)))
-            (quit-window nil window)
-          (if project
-              (ghostel-project)
-            (ghostel)))))
+(let ((commands-file (expand-file-name "modules/+commands" user-emacs-directory)))
+    (dolist (command '(+open-ghostel-here
+                       +toggle-ghostel
+                       +copy-file-path
+                       +copy-project-relative-file-path))
+        (autoload command commands-file nil t)))
 
 (with-eval-after-load 'evil
     (evil-define-key 'normal 'global (kbd "gcc") #'comment-line)
@@ -147,6 +120,8 @@
         (+leader-key file-map "R" "Rename or move current file" #'rename-visited-file)
         (+leader-key file-map "s" "Save file" #'basic-save-buffer)
         (+leader-key file-map "S" "Save file as" #'write-file)
+        (+leader-key file-map "y" "Copy project-relative file path" #'+copy-project-relative-file-path)
+        (+leader-key file-map "Y" "Copy absolute file path" #'+copy-file-path)
 
         ;; <leader> g --- git
         (+leader-key git-map "/" "Magit dispatch" #'magit-dispatch)
@@ -185,11 +160,15 @@
         ;; <leader> n --- notes
         (+leader-key notes-map "a" "Org agenda" #'org-agenda)
         (+leader-key notes-map "C" "Cancel Org clock" #'org-clock-cancel)
+        (+leader-key notes-map "f" "Find or create note" #'+org-find-note)
+        (+leader-key notes-map "F" "Browse notes" #'+org-browse-notes)
         (+leader-key notes-map "l" "Store Org link" #'org-store-link)
         (+leader-key notes-map "m" "Search Org tags" #'org-tags-view)
         (+leader-key notes-map "n" "Org capture" #'org-capture)
         (+leader-key notes-map "N" "Go to capture target" #'org-capture-goto-target)
         (+leader-key notes-map "o" "Go to active Org clock" #'org-clock-goto)
+        (+leader-key notes-map "s" "Search note contents" #'+org-search-notes)
+        (+leader-key notes-map "S" "Jump to Org heading" #'+org-jump-to-heading)
         (+leader-key notes-map "t" "List Org TODOs" #'org-todo-list)
         (+leader-key notes-map "v" "Search Org agenda" #'org-search-view)
 

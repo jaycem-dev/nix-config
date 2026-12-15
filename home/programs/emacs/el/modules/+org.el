@@ -50,15 +50,77 @@
                         (line-beginning-position))))
                  (org-refile nil nil (list "Completed" buffer-file-name nil target)))))))
 
+(defun +org-notes-directory ()
+    "Return the directory for standalone notes."
+    (expand-file-name "notes/" org-directory))
+
+(defun +org-find-note ()
+    "Open or create a file in the Org notes directory."
+    (interactive)
+    (let ((default-directory (+org-notes-directory)))
+        (call-interactively #'find-file)))
+
+(defun +org-browse-notes ()
+    "Browse the Org notes directory in Dired."
+    (interactive)
+    (dired (+org-notes-directory)))
+
+(defun +org-search-notes ()
+    "Search recursively for a regexp in the Org notes directory."
+    (interactive)
+    (require 'grep)
+    (let ((default-directory (+org-notes-directory)))
+        (rgrep (grep-read-regexp) "*" default-directory)))
+
+(defun +org-jump-to-heading ()
+    "Jump to an Org heading up to level three in agenda files or notes."
+    (interactive)
+    (require 'org-refile)
+    (let* ((files (delete-dups
+                   (append (org-agenda-files)
+                           (directory-files-recursively (+org-notes-directory) "\\.org\\'"))))
+           (org-refile-targets (list (cons files '(:maxlevel . 3))))
+           (org-refile-use-outline-path 'file)
+           (org-outline-path-complete-in-steps nil)
+           (org-refile-history nil)
+           (org-refile-target-table nil))
+        (unless files
+            (user-error "No Org files found"))
+        (pcase-let ((`(,_ ,file ,_ ,position)
+                     (org-refile-get-location "Jump to Org heading")))
+            (find-file file)
+            (when position
+                (widen)
+                (goto-char position)
+                (org-fold-show-context)))))
+
 (use-package org
     :commands org-store-link
     :init
+    (setq org-directory "~/org/"
+          org-default-notes-file (expand-file-name "inbox.org" org-directory)
+          org-agenda-files (list org-directory))
+    (make-directory (+org-notes-directory) t)
     (add-hook 'org-checkbox-statistics-hook #'+org-sort-checkbox-list)
     (add-hook 'org-checkbox-statistics-hook #'+org-sync-checkbox-state 90)
     (add-hook 'org-trigger-hook #'+org-refile-completed))
 
 (use-package org-capture
-    :commands (org-capture org-capture-goto-target))
+    :commands (org-capture org-capture-goto-target)
+    :init
+    (setq org-capture-templates
+          '(("n" "Inbox note" entry (file org-default-notes-file)
+             "* %^{Title}\n%U\n%?")
+            ("t" "Task" entry (file "todo.org")
+             "* TODO %?")
+            ("j" "Journal" entry (file+olp+datetree "journal.org")
+             "* %U %?")
+            ("p" "Project" entry (file "projects.org")
+             "* %^{Project name}\n%?")
+            ("e" "Event" entry (file "calendar.org")
+             "* %^{Event}\n%^T\n%?")
+            ("c" "Contact" entry (file "contacts.org")
+             "* %^{Name}\n:PROPERTIES:\n:EMAIL: %^{Email}\n:PHONE: %^{Phone}\n:END:\n%?"))))
 
 (use-package org-clock
     :commands (org-clock-cancel org-clock-goto))
