@@ -20,19 +20,20 @@ Label {
     }
 
     TapHandler {
-        acceptedButtons: Qt.LeftButton
-        onTapped: {
-            switch (PowerProfiles.profile) {
-            case PowerProfile.PowerSaver:
-                PowerProfiles.profile = PowerProfile.Balanced;
-                break;
-            case PowerProfile.Balanced:
-                PowerProfiles.profile = PowerProfiles.hasPerformanceProfile
-                    ? PowerProfile.Performance : PowerProfile.PowerSaver;
-                break;
-            default:
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onTapped: (eventPoint, button) => {
+            const profiles = [PowerProfile.PowerSaver, PowerProfile.Balanced];
+            if (PowerProfiles.hasPerformanceProfile)
+                profiles.push(PowerProfile.Performance);
+
+            const index = profiles.indexOf(PowerProfiles.profile);
+            if (index === -1) {
                 PowerProfiles.profile = PowerProfile.PowerSaver;
+                return;
             }
+
+            const step = button === Qt.RightButton ? -1 : 1;
+            PowerProfiles.profile = profiles[(index + step + profiles.length) % profiles.length];
         }
     }
 }

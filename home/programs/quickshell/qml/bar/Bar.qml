@@ -80,6 +80,13 @@ PanelWindow {
             anchors.verticalCenter: content.verticalCenter
             spacing: 4
 
+            TrayStatus {
+                id: tray
+
+                fillColor: bar.theme.surfaceFill
+                borderRadius: bar.theme.borderRadius
+            }
+
             NetworkStatus {
                 id: network
                 mutedColor: bar.theme.muted
@@ -115,7 +122,8 @@ PanelWindow {
     BarHover {
         screen: bar.screen
         barContent: content
-        targets: [powerMode, dateTime, idleControl, network, bluetooth, nightLight, displayBrightness, volume, battery]
+        // ..tray syntax is to expand all the icons hover targets
+        targets: [powerMode, dateTime, idleControl, ...tray.hoverTargets, network, bluetooth, nightLight, displayBrightness, volume, battery]
         background: bar.theme.surfaceFill
         borderRadius: bar.theme.borderRadius
     }
