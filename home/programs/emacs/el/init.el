@@ -25,10 +25,11 @@
         auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
         bookmark-default-file (expand-file-name "bookmarks.eld" state-directory)
         custom-file null-device
-        desktop-dirname state-directory
-        desktop-path (list state-directory)
-        save-place-file (expand-file-name "places.eld" state-directory)
-        transient-history-file (expand-file-name "history.el" transient-directory)
+         desktop-dirname state-directory
+         desktop-path (list state-directory)
+         save-place-file (expand-file-name "places.eld" state-directory)
+         tramp-persistency-file-name (expand-file-name "tramp" state-directory)
+         transient-history-file (expand-file-name "history.el" transient-directory)
         transient-levels-file (expand-file-name "levels.el" transient-directory)
         transient-values-file (expand-file-name "values.el" transient-directory)))
 
