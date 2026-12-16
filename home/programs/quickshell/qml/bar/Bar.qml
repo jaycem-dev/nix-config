@@ -121,6 +121,8 @@ PanelWindow {
 
     BarHover {
         screen: bar.screen
+        anchors.top: bar.anchors.top
+        anchors.bottom: bar.anchors.bottom
         barContent: content
         // ..tray syntax is to expand all the icons hover targets
         targets: [powerMode, dateTime, idleControl, ...tray.hoverTargets, network, bluetooth, nightLight, displayBrightness, volume, battery]

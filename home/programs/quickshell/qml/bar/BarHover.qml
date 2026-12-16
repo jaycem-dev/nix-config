@@ -16,13 +16,11 @@ PanelWindow {
 
     property var currentHandler: null
 
-    anchors {
-        top: true
-        left: true
-    }
+    anchors.left: true
 
     margins {
-        top: 2
+        top: popup.anchors.top ? 2 : 0
+        bottom: popup.anchors.bottom ? 2 : 0
         left: {
             const trigger = popup.currentHandler?.modelData;
             if (!trigger)
