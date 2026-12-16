@@ -83,7 +83,8 @@
 (use-package evil
   :init
   (setq evil-want-C-u-scroll t
-        evil-want-keybinding nil)
+        evil-want-keybinding nil
+        evil-undo-system 'undo-redo)
   :config
   (evil-mode 1))
 
