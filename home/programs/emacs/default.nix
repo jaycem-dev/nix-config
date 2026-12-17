@@ -15,6 +15,7 @@ in
 
     extraPackages = epkgs: [
       epkgs.agent-shell
+      epkgs.agent-shell-attention
       epkgs.apheleia
       epkgs.colorful-mode
       epkgs.corfu

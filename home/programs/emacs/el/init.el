@@ -366,6 +366,14 @@
   (setopt agent-shell-preferred-agent-config
           (agent-shell-opencode-make-agent-config)))
 
+(use-package agent-shell-attention
+  :after agent-shell
+  :demand t
+  :custom
+  (agent-shell-attention-notify-function #'agent-shell-attention-notify-default)
+  :config
+  (agent-shell-attention-mode 1))
+
 ;;;; Dired
 
 (add-hook 'dired-mode-hook #'hl-line-mode)
