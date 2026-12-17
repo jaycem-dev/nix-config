@@ -201,8 +201,45 @@
   :preface
   (defun +fido-completion-styles ()
     (setq-local completion-flex-nospace t
-                completion-styles '(flex orderless)
+                completion-styles '(orderless flex)
                 completion-category-defaults nil)))
+
+(use-package consult
+  :commands (consult-line consult-line-multi consult-ripgrep
+             consult-yank-from-kill-ring)
+  :bind (([remap bookmark-jump] . consult-bookmark)
+         ([remap evil-show-marks] . consult-mark)
+         ([remap goto-line] . consult-goto-line)
+         ([remap imenu] . consult-imenu)
+         ([remap Info-search] . consult-info)
+         ([remap load-theme] . consult-theme)
+         ([remap locate] . consult-locate)
+         ([remap recentf-open-files] . consult-recent-file)
+         ([remap switch-to-buffer] . consult-buffer)
+         ([remap switch-to-buffer-other-window] . consult-buffer-other-window)
+         ([remap switch-to-buffer-other-frame] . consult-buffer-other-frame)
+         ([remap yank-pop] . consult-yank-pop)))
+
+(defun +search-open-buffers ()
+  "Search lines in all open buffers."
+  (interactive)
+  (consult-line-multi t))
+
+(defun +search-buffer-symbol ()
+  "Search the current buffer, starting with the symbol at point."
+  (interactive)
+  (consult-line (thing-at-point 'symbol t)))
+
+(defun +search-project-symbol ()
+  "Search project files, starting with the symbol at point."
+  (interactive)
+  (let ((symbol (thing-at-point 'symbol t)))
+    (consult-ripgrep nil (when symbol (regexp-quote symbol)))))
+
+(defun +search-directory ()
+  "Search files recursively under a directory."
+  (interactive)
+  (consult-ripgrep (read-directory-name "Search directory: " nil nil t)))
 
 ;; Some terminals report Ctrl+Space as C-@.
 (keymap-global-set "C-SPC" #'completion-at-point)

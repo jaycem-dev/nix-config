@@ -66,11 +66,9 @@
     (dired (+org-notes-directory)))
 
 (defun +org-search-notes ()
-    "Search recursively for a regexp in the Org notes directory."
+    "Search files recursively in the Org notes directory."
     (interactive)
-    (require 'grep)
-    (let ((default-directory (+org-notes-directory)))
-        (rgrep (grep-read-regexp) "*" default-directory)))
+    (consult-ripgrep (+org-notes-directory)))
 
 (defun +org-jump-to-heading ()
     "Jump to an Org heading up to level three in agenda files or notes."
