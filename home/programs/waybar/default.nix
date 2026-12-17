@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, osConfig, ... }:
 {
   stylix.targets.waybar.addCss = false;
 
@@ -144,7 +144,7 @@
     style = lib.mkAfter ''
       * {
           font-family: "${config.stylix.fonts.monospace.name}", "Symbols Nerd Font Mono";
-          border-radius: ${toString config.userSettings.theme.borderRadius}px;
+          border-radius: ${toString osConfig.userSettings.theme.borderRadius}px;
       }
 
       window#waybar {

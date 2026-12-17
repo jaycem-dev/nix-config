@@ -1,6 +1,6 @@
 # Nix Config
 
-My setup for NixOS and Home Manager (standalone).
+My NixOS setup with Home Manager integrated as a NixOS module. Each host's `home.nix` is applied with its system configuration.
 
 I use Colemak-DH-ISO keyboard layout by default, you can change this in [keyboard.nix](./nixos/services/default.nix) and [hyprland](./home/programs/hyprland/lua/main.lua).
 
@@ -9,28 +9,25 @@ I use Colemak-DH-ISO keyboard layout by default, you can change this in [keyboar
 
 ## Install
 
-Choose a `<host>` from one of the values below. (See my current configurations in [hosts](./hosts)
+Choose a `<host>` from the [host configurations](./hosts):
 
-| Nixos                              | Home Manager      |
-| ---------------------------------- | ----------------- |
-| desktop                            | jay@desktop       |
-| asahi (arm64, needs --impure flag) | jay@asahi (arm64) |
+| Host | Architecture | Rebuild notes |
+| --- | --- | --- |
+| `desktop` | x86_64 | |
+| `asahi` | arm64 | Add `--impure` |
 
 ```bash
 # Clone this repo using nix-shell:
 nix-shell -p git neovim --command "git clone https://github.com/jaycem-dev/nix-config ~/Projects/nix-config && cd ~/Projects/nix-config; return"
 
-# Modify config if necessary, then rebuild:
+# Modify the config if necessary, then rebuild the system and home together:
 sudo nixos-rebuild switch --flake .#<host>
-
-# Home Manager
-nix run home-manager -- switch --flake .#<host>
 ```
 
-The pkg [nh](https://github.com/nix-community/nh) is configured to use `~/Projects/nix-config` automatically, so after the initial rebuild you can use `nh os/home switch` from anywhere.
+[nh](https://github.com/nix-community/nh) is configured to use `~/Projects/nix-config` automatically. After the initial rebuild, use `nh os switch` from anywhere (`nh os switch --impure` on Asahi).
 
 ## Software
 
-- Compositor and tools: Hyprland, Custom Quickshell
+- Compositors and desktop tools: Hyprland, Waybar, Fuzzel, Mako
 - Main programs: Neovim, Emacs, Kitty
 - Theming: Stylix

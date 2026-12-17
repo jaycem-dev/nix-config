@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, osConfig, ... }:
 {
     programs.fuzzel = {
         enable = true;
@@ -11,8 +11,8 @@
             };
             border = {
                 width = 2;
-                radius = config.userSettings.theme.borderRadius;
-                selection-radius = config.userSettings.theme.borderRadius;
+                radius = osConfig.userSettings.theme.borderRadius;
+                selection-radius = osConfig.userSettings.theme.borderRadius;
             };
         };
     };

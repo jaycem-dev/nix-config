@@ -5,13 +5,11 @@
 }:
 {
   imports = [
-    ./overlays
     ./programs
     ./services
     ./scripts
   ];
 
-  nixpkgs.config.allowUnfree = true;
   fonts.fontconfig.enable = true;
 
   gtk.gtk3.bookmarks = [

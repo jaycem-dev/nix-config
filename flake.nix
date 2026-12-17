@@ -33,10 +33,28 @@
   };
 
   outputs =
-    { nixpkgs, aurora, ... }@inputs:
+    {
+      nixpkgs,
+      aurora,
+      home-manager,
+      ...
+    }@inputs:
     let
       user = "jay";
       commonArgs = { inherit inputs user aurora; };
+
+      homeModules = home: [
+        home-manager.nixosModules.home-manager
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "backup";
+            extraSpecialArgs = commonArgs;
+            users.${user} = home;
+          };
+        }
+      ];
 
       systems = {
         linux-arm = "aarch64-linux";
@@ -44,30 +62,16 @@
       };
     in
     {
-      # TODO: create helpers for nix and home
       nixosConfigurations = {
         desktop = nixpkgs.lib.nixosSystem {
           system = systems.linux;
           specialArgs = commonArgs;
-          modules = [ ./hosts/desktop ];
+          modules = [ ./hosts/desktop ] ++ homeModules ./hosts/desktop/home.nix;
         };
         asahi = aurora.inputs.nixpkgs.lib.nixosSystem {
           system = systems.linux-arm;
           specialArgs = commonArgs;
-          modules = [ ./hosts/asahi ];
-        };
-      };
-
-      homeConfigurations = {
-        "${user}@desktop" = inputs.home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${systems.linux};
-          extraSpecialArgs = commonArgs;
-          modules = [ ./hosts/desktop/home.nix ];
-        };
-        "${user}@asahi" = inputs.home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${systems.linux-arm};
-          extraSpecialArgs = commonArgs;
-          modules = [ ./hosts/asahi/home.nix ];
+          modules = [ ./hosts/asahi ] ++ homeModules ./hosts/asahi/home.nix;
         };
       };
     };

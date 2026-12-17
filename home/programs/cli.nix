@@ -1,6 +1,5 @@
 { pkgs, ... }: {
   programs = {
-    home-manager.enable = true;
     zoxide.enable = true;
     bat.enable = true;
     btop.enable = true;

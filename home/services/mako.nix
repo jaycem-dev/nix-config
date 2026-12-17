@@ -1,4 +1,4 @@
-{ config, ... }:
+{ osConfig, ... }:
 {
     # Keep notification backgrounds opaque until Mako supports ext-background-effect-v1.
     # https://github.com/emersion/mako/issues/631
@@ -12,7 +12,7 @@
             padding = 10;
             margin = 15;
             border-size = 2;
-            border-radius = config.userSettings.theme.borderRadius;
+            border-radius = osConfig.userSettings.theme.borderRadius;
             layer = "overlay";
 
             "category=osd" = {
