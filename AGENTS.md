@@ -2,14 +2,14 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Nix flake for NixOS and standalone Home Manager. Home Manager is configured independently through the flake's `homeConfigurations` outputs. `flake.nix` defines host names and their system architectures. Under `hosts/<host>/`, `default.nix` configures the NixOS system and `home.nix` configures Home Manager; hardware-specific settings also live in the host directory. Shared system modules, services, and programs are under `nixos/`; user settings, programs, services, overlays, and scripts are under `home/`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees. Shell utilities belong in `home/scripts/` and are exposed through its Nix module.
+This repository is a Nix flake for NixOS with Home Manager integrated as a NixOS module. `flake.nix` defines host names and their system architectures. Under `hosts/<host>/`, `default.nix` configures the NixOS system and `home.nix` configures Home Manager; hardware-specific settings also live in the host directory. Shared system modules, services, and programs are under `nixos/`; user settings, programs, services, and scripts are under `home/`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees. Shell utilities belong in `home/scripts/` and are exposed through its Nix module.
 
 ## Build, Test, and Development Commands
 
 - `nix flake check` evaluates the flake outputs and catches many evaluation errors.
 - `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` evaluates a host's system derivation.
 - `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` builds a host's system without activating it.
-- `nix build '.#homeConfigurations.<user>@<host>.activationPackage'` builds that user's Home Manager activation package without activating it. Quote this installable because it contains `@` and angle brackets are shell redirection syntax.
+- `nix build '.#nixosConfigurations.<host>.config.home-manager.users.<user>.home.activationPackage'` builds that user's Home Manager activation package without activating it.
 
 There is no separate automated test suite. For testing, use evaluation and builds only. Never run `nixos-rebuild` or `home-manager switch`.
 

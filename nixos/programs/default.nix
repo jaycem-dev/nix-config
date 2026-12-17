@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ./stylix.nix ];
+
   programs = {
     gamemode.enable = true;
     virt-manager.enable = true;

@@ -18,7 +18,6 @@
       cp = "cp -i";
       mv = "mv -i";
       mkdir = "mkdir -p";
-      hs = "nh home switch -b backup --accept-flake-config";
       ns = "nh os switch --accept-flake-config";
     };
   };

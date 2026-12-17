@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   pkgs,
   ...
 }:
@@ -13,7 +14,7 @@
     package = null;
     portalPackage = null;
     configType = "lua";
-    settings.config.decoration.rounding = config.userSettings.theme.borderRadius;
+    settings.config.decoration.rounding = osConfig.userSettings.theme.borderRadius;
     extraConfig = ''
       require("lua.main")
 

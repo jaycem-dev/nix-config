@@ -6,10 +6,10 @@
   ...
 }:
 let
-  theme = import (./themes + "/${config.userSettings.theme.name}.nix");
+  theme = import (../../home/programs/stylix/themes + "/${config.userSettings.theme.name}.nix");
 in
 {
-  imports = [ inputs.stylix.homeModules.stylix ];
+  imports = [ inputs.stylix.nixosModules.stylix ];
 
   options.userSettings.theme = {
     name = lib.mkOption {
@@ -36,12 +36,6 @@ in
     base16Scheme = theme.base16Scheme;
     polarity = theme.polarity;
     image = pkgs.fetchurl { inherit (theme.image) url hash; };
-
-    targets = {
-      neovim.enable = !(theme ? neovim); # use theme colorscheme when set
-      fzf.enable = false; # env variables only update on logout, not useful
-      # hyprland.hyprpaper.enable = false; # it auto enables with hyprland
-    };
 
     opacity = {
       applications = config.userSettings.theme.opacity;
@@ -86,9 +80,18 @@ in
     };
   };
 
-  # stylix themes can optionally define a neovim colorscheme instead of base16
-  config.programs.neovim = lib.optionalAttrs (theme ? neovim) {
-    plugins = [ pkgs.vimPlugins.${theme.neovim.plugin} ];
-    initLua = theme.neovim.config;
-  };
+  config.home-manager.sharedModules = [
+    {
+      stylix.targets = {
+        neovim.enable = !(theme ? neovim);
+        fzf.enable = false; # Environment variables only update on logout.
+      };
+
+      # Themes can provide a Neovim colorscheme instead of the Stylix default.
+      programs.neovim = lib.optionalAttrs (theme ? neovim) {
+        plugins = [ pkgs.vimPlugins.${theme.neovim.plugin} ];
+        initLua = theme.neovim.config;
+      };
+    }
+  ];
 }

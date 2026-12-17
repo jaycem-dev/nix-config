@@ -3,7 +3,6 @@
     ./neovim
     ./emacs
     ./hyprland
-    ./stylix
     ./kitty
     ./beets.nix
     ./browser.nix

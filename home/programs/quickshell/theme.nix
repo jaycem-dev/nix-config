@@ -1,6 +1,6 @@
-{ config, lib, ... }:
+{ config, lib, osConfig, ... }:
 let
-  surfaceOpacity = config.userSettings.theme.opacity;
+  surfaceOpacity = osConfig.userSettings.theme.opacity;
   surfaceColor =
     color:
     let
@@ -13,7 +13,7 @@ in
     import QtQuick
 
     QtObject {
-        readonly property int borderRadius: ${toString config.userSettings.theme.borderRadius}
+        readonly property int borderRadius: ${toString osConfig.userSettings.theme.borderRadius}
 
         readonly property color background: "${base00}"
         readonly property color surface: "${base01}"

@@ -2,14 +2,6 @@
 {
   imports = [ ../../home ];
 
-  userSettings = {
-    theme = {
-      name = "vesper";
-      # opacity = 0.95;
-      # borderRadius = 10;
-    };
-  };
-
   services.hypridle.settings.listener = [
     {
       timeout = 300;
