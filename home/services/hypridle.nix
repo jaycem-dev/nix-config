@@ -1,8 +1,11 @@
 { lib, pkgs, ... }:
 let
-  monitorOn = "${lib.getExe' pkgs.hyprland "hyprctl"} dispatch 'hl.dsp.dpms({ action = [[enable]] })'";
-  monitorOff = "${lib.getExe' pkgs.hyprland "hyprctl"} dispatch 'hl.dsp.dpms({ action = [[disable]] })'";
-  lockCmd = lib.getExe pkgs.hyprlock;
+  hyprctl = lib.getExe' pkgs.hyprland "hyprctl";
+  hyprlock = lib.getExe pkgs.hyprlock;
+
+  monitorOn = "${hyprctl} dispatch 'hl.dsp.dpms({ action = [[enable]] })'";
+  monitorOff = "${hyprctl} dispatch 'hl.dsp.dpms({ action = [[disable]] })'";
+  lockCmd = "${hyprctl} dispatch 'hl.dsp.exec_cmd([[pidof hyprlock >/dev/null || ${hyprlock}]])'";
 in
 {
   services.hypridle = {
@@ -13,6 +16,7 @@ in
         lock_cmd = lockCmd;
         before_sleep_cmd = lockCmd;
         after_sleep_cmd = monitorOn;
+        inhibit_sleep = 3;
       };
 
       listener = [
