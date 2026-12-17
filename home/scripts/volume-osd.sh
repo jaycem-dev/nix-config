@@ -13,7 +13,13 @@ volume=$(pactl get-sink-volume @DEFAULT_SINK@)
 mute=$(pactl get-sink-mute @DEFAULT_SINK@)
 [[ $volume =~ ([0-9]+)% ]] || exit 0
 percentage=${BASH_REMATCH[1]}
-muted=false
-[[ $mute == "Mute: yes" ]] && muted=true
+icon="󰕾"
+progress=$percentage
+if [[ $mute == "Mute: yes" ]]; then
+    icon="󰝟"
+    progress=0
+fi
 
-qs -c custom ipc call volume present "$percentage" "$muted" >/dev/null || true
+notify-send --app-name="Desktop OSD" --category=osd \
+    --hint=string:x-canonical-private-synchronous:osd \
+    --hint="int:value:$progress" "$icon $percentage%" || true

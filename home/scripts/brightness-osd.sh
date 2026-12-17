@@ -9,18 +9,20 @@ case "$#:${1:-}" in
 esac
 
 present_brightness() {
-    local percentage=$1 level=$2
-    if [[ $percentage =~ ^[0-9]+$ && $level =~ ^[0-9]+$ ]]; then
-        qs -c custom ipc call brightness present "$percentage" "$level" >/dev/null || true
+    local percentage=$1
+    if [[ $percentage =~ ^[0-9]+$ ]]; then
+        notify-send --app-name="Desktop OSD" --category=osd \
+            --hint=string:x-canonical-private-synchronous:osd \
+            --hint="int:value:$percentage" "󰃠 $percentage%" || true
     fi
     exit 0
 }
 
 adjust_backlight() {
-    local status level percentage
+    local status percentage
     status=$(brightnessctl --class=backlight --machine-readable --exponent=4 --min-value=2 set "5%$direction" 2>/dev/null) || return 1
-    IFS=, read -r _ _ level percentage _ <<< "$status"
-    present_brightness "${percentage%\%}" "$level"
+    IFS=, read -r _ _ _ percentage _ <<< "$status"
+    present_brightness "${percentage%\%}"
 }
 
 adjust_external() {
@@ -33,7 +35,7 @@ adjust_external() {
     level=$((10#${BASH_REMATCH[1]}))
     maximum=$((10#${BASH_REMATCH[2]}))
     (( maximum > 0 && level <= maximum )) || exit 0
-    present_brightness "$((level * 100 / maximum))" "$level"
+    present_brightness "$((level * 100 / maximum))"
 }
 
 adjust_backlight || adjust_external || {

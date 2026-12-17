@@ -7,7 +7,6 @@
     # libreoffice.enable = true;
     imv.enable = true;
     foot.enable = true;
-    fuzzel.enable = true;
   };
 
   home.packages = with pkgs; [

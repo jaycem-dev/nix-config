@@ -7,7 +7,15 @@
         brightnessctl
         ddcutil
         libnotify
-        quickshell
+      ];
+    })
+
+    (pkgs.writeShellApplication {
+      name = "dmenu-power";
+      text = builtins.readFile ./dmenu-power.sh;
+      runtimeInputs = with pkgs; [
+        fuzzel
+        hyprlock
       ];
     })
 
@@ -71,8 +79,8 @@
       name = "volume-osd";
       text = builtins.readFile ./volume-osd.sh;
       runtimeInputs = with pkgs; [
+        libnotify
         pulseaudio
-        quickshell
         wireplumber
       ];
     })
