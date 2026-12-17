@@ -33,14 +33,10 @@
     (+leader-key leader-map ";" "Evaluate expression" #'pp-eval-expression)
     (+leader-key leader-map ":" "Run command" #'execute-extended-command)
     (+leader-key leader-map "x" "Switch to scratch buffer" #'scratch-buffer)
-    (+leader-key leader-map "X" "Org capture" #'org-capture)
     (+leader-key leader-map "u" "Universal argument" #'universal-argument)
-    (+leader-key leader-map "<" "Switch buffer (all)" #'switch-to-buffer)
-    (+leader-key leader-map "`" "Switch to last buffer" #'evil-switch-to-windows-last-buffer)
     (+leader-key leader-map "*" "Search project for symbol" #'+search-project-symbol)
     (+leader-key leader-map "/" "Search project" #'consult-ripgrep)
     (+leader-key leader-map "SPC" "Find file in project" #'project-find-file)
-    (+leader-key leader-map "RET" "Jump to bookmark" #'bookmark-jump)
     (+leader-key leader-map "h" "help" help-map)
     (+leader-key leader-map "w" "windows" evil-window-map)
 
@@ -71,7 +67,6 @@
     (+leader-key buffer-map "B" "Switch buffer (all)" #'switch-to-buffer)
     (+leader-key buffer-map "c" "Clone buffer" #'clone-indirect-buffer)
     (+leader-key buffer-map "C" "Clone buffer in other window" #'clone-indirect-buffer-other-window)
-    (+leader-key buffer-map "d" "Kill buffer" #'kill-current-buffer)
     (+leader-key buffer-map "i" "List buffers" #'ibuffer)
     (+leader-key buffer-map "k" "Kill buffer" #'kill-current-buffer)
     (+leader-key buffer-map "l" "Switch to last buffer" #'evil-switch-to-windows-last-buffer)
@@ -82,7 +77,6 @@
     (+leader-key buffer-map "p" "Previous buffer" #'previous-buffer)
     (+leader-key buffer-map "r" "Revert buffer" #'revert-buffer)
     (+leader-key buffer-map "R" "Rename buffer" #'rename-buffer)
-    (+leader-key buffer-map "X" "Switch to scratch buffer" #'scratch-buffer)
     (+leader-key buffer-map "z" "Bury buffer" #'bury-buffer)
 
     ;; <leader> c --- code
@@ -134,7 +128,6 @@
     (+leader-key git-list-map "r" "List repositories" #'magit-list-repositories)
     (+leader-key git-list-map "s" "List submodules" #'magit-list-submodules)
     (+leader-key git-create-map "r" "Initialize repository" #'magit-init)
-    (+leader-key git-create-map "R" "Clone repository" #'magit-clone)
     (+leader-key git-create-map "c" "Create commit" #'magit-commit-create)
     (+leader-key git-create-map "f" "Create fixup commit" #'magit-commit-fixup)
     (+leader-key git-create-map "b" "Create and check out branch" #'magit-branch-and-checkout)
@@ -190,7 +183,6 @@
     (+leader-key project-map "s" "Save project files" #'project-save-some-buffers)
 
     ;; <leader> s --- search
-    (+leader-key search-map "b" "Search buffer" #'consult-line)
     (+leader-key search-map "B" "Search open buffers" #'+search-open-buffers)
     (+leader-key search-map "D" "Search directory recursively" #'+search-directory)
     (+leader-key search-map "i" "Jump to symbol" #'imenu)
