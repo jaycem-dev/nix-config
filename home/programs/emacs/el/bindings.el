@@ -63,6 +63,10 @@
         (+leader-key agent-map "a" "Open agent shell" #'agent-shell)
         (+leader-key agent-map "n" "New shell" #'agent-shell-new-shell)
         (+leader-key agent-map "b" "Switch agent buffer" #'agent-shell-switch-buffer)
+        (+leader-key agent-map "m" "Switch session model" #'agent-shell-set-session-model)
+        (+leader-key agent-map "f" "Fork session" #'agent-shell-fork)
+        (+leader-key agent-map "o" "Open attention menu" #'agent-shell-attention-open-menu)
+        (+leader-key agent-map "d" "Open attention dashboard" #'agent-shell-attention-dashboard)
 
         ;; <leader> b --- buffer
         (+leader-key buffer-map "[" "Previous buffer" #'previous-buffer)

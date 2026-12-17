@@ -25,11 +25,11 @@
         auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
         bookmark-default-file (expand-file-name "bookmarks.eld" state-directory)
         custom-file null-device
-         desktop-dirname state-directory
-         desktop-path (list state-directory)
-         save-place-file (expand-file-name "places.eld" state-directory)
-         tramp-persistency-file-name (expand-file-name "tramp" state-directory)
-         transient-history-file (expand-file-name "history.el" transient-directory)
+        desktop-dirname state-directory
+        desktop-path (list state-directory)
+        save-place-file (expand-file-name "places.eld" state-directory)
+        tramp-persistency-file-name (expand-file-name "tramp" state-directory)
+        transient-history-file (expand-file-name "history.el" transient-directory)
         transient-levels-file (expand-file-name "levels.el" transient-directory)
         transient-values-file (expand-file-name "values.el" transient-directory)))
 
@@ -346,7 +346,8 @@
   (shell-maker-root-path (expand-file-name "emacs/shell-maker/" (xdg-state-home))))
 
 (use-package agent-shell
-  :commands (agent-shell agent-shell-new-shell agent-shell-switch-buffer)
+  :commands (agent-shell agent-shell-new-shell agent-shell-switch-buffer
+             agent-shell-set-session-model agent-shell-fork)
   :custom
   (agent-shell-context-sources nil)
   (agent-shell-session-restore-verbosity 'full)
@@ -367,6 +368,7 @@
           (agent-shell-opencode-make-agent-config)))
 
 (use-package agent-shell-attention
+  :commands (agent-shell-attention-open-menu agent-shell-attention-dashboard)
   :after agent-shell
   :demand t
   :custom
@@ -402,9 +404,6 @@
     (kbd "r") #'dired-do-rename
     (kbd "d") #'dired-do-delete
     (kbd "TAB") #'dired-hide-details-mode))
-
-(use-package diredfl
-  :hook (dired-mode . diredfl-mode))
 
 (use-package nerd-icons-dired
   :hook (dired-mode . nerd-icons-dired-mode))

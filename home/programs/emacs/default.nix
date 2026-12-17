@@ -19,7 +19,6 @@ in
       epkgs.apheleia
       epkgs.colorful-mode
       epkgs.corfu
-      epkgs.diredfl
       epkgs.doom-modeline
       epkgs.evil
       epkgs.evil-collection
