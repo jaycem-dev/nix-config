@@ -17,11 +17,8 @@
   aurora.desktop = "minimal"; # dont's install DE
   aurora.sep.requirePasswordAfterBoot = false;
 
-  # speakerguardd v2 (the aurora default) fails its silent speaker self-check on
-  # this J313: the right amp's VSENSE/ISENSE map does not match the device tree,
-  # which leaves the speakers at the kernel's floor (silent). Use the older
-  # speakersafetyd daemon until v2 supports this board.
-  aurora.speakers.stack = "speakersafetyd";
+  # The upgrade's silent self-check invokes aurora-speaker-tuning via PATH.
+  systemd.services.aurora-speaker-upgrade.path = [ pkgs.speakerguardd-v2 ];
 
   boot.initrd.luks.devices."cryptroot" = {
     allowDiscards = true;
@@ -30,12 +27,6 @@
   zramSwap.enable = true;
   networking.hostName = "asahi";
   system.stateVersion = "25.05";
-
-  services.logind.settings.Login = {
-    HandleLidSwitch = "poweroff";
-    HandleLidSwitchExternalPower = "poweroff";
-    HandleLidSwitchDocked = "poweroff";
-  };
 
   environment.systemPackages = [ pkgs.fex ];
 

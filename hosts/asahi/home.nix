@@ -5,19 +5,17 @@
   userSettings = {
     theme = {
       name = "vesper";
-      # opacity = 0.9;
+      # opacity = 0.95;
       # borderRadius = 10;
     };
   };
 
-  # Sleep/suspend does not work reliably on Asahi, so don't suspend
-  # Lid close is handled as a regular poweroff in hosts/asahi/default.nix instead until there's a fix
-  # services.hypridle.settings.listener = [
-  #   {
-  #     timeout = 300;
-  #     on-timeout = "systemctl suspend";
-  #   }
-  # ];
+  services.hypridle.settings.listener = [
+    {
+      timeout = 300;
+      on-timeout = "systemctl suspend";
+    }
+  ];
 
   # asahi needs --impure to build
   home.shellAliases.ns = lib.mkForce "nh os switch --impure";
