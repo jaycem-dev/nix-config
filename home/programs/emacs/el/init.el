@@ -122,13 +122,14 @@
   :after (evil ghostel)
   :hook (ghostel-mode . evil-ghostel-mode))
 
-(defun +ghostel-scratch ()
-  "Open the dedicated scratch terminal in the selected frame."
+(defun +ghostel-spawn (&optional buffer-name)
+  "Open a Ghostel terminal in the selected window, starting in home.
+Reuse the terminal for BUFFER-NAME when given; otherwise start a fresh one."
   (require 'ghostel)
-  (let ((ghostel-buffer-name "*ghostel-scratch*")
+  (let ((ghostel-buffer-name (or buffer-name ghostel-buffer-name))
         (default-directory (expand-file-name "~/"))
         (display-buffer-alist nil))
-    (ghostel)))
+    (ghostel (not buffer-name))))
 
 (defun +hide-ghostel-side-window ()
   "Hide Ghostel side windows without moving focus from the minibuffer."
