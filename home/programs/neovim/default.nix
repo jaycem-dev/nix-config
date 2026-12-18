@@ -1,6 +1,6 @@
 { osConfig, pkgs, ... }:
 let
-  border = if osConfig.userSettings.theme.borderRadius == 0 then "single" else "rounded";
+  border = if osConfig.customSettings.theme.borderRadius == 0 then "single" else "rounded";
   # not in nixpkgs (no PR yet), so build from the repo
   org-nvim = pkgs.vimUtils.buildVimPlugin {
     name = "org.nvim";
