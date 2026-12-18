@@ -74,6 +74,15 @@ hl.bind(
         initial_title = "main",
     })
 )
+hl.bind(
+    mod .. "t",
+    utils.spawn_or_focus({
+        cmd = [[emacsclient -c -n -F '((title . "terminal"))' -e '(+ghostel-spawn)']],
+        class = "emacs",
+        initial_title = "terminal",
+    }),
+    { desc = "Open or focus Ghostel" }
+)
 
 for i = 1, 9 do
     hl.bind(mod .. i, hl.dsp.focus({ workspace = i }))

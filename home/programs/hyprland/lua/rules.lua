@@ -83,7 +83,7 @@ hl.workspace_rule({ workspace = "s[true]", gaps_out = 50 })
 
 -- scratchpads https://wiki.hypr.land/configuring/code-snippets/#launching-programs-on-workspace-creation
 local workspace_programs = {
-    ["special:scratch"] = [[emacsclient -c -F '((title . "scratch"))' -e '(+ghostel-scratch)']],
+    ["special:scratch"] = [[emacsclient -c -F '((title . "scratch"))' -e '(+ghostel-spawn "*ghostel-scratch*")']],
     ["special:music"] = utils.webapp_cmd("open.spotify.com"),
 }
 hl.on("workspace.created", function(ws)
