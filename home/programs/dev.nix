@@ -8,6 +8,7 @@
       enable = true;
       lfs.enable = true;
       settings = {
+        github.user = "jaycem-dev";
         pull.rebase = true;
         user = {
           name = "Jay";

@@ -292,6 +292,10 @@ Reuse the terminal for BUFFER-NAME when given; otherwise start a fresh one."
   (magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1)
   :bind ("C-x g" . magit-status))
 
+(use-package auth-source
+  :custom
+  (auth-sources '("~/.authinfo")))
+
 (use-package forge
   :after magit
   :demand t)
