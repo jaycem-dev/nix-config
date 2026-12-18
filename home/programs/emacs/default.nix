@@ -21,6 +21,7 @@ in
       epkgs.consult
       epkgs.corfu
       epkgs.doom-modeline
+      epkgs.elfeed
       epkgs.evil
       epkgs.evil-collection
       epkgs.evil-ghostel
