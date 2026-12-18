@@ -60,8 +60,8 @@
 (tooltip-mode -1)
 (global-visual-line-mode t) ; soft wrap
 (scroll-bar-mode -1)
-(setq use-dialog-box nil)
-
+(setq use-dialog-box nil
+      use-short-answers t)
 (setq display-line-numbers-type 'relative
       display-line-numbers-current-absolute t)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -436,6 +436,8 @@ Reuse the terminal for BUFFER-NAME when given; otherwise start a fresh one."
   (dired-listing-switches "-Al --group-directories-first")
   (dired-create-empty-file-in-current-directory t)
   (dired-mark-region 'line)
+  (dired-recursive-copies 'always)
+  (dired-recursive-deletes 'always)
   :config
   (evil-define-key '(normal visual) dired-mode-map
     (kbd "m") #'dired-mark
