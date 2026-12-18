@@ -26,7 +26,7 @@ hl.bind(mod2 .. "down", hl.dsp.window.move({ direction = "down" }))
 hl.bind(mod3 .. "left", hl.dsp.focus({ workspace = "-1" }), { desc = "Previous workspace" })
 hl.bind(mod3 .. "right", hl.dsp.focus({ workspace = "+1" }), { desc = "Next workspace" })
 
-hl.bind(mod2 .. "g", hl.dsp.window.pin())
+hl.bind(mod3 .. "g", hl.dsp.window.pin())
 hl.bind(mod2 .. "v", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. "v", function()
     local window = hl.get_active_window()

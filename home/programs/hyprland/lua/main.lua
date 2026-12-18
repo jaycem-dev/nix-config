@@ -42,7 +42,7 @@ hl.config({
     },
 
     decoration = {
-        -- inactive_opacity = 0.9,
+        inactive_opacity = 0.9,
         shadow = { enabled = false },
         blur = {
             enabled = true,
@@ -55,6 +55,7 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo = true,
+        disable_autoreload = true,
         focus_on_activate = true,
     },
 
