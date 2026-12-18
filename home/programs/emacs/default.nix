@@ -24,6 +24,7 @@ in
       epkgs.evil
       epkgs.evil-collection
       epkgs.evil-ghostel
+      epkgs.forge
       epkgs.ghostel
       epkgs.magit
       epkgs.nerd-icons-dired

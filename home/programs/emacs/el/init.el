@@ -24,10 +24,11 @@
         auto-save-file-name-transforms `((".*" ,auto-save-directory t))
         auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
         bookmark-default-file (expand-file-name "bookmarks.eld" state-directory)
-        custom-file null-device
-        desktop-dirname state-directory
-        desktop-path (list state-directory)
-        save-place-file (expand-file-name "places.eld" state-directory)
+	custom-file null-device
+	desktop-dirname state-directory
+	desktop-path (list state-directory)
+	forge-database-file (expand-file-name "forge-database.sqlite" state-directory)
+	save-place-file (expand-file-name "places.eld" state-directory)
         tramp-persistency-file-name (expand-file-name "tramp" state-directory)
         transient-history-file (expand-file-name "history.el" transient-directory)
         transient-levels-file (expand-file-name "levels.el" transient-directory)
@@ -287,6 +288,10 @@
   :custom
   (magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1)
   :bind ("C-x g" . magit-status))
+
+(use-package forge
+  :after magit
+  :demand t)
 
 (use-package project
   :custom
