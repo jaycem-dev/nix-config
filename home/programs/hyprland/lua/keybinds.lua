@@ -76,7 +76,7 @@ hl.bind(
 hl.bind(
     mod .. "t",
     utils.spawn_or_focus({
-        cmd = [[emacsclient -c -n -F '((title . "terminal"))' -e '(+ghostel-spawn)']],
+        cmd = [[emacsclient -c -n -F '((title . "terminal"))' -e '(+ghostel-spawn "*ghostel-terminal*")']],
         class = "emacs",
         initial_title = "terminal",
     }),
