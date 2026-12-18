@@ -6,7 +6,7 @@
   ...
 }:
 let
-  theme = import (../../home/programs/stylix/themes + "/${config.customSettings.theme.name}.nix");
+  theme = import (../../themes + "/${config.customSettings.theme.name}.nix");
 in
 {
   imports = [ inputs.stylix.nixosModules.stylix ];
@@ -15,7 +15,7 @@ in
     name = lib.mkOption {
       type = lib.types.str;
       default = "catppuccin-mocha";
-      description = "Name of the theme file in home/programs/stylix/themes";
+      description = "Name of the theme file in the repository's themes directory";
     };
 
     opacity = lib.mkOption {
