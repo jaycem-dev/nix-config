@@ -139,10 +139,11 @@
 
 (add-hook 'minibuffer-setup-hook #'+hide-ghostel-side-window)
 
-(defun +open-ghostel-here ()
-  "Open a Ghostel terminal in the current window."
+(defun +open-ghostel ()
+  "Open Ghostel in the current window, starting in home if needed."
   (interactive)
-  (let ((display-buffer-alist nil))
+  (let ((default-directory (expand-file-name "~/"))
+        (display-buffer-alist nil))
     (ghostel)))
 
 (defun +toggle-ghostel ()
@@ -206,7 +207,7 @@
 
 (use-package consult
   :commands (consult-line consult-line-multi consult-ripgrep
-             consult-yank-from-kill-ring)
+			  consult-yank-from-kill-ring)
   :bind (([remap bookmark-jump] . consult-bookmark)
          ([remap evil-show-marks] . consult-mark)
          ([remap goto-line] . consult-goto-line)
@@ -384,7 +385,7 @@
 
 (use-package agent-shell
   :commands (agent-shell agent-shell-new-shell agent-shell-switch-buffer
-             agent-shell-set-session-model agent-shell-fork)
+			 agent-shell-set-session-model agent-shell-fork)
   :custom
   (agent-shell-context-sources nil)
   (agent-shell-session-restore-verbosity 'full)
