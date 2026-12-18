@@ -10,6 +10,33 @@ let
     config.allowUnfree = true;
     config.problems.handlers."gtk+".broken = "warn";
   };
+
+  withAuroraPkgs =
+    path:
+    {
+      config,
+      lib,
+      utils,
+      ...
+    }:
+    import path {
+      inherit config lib utils;
+      pkgs = auroraPkgs;
+    };
+
+  # Stage 2 expects settings normally provided by the full Apple Silicon module.
+  installed =
+    { config, lib, ... }:
+    import aurora.nixosModules.installed {
+      inherit lib;
+      pkgs = auroraPkgs;
+
+      config = lib.recursiveUpdate config {
+        boot.m1n1CustomLogo = null;
+        boot.m1n1ExtraOptions = "";
+        hardware.asahi.pkgs = auroraPkgs;
+      };
+    };
 in
 {
   imports = [
@@ -18,29 +45,9 @@ in
     ./fex-rootfs.nix
     ../../nixos
     (aurora + "/modules/steam.nix")
-    ({ config, ... }@args: import (aurora + "/modules/sep.nix") (args // { pkgs = auroraPkgs; }))
-    (
-      { config, utils, ... }@args:
-      import (aurora + "/modules/fex-mesa.nix") (args // { pkgs = auroraPkgs; })
-    )
-
-    # The installed module expects the full Apple Silicon module's boot options.
-    (
-      { config, ... }@args:
-      import aurora.nixosModules.installed (
-        args
-        // {
-          pkgs = auroraPkgs;
-          config = config // {
-            boot = config.boot // {
-              m1n1CustomLogo = null;
-              m1n1ExtraOptions = "";
-            };
-            hardware.asahi.pkgs = auroraPkgs;
-          };
-        }
-      )
-    )
+    (withAuroraPkgs (aurora + "/modules/sep.nix"))
+    (withAuroraPkgs (aurora + "/modules/fex-mesa.nix"))
+    installed
   ];
 
   services.fprintd.package = auroraPkgs.fprintd;
@@ -103,9 +110,6 @@ in
       efiInstallAsRemovable = true;
       device = "nodev";
       configurationLimit = 2;
-      # Aurora hides GRUB by default; show the menu
-      # timeout = 1;
-      timeoutStyle = "menu";
     };
   };
 
