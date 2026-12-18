@@ -5,6 +5,7 @@
 (setq inhibit-startup-echo-area-message "jay")
 
 (global-auto-revert-mode 1)
+(electric-pair-mode 1)
 (add-hook 'emacs-lisp-mode-hook #'outline-minor-mode)
 
 ;; Display terminals in a bottom side window.
@@ -32,7 +33,10 @@
         tramp-persistency-file-name (expand-file-name "tramp" state-directory)
         transient-history-file (expand-file-name "history.el" transient-directory)
         transient-levels-file (expand-file-name "levels.el" transient-directory)
-        transient-values-file (expand-file-name "values.el" transient-directory)))
+        transient-values-file (expand-file-name "values.el" transient-directory)
+        url-configuration-directory (expand-file-name "url/" state-directory)
+        url-cache-directory (expand-file-name "emacs/url/" (xdg-cache-home)))
+  (make-directory url-configuration-directory t))
 
 (save-place-mode 1)
 
