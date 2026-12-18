@@ -7,11 +7,10 @@ This repository is a Nix flake for NixOS with Home Manager integrated as a NixOS
 ## Build, Test, and Development Commands
 
 - `nix flake check` evaluates the flake outputs and catches many evaluation errors.
-- `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` evaluates a host's system derivation.
-- `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` builds a host's system without activating it.
-- `nix build '.#nixosConfigurations.<host>.config.home-manager.users.<user>.home.activationPackage'` builds that user's Home Manager activation package without activating it.
+- `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` evaluates a host's system derivation, including its Home Manager configuration.
+- `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` builds a host's system and Home Manager configuration without activating them.
 
-There is no separate automated test suite. For testing, use evaluation and builds only. Never run `nixos-rebuild` or `home-manager switch`.
+Validate Home Manager changes by evaluating or building the affected NixOS host's top-level output with the commands above.
 
 Use `nix-shell -p <package>` to get a tool temporarily without adding it to the configuration; for example, `nix-shell -p stylua`.
 
@@ -21,11 +20,15 @@ Follow `.editorconfig`: use spaces and four-space indentation. Format Nix files 
 
 ## Testing Guidelines
 
-For changes to a module, run `nix flake check` or evaluate/build the affected host output. Keep testing to Nix evaluation and builds; do not activate configurations. No coverage requirement or test naming convention is configured.
+For module changes, use `nix flake check` or the affected host's top-level evaluation or non-activating build.
 
 ## Commit & Pull Request Guidelines
 
 Recent commits use short, imperative, mostly lower-case subjects; script and feature changes often include a scope, such as `kitty-sessions: focus or launch tabs by title`. Keep commits focused. A pull request should describe the affected host or shared module, summarize behavior changes, and include the evaluation or manual checks performed. Include screenshots only when a change affects a visual interface.
+
+## GitHub Issues
+
+Use `gh issue create` to create issues. When referencing an issue or pull request in another repository, use `redirect.github.com` in place of `github.com` (for example, `https://redirect.github.com/OWNER/REPO/issues/123`). This keeps the link clickable without creating a backlink on the referenced issue or pull request.
 
 ## Herdr Configuration
 
