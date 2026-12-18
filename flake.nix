@@ -6,9 +6,6 @@
     aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     stylix.url = "github:nix-community/stylix";
-    # TODO: swap to nixpkgs once it ships Hex >= 3.5.0, the first release
-    # with the Asahi Vulkan fix (rune#1052).
-    hex.url = "github:anomalyco/hex/v3.6.1";
 
     home-manager = {
       url = "github:nix-community/home-manager";

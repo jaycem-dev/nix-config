@@ -26,7 +26,7 @@
     signal-desktop
     transmission_4-gtk
     qalculate-gtk
-    inputs.hex.packages.${pkgs.stdenv.hostPlatform.system}.hex
+    anomaly-hex
 
     # file manager
     (thunar.override {
