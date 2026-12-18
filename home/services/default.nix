@@ -8,6 +8,7 @@
     playerctld.enable = true;
     hyprsunset.enable = true;
     kdeconnect.enable = true;
+    hyprpolkitagent.enable = true;
 
     syncthing = {
       enable = true;
