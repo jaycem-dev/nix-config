@@ -34,6 +34,15 @@
     })
 
     (pkgs.writeShellApplication {
+      name = "ns";
+      text = builtins.readFile ./ns.sh;
+      runtimeInputs = with pkgs; [
+        libnotify
+        nh
+      ];
+    })
+
+    (pkgs.writeShellApplication {
       name = "plex-video-fix";
       text = builtins.readFile ./plex-video-fix.sh;
       runtimeInputs = with pkgs; [
