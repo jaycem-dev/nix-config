@@ -35,7 +35,10 @@
         "tray"
         "network"
         "bluetooth"
-        "backlight"
+      ]
+      # Waybar auto-selects a device when the name is empty.
+      ++ lib.optional (config.programs.waybar.settings.mainBar.backlight.device != "") "backlight"
+      ++ [
         "pulseaudio"
         "battery"
       ];
@@ -143,7 +146,10 @@
         on-click = "foot --app-id bluetui bluetui";
       };
 
-      backlight.format = "󰃠 {percent}%";
+      backlight = {
+        device = lib.mkDefault "";
+        format = "󰃠 {percent}%";
+      };
     };
 
     style = lib.mkAfter ''

@@ -2,6 +2,8 @@
 {
   imports = [ ../../home ];
 
+  programs.waybar.settings.mainBar.backlight.device = "apple-panel-bl";
+
   services.hypridle.settings.listener = [
     {
       timeout = 300;
