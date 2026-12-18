@@ -9,11 +9,7 @@
     }
   ];
 
-  # asahi needs --impure to build
-  home.shellAliases.ns = lib.mkForce "nh os switch --impure";
-
-  # asahi display issue workaround
-  #
+  # ASAHI DISPLAY ISSUE WORKAROUND
   # Xwayland is scaled by the compositor at fractional scales, which blurs
   # X11 clients. Render it at native pixels and let the clients scale.
   home.packages = [ pkgs.xrdb ];
