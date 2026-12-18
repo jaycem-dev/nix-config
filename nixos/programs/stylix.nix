@@ -82,16 +82,7 @@ in
 
   config.home-manager.sharedModules = [
     {
-      stylix.targets = {
-        neovim.enable = !(theme ? neovim);
-        fzf.enable = false; # Environment variables only update on logout.
-      };
-
-      # Themes can provide a Neovim colorscheme instead of the Stylix default.
-      programs.neovim = lib.optionalAttrs (theme ? neovim) {
-        plugins = [ pkgs.vimPlugins.${theme.neovim.plugin} ];
-        initLua = theme.neovim.config;
-      };
+      stylix.targets.fzf.enable = false; # Environment variables only update on logout.
     }
   ];
 }

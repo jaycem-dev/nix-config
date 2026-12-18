@@ -22,13 +22,4 @@
     url = "https://w.wallhaven.cc/full/p8/wallhaven-p88lvp.jpg";
     hash = "sha256-GSV1fEwV4p1e0f72cyGhKuOKGWDSvbhejJOSuEYQweI=";
   };
-
-  neovim = {
-    plugin = "eldritch-nvim";
-    config = ''
-      require("eldritch").setup({ transparent = true })
-
-      vim.cmd.colorscheme("eldritch")
-    '';
-  };
 }
