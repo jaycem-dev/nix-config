@@ -31,7 +31,7 @@
       settings = {
         default_session = {
           user = "greeter";
-          command = lib.getExe' pkgs.tuigreet "tuigreet";
+          command = "${lib.getExe' pkgs.tuigreet "tuigreet"} --remember";
         };
         # autologin
         initial_session = {
