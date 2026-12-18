@@ -1,37 +1,30 @@
 { config, pkgs, ... }:
 let
-  # Herdr watches its config files, so link them to the checkout instead of the
+  # Herdr watches its keys file, so link it to the checkout instead of the
   # store; edits then apply live without a rebuild.
   herdrDir = "${config.home.homeDirectory}/Projects/nix-config/home/programs/herdr";
 in
 {
   imports = [ ./theme.nix ];
 
-  home.packages = with pkgs; [
-    herdr-desktop
-    herdr-core
-  ];
+  programs.herdr = {
+    core.enable = true;
 
-  xdg.configFile."herdr-app/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/settings.json";
+    desktop = {
+      enable = true;
+      mutableSettings = true;
+      settings = {
+        font = config.stylix.fonts.monospace.name;
+        font_ligatures = true;
+        theme = "base16";
+        telemetry = false;
+        sounds.enabled = true;
+      };
+    };
+  };
 
   xdg.configFile."herdr-app/keys.json".source =
     config.lib.file.mkOutOfStoreSymlink "${herdrDir}/keys.json";
-
-  xdg.configFile."herdr-app/layouts/minimal.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/layouts/minimal.json";
-
-  xdg.configFile."herdr-app/mods/topbar".source =
-    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/topbar";
-
-  xdg.configFile."herdr-app/mods/minimal-spaces".source =
-    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/minimal-spaces";
-
-  xdg.configFile."herdr-app/mods/minimal-agents".source =
-    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/minimal-agents";
-
-  xdg.configFile."herdr-app/mods/minimal-pane".source =
-    config.lib.file.mkOutOfStoreSymlink "${herdrDir}/mods/minimal-pane";
 
   # Start herdr-core in the background so terminals/agents persist without
   # opening the Herdr app. `herdr-core serve` is the foreground daemon command.
