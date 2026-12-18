@@ -11,10 +11,10 @@ I use Colemak-DH-ISO keyboard layout by default, you can change this in [keyboar
 
 Choose a `<host>` from the [host configurations](./hosts):
 
-| Host | Architecture |
-| --- | --- | --- |
-| `desktop` | x86_64 |
-| `asahi` | arm64 |
+| Host      | Architecture |
+| --------- | ------------ |
+| `desktop` | x86_64       |
+| `asahi`   | aarch64      |
 
 ```bash
 # Clone this repo using nix-shell:
@@ -24,7 +24,7 @@ nix-shell -p git neovim --command "git clone https://github.com/jaycem-dev/nix-c
 sudo nixos-rebuild switch --flake .#<host>
 ```
 
-[nh](https://github.com/nix-community/nh) is configured to use `~/Projects/nix-config` automatically. After the initial rebuild, use `nh os switch` from anywhere.
+After the initial rebuild, run `ns` from anywhere to rebuild and switch. The [`ns` script](./home/scripts/ns.sh) uses the configured flake at `~/Projects/nix-config` with [nh](https://github.com/nix-community/nh) and sends a desktop notification when the switch succeeds or fails.
 
 ## Software
 
