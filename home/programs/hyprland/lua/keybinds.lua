@@ -40,6 +40,7 @@ hl.bind(mod .. "v", function()
 end, { desc = "Switch focus between tiled and floating windows" })
 
 hl.bind(mod .. "space", hl.dsp.exec_cmd("fuzzel"), { desc = "Open app launcher" })
+hl.bind(mod .. "p", hl.dsp.exec_cmd("dmenu-power"), { desc = "Power menu" })
 hl.bind(mod2 .. "b", hl.dsp.exec_cmd("pkill -SIGUSR1 -x waybar"), { desc = "Toggle Waybar" })
 hl.bind(mod .. "d", hl.dsp.exec_cmd("makoctl dismiss"), { desc = "Dismiss last notification" })
 hl.bind(mod .. "i", hl.dsp.exec_cmd("makoctl invoke && makoctl dismiss"), { desc = "Activate last notification" })
