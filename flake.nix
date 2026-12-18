@@ -68,7 +68,7 @@
           specialArgs = commonArgs;
           modules = [ ./hosts/desktop ] ++ homeModules ./hosts/desktop/home.nix;
         };
-        asahi = aurora.inputs.nixpkgs.lib.nixosSystem {
+        asahi = nixpkgs.lib.nixosSystem {
           system = systems.linux-arm;
           specialArgs = commonArgs;
           modules = [ ./hosts/asahi ] ++ homeModules ./hosts/asahi/home.nix;
