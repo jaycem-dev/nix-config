@@ -16,6 +16,7 @@
       runtimeInputs = with pkgs; [
         fuzzel
         hyprlock
+        hyprshutdown
       ];
     })
 

@@ -19,10 +19,10 @@ if [[ -n "$selected" ]]; then
                 systemctl suspend
                 ;;
             reboot)
-                shutdown -r now
+                hyprshutdown --top-label "Rebooting..." --post-cmd "systemctl reboot"
                 ;;
             shutdown)
-                shutdown now
+                hyprshutdown --top-label "Shutting down..." --post-cmd "systemctl poweroff"
                 ;;
             esac
             break
