@@ -22,4 +22,4 @@ fi
 
 notify-send --app-name="Desktop OSD" --category=osd \
     --hint=string:x-canonical-private-synchronous:osd \
-    --hint="int:value:$progress" "$icon $percentage%" || true
+    --hint="int:value:$progress" "$icon  $percentage%" || true

@@ -16,7 +16,7 @@ present_brightness() {
     percentage=$(((level * 100 + maximum / 2) / maximum))
     notify-send --app-name="Desktop OSD" --category=osd \
         --hint=string:x-canonical-private-synchronous:osd \
-        --hint="int:value:$percentage" "󰃠 $percentage%" || true
+        --hint="int:value:$percentage" "󰃠  $percentage%" || true
 }
 
 adjust_backlight() {
