@@ -131,12 +131,14 @@
     (ghostel)))
 
 (defun +hide-ghostel-side-window ()
-  "Hide Ghostel side windows when the minibuffer opens."
+  "Hide Ghostel side windows without moving focus from the minibuffer."
   (when (featurep 'ghostel)
-    (dolist (buffer (ghostel-buffer-list))
-      (when-let* ((window (get-buffer-window buffer)))
-        (when (window-parameter window 'window-side)
-          (quit-window nil window))))))
+    ;; `quit-window' can select the window that originally opened the split.
+    (save-selected-window
+      (dolist (buffer (ghostel-buffer-list))
+        (when-let* ((window (get-buffer-window buffer)))
+          (when (window-parameter window 'window-side)
+            (quit-window nil window)))))))
 
 (add-hook 'minibuffer-setup-hook #'+hide-ghostel-side-window)
 
