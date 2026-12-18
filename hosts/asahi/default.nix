@@ -71,8 +71,8 @@ in
   };
 
   customSettings.theme = {
-    name = "vesper";
-    # opacity = 0.95;
+    name = "last-horizon";
+    opacity = 0.95;
     # borderRadius = 10;
   };
 

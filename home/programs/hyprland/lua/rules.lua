@@ -1,5 +1,12 @@
 local utils = require("lua.utils")
 
+hl.layer_rule({
+    match = { namespace = "launcher|notifications" },
+    blur = true,
+    ignore_alpha = 0.1,
+    xray = false,
+})
+
 -- pip
 do
     local pip_width = 400

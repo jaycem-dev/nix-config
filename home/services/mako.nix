@@ -1,9 +1,5 @@
 { osConfig, ... }:
 {
-    # Keep notification backgrounds opaque until Mako supports ext-background-effect-v1.
-    # https://github.com/emersion/mako/issues/631
-    stylix.targets.mako.opacity.override.popups = 1.0;
-
     services.mako = {
         enable = true;
 

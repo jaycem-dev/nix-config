@@ -10,7 +10,7 @@ window#waybar {
 }
 
 tooltip {
-    background-color: @base00;
+    background-color: @base01;
     border: 1px solid @base0D;
     color: @base05;
 }
@@ -21,7 +21,7 @@ tooltip {
 }
 
 #tray {
-    background-color: @base02;
+    background-color: @base01;
     padding: 0 10px;
 }
 
@@ -52,5 +52,5 @@ tooltip {
 
 /* hyprland */
 #workspaces.taskbar button.taskbar-window.active {
-    background-color: @base02;
+    background-color: @base01;
 }

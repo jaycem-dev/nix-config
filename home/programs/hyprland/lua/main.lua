@@ -34,7 +34,7 @@ hl.config({
     general = {
         gaps_out = 5,
         gaps_in = 2.5,
-        border_size = 4,
+        border_size = 3,
         allow_tearing = false,
         layout = "master",
         no_focus_fallback = true,
