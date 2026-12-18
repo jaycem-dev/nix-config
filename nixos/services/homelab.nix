@@ -5,13 +5,13 @@
   ...
 }:
 {
-  options.systemSettings.homelab = lib.mkOption {
+  options.customSettings.homelab = lib.mkOption {
     type = lib.types.bool;
     default = false;
     description = "Enable the homelab services module";
   };
 
-  config = lib.mkIf config.systemSettings.homelab {
+  config = lib.mkIf config.customSettings.homelab {
     users.groups.media = { };
 
     services = {

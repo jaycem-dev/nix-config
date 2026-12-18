@@ -144,7 +144,7 @@
     style = lib.mkAfter ''
       * {
           font-family: "${config.stylix.fonts.monospace.name}", "Symbols Nerd Font Mono";
-          border-radius: ${toString osConfig.userSettings.theme.borderRadius}px;
+          border-radius: ${toString osConfig.customSettings.theme.borderRadius}px;
       }
 
       window#waybar {

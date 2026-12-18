@@ -12,7 +12,7 @@
             padding = 10;
             margin = 15;
             border-size = 2;
-            border-radius = osConfig.userSettings.theme.borderRadius;
+            border-radius = osConfig.customSettings.theme.borderRadius;
             layer = "overlay";
 
             "category=osd" = {

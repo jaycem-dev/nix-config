@@ -15,10 +15,13 @@
   networking.hostName = "desktop";
   system.stateVersion = "25.11";
 
-  userSettings.theme = {
-    name = "vesper";
-    # opacity = 0.9;
-    # borderRadius = 10;
+  customSettings = {
+    theme = {
+      name = "vesper";
+      # opacity = 0.9;
+      # borderRadius = 10;
+    };
+    homelab = true;
   };
 
   # FIXME: move this and add opt
@@ -31,11 +34,6 @@
   hardware = {
     amdgpu.initrd.enable = true;
     bluetooth.enable = true;
-  };
-
-  # system settings
-  systemSettings = {
-    homelab = true;
   };
 
   swapDevices = [

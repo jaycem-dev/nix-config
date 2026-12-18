@@ -6,12 +6,12 @@
   ...
 }:
 let
-  theme = import (../../home/programs/stylix/themes + "/${config.userSettings.theme.name}.nix");
+  theme = import (../../home/programs/stylix/themes + "/${config.customSettings.theme.name}.nix");
 in
 {
   imports = [ inputs.stylix.nixosModules.stylix ];
 
-  options.userSettings.theme = {
+  options.customSettings.theme = {
     name = lib.mkOption {
       type = lib.types.str;
       default = "catppuccin-mocha";
@@ -38,10 +38,10 @@ in
     image = pkgs.fetchurl { inherit (theme.image) url hash; };
 
     opacity = {
-      applications = config.userSettings.theme.opacity;
-      terminal = config.userSettings.theme.opacity;
-      popups = config.userSettings.theme.opacity;
-      desktop = config.userSettings.theme.opacity;
+      applications = config.customSettings.theme.opacity;
+      terminal = config.customSettings.theme.opacity;
+      popups = config.customSettings.theme.opacity;
+      desktop = config.customSettings.theme.opacity;
     };
 
     icons = {

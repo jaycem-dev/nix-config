@@ -11,8 +11,8 @@
             };
             border = {
                 width = 2;
-                radius = osConfig.userSettings.theme.borderRadius;
-                selection-radius = osConfig.userSettings.theme.borderRadius;
+                radius = osConfig.customSettings.theme.borderRadius;
+                selection-radius = osConfig.customSettings.theme.borderRadius;
             };
         };
     };

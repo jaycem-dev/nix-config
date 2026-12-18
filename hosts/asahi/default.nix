@@ -63,7 +63,7 @@ in
     cores = 2;
   };
 
-  userSettings.theme = {
+  customSettings.theme = {
     name = "vesper";
     # opacity = 0.95;
     # borderRadius = 10;
