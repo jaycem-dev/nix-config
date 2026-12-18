@@ -388,6 +388,16 @@ Reuse the terminal for BUFFER-NAME when given; otherwise start a fresh one."
 
 (load (expand-file-name "org.el" user-emacs-directory) nil 'nomessage)
 
+;;;; RSS
+
+(use-package elfeed
+  :commands elfeed
+  :custom
+  (elfeed-db-directory (expand-file-name "emacs/elfeed/" (xdg-state-home)))
+  (elfeed-feeds '("https://news.ycombinator.com/rss"
+		  "https://www.phoronix.com/rss.php"
+                  "https://lemmy.world/feeds/c/rssfeeds.xml?sort=New")))
+
 ;;;; Agent Shell
 
 (use-package shell-maker
