@@ -86,12 +86,6 @@ in
     "L /usr/share/fonts - - - - /run/current-system/sw/share/X11/fonts"
   ];
 
-  # workaround for some toolkings like rune not using gpu
-  environment.sessionVariables = {
-    VK_DRIVER_FILES = "${config.hardware.graphics.package}/share/vulkan/icd.d/asahi_icd.aarch64.json";
-    WGPU_ADAPTER_NAME = "Apple M1";
-  };
-
   programs.steam = {
     enable = true;
     package = auroraPkgs.steam.override { proton = null; };
