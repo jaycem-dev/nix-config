@@ -1,10 +1,43 @@
-;;; bindings.el --- Global keys and leader maps -*- lexical-binding: t; -*-
+;;; evil-binds.el --- Evil setup, leader maps and keybindings -*- lexical-binding: t; -*-
+
+(use-package evil
+  :init
+  (setq evil-want-C-u-scroll t
+        evil-want-keybinding nil
+        evil-undo-system 'undo-redo)
+  :config
+  (evil-mode 1))
+
+(use-package evil-collection
+  :after evil
+  :custom
+  (evil-collection-key-blacklist '("SPC"))
+  :config
+  (evil-collection-init))
+
+(use-package evil-ghostel
+  :after (evil ghostel)
+  :hook (ghostel-mode . evil-ghostel-mode))
+
+(defun +leader-map (&optional parent)
+  "Make a leader map where Escape cancels the prefix."
+  (define-keymap :parent parent "<escape>" #'ignore))
+
+(defun +leader-key (map key desc command)
+  "Bind KEY in MAP to COMMAND with DESC as its which-key label."
+  (when (keymapp command)
+    (setq command (+leader-map command)))
+  (define-key map (kbd key) (cons desc command)))
+
+(defun +leader-prefix (map name prefix-map)
+  "Bind PREFIX-MAP under the first letter of NAME in MAP."
+  (+leader-key map (substring name 0 1) name prefix-map))
 
 (global-set-key (kbd "<escape>") #'keyboard-escape-quit)
 
 (use-package which-key
   :config
-  (setq which-key-idle-delay 0.3
+  (setq which-key-idle-delay 0.5
         which-key-separator " → "
         which-key-add-column-padding 5)
   (which-key-mode 1))
@@ -218,3 +251,21 @@
     (+leader-prefix leader-map "search" search-map)
     (+leader-prefix leader-map "toggle" toggle-map)
     (evil-define-key '(normal visual) 'global (kbd "<leader>") leader-map)))
+
+(use-package consult
+  :bind ([remap evil-show-marks] . consult-mark))
+
+(with-eval-after-load 'dired
+  (evil-define-key '(normal visual) dired-mode-map
+    (kbd "m") #'dired-mark
+    (kbd "M") #'dired-unmark-all-marks)
+
+  (evil-define-key 'normal dired-mode-map
+    (kbd "<left>") #'dired-up-directory
+    (kbd "<right>") #'dired-find-file
+    (kbd "a") #'dired-create-empty-file
+    (kbd "A") #'dired-create-directory
+    (kbd "y") #'dired-do-copy
+    (kbd "r") #'dired-do-rename
+    (kbd "d") #'dired-do-delete
+    (kbd "TAB") #'dired-hide-details-mode))

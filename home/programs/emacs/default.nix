@@ -24,10 +24,10 @@ in
       epkgs.elfeed
       epkgs.evil
       epkgs.evil-collection
-      epkgs.evil-ghostel
-      epkgs.forge
       epkgs.ghostel
+      epkgs.evil-ghostel
       epkgs.magit
+      epkgs.forge
       epkgs.nerd-icons-dired
       epkgs.nix-ts-mode
       epkgs.orderless
