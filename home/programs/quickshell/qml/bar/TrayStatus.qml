@@ -14,6 +14,8 @@ Rectangle {
     property int horizontalPadding: 8
     readonly property list<Item> hoverTargets: [...iconRow.children].filter(item => item !== icons)
 
+    signal openingMenu()
+
     visible: icons.count > 0
     implicitWidth: iconRow.implicitWidth + 2 * tray.horizontalPadding
     implicitHeight: iconRow.implicitHeight + 4
@@ -60,10 +62,12 @@ Rectangle {
 
                     onClicked: mouse => {
                         const entry = trayIcon.modelData;
-                        if (mouse.button === Qt.LeftButton && !entry.onlyMenu)
+                        if (mouse.button === Qt.LeftButton && !entry.onlyMenu) {
                             entry.activate();
-                        else if (entry.hasMenu)
+                        } else if (entry.hasMenu) {
+                            tray.openingMenu();
                             trayMenu.open();
+                        }
                     }
                 }
             }

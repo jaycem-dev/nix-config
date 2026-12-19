@@ -1,3 +1,5 @@
+//@ pragma UseQApplication
+
 import QtCore
 import QtQuick
 import Quickshell

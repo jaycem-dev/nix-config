@@ -85,6 +85,8 @@ PanelWindow {
 
                 fillColor: bar.theme.surfaceFill
                 borderRadius: bar.theme.borderRadius
+                // Hiding the hover window after the menu opens dismisses its Wayland popup.
+                onOpeningMenu: barHover.currentHandler = null
             }
 
             NetworkStatus {
@@ -120,6 +122,8 @@ PanelWindow {
     }
 
     BarHover {
+        id: barHover
+
         screen: bar.screen
         anchors.top: bar.anchors.top
         anchors.bottom: bar.anchors.bottom
