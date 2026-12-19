@@ -15,7 +15,7 @@ StatusItem {
     readonly property int level: Math.max(0, Math.min(4, Math.floor(power.percentage * 5)))
 
     visible: power.ready && power.isLaptopBattery && power.isPresent
-    iconColor: power.percentage < 0.4 ? warningColor : palette.windowText
+    iconColor: power.percentage <= 0.3 ? warningColor : palette.windowText
     icon: charging ? "󰂄" : ["󰁻", "󰁽", "󰁿", "󰂁", "󰁹"][level]
     value: battery.percent(power.percentage)
     hoverContent: secondsRemaining > 0 ? batteryDetails : null

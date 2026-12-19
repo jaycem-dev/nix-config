@@ -18,7 +18,7 @@ Label {
 
     font.family: "Symbols Nerd Font Mono"
     color: inhibitor.enabled ? palette.windowText : mutedColor
-    text: ""
+    text: inhibitor.enabled ? "󰅶" : "󰾪"
 
     IdleInhibitor {
         id: inhibitor
