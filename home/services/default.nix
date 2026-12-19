@@ -6,9 +6,13 @@
   services = {
     udiskie.enable = true;
     playerctld.enable = true;
-    hyprsunset.enable = true;
     kdeconnect.enable = true;
     hyprpolkitagent.enable = true;
+
+    hyprsunset = {
+      enable = true;
+      extraArgs = [ "--identity" ];
+    };
 
     syncthing = {
       enable = true;
