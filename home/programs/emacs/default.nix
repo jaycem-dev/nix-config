@@ -18,7 +18,6 @@
       epkgs.agent-shell-attention
       epkgs.apheleia
       epkgs.colorful-mode
-      epkgs.consult
       epkgs.corfu
       epkgs.doom-modeline
       epkgs.elfeed

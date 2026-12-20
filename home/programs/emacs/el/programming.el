@@ -24,13 +24,6 @@
   (when (file-directory-p "~/Projects/")
     (project-remember-projects-under "~/Projects/")))
 
-(defun +switch-project-buffer ()
-  "Switch buffers in the current project, or globally outside a project."
-  (interactive)
-  (call-interactively (if (project-current)
-                          #'project-switch-to-buffer
-                        #'switch-to-buffer)))
-
 ;; Use Nix-managed grammars with Emacs's built-in Tree-sitter modes.
 (require 'treesit)
 (when (treesit-available-p)
@@ -68,7 +61,7 @@
 
 (use-package eglot
   :commands (eglot-code-actions eglot-find-implementation
-             eglot-code-action-organize-imports eglot-rename eglot-find-typeDefinition)
+				eglot-code-action-organize-imports eglot-rename eglot-find-typeDefinition)
   ;; These servers are installed by home/programs/dev.nix.
   :hook ((nix-ts-mode lua-mode lua-ts-mode bash-ts-mode
                       html-mode html-ts-mode mhtml-mode mhtml-ts-mode

@@ -1,5 +1,24 @@
 ;;; evil-binds.el --- Evil setup, leader maps and keybindings -*- lexical-binding: t; -*-
 
+(defun +copy-file-path (&optional relative)
+  "Copy the current file's path.  If RELATIVE, use the project root."
+  (interactive)
+  (let ((path (buffer-file-name (buffer-base-buffer))))
+    (unless path
+      (user-error "Current buffer is not visiting a file"))
+    (when relative
+      (let ((project (project-current nil (file-name-directory path))))
+        (unless project
+          (user-error "Current file is not in a project"))
+        (setq path (file-relative-name path (project-root project)))))
+    (kill-new path)
+    (message "Copied path: %s" path)))
+
+(defun +copy-project-relative-file-path ()
+  "Copy the current file's path relative to the project root."
+  (interactive)
+  (+copy-file-path t))
+
 (use-package evil
   :init
   (setq evil-want-C-u-scroll t
@@ -67,21 +86,18 @@
     (+leader-key leader-map ":" "Run command" #'execute-extended-command)
     (+leader-key leader-map "x" "Switch to scratch buffer" #'scratch-buffer)
     (+leader-key leader-map "u" "Universal argument" #'universal-argument)
-    (+leader-key leader-map "*" "Search project for symbol" #'+search-project-symbol)
-    (+leader-key leader-map "/" "Search project" #'consult-ripgrep)
+    (+leader-key leader-map "*" "Search project for symbol" #'project-find-regexp)
+    (+leader-key leader-map "/" "Search project" #'project-find-regexp)
     (+leader-key leader-map "SPC" "Find file in project" #'project-find-file)
     (+leader-key leader-map "h" "help" help-map)
     (+leader-key leader-map "w" "windows" evil-window-map)
 
     ;; <leader> TAB --- tabs (built-in alternative to workspaces)
-    (+leader-key tab-map "TAB" "Toggle tab bar" #'tab-bar-mode)
-    (+leader-key tab-map "." "Switch tab by name" #'tab-bar-switch-to-tab)
-    (+leader-key tab-map "`" "Switch to last tab" #'tab-bar-switch-to-recent-tab)
+    (+leader-key tab-map "TAB" "Switch tab by name" #'tab-bar-switch-to-tab)
+    (+leader-key tab-map "l" "Switch to last tab" #'tab-bar-switch-to-recent-tab)
     (+leader-key tab-map "n" "New tab" #'tab-bar-new-tab)
-    (+leader-key tab-map "d" "Close tab" #'tab-bar-close-tab)
+    (+leader-key tab-map "k" "Kill tab" #'tab-bar-close-tab)
     (+leader-key tab-map "r" "Rename tab" #'tab-bar-rename-tab)
-    (+leader-key tab-map "[" "Previous tab" #'tab-bar-switch-to-prev-tab)
-    (+leader-key tab-map "]" "Next tab" #'tab-bar-switch-to-next-tab)
     (+leader-key tab-map "0" "Switch to final tab" #'tab-bar-switch-to-last-tab)
     (dolist (key '("1" "2" "3" "4" "5" "6" "7" "8" "9"))
       (+leader-key tab-map key (concat "Select tab " key) #'tab-bar-select-tab))
@@ -96,7 +112,7 @@
     (+leader-key agent-map "d" "Open attention dashboard" #'agent-shell-attention-dashboard)
 
     ;; <leader> b --- buffer
-    (+leader-key buffer-map "b" "Switch project buffer" #'+switch-project-buffer)
+    (+leader-key buffer-map "b" "Switch project buffer" #'switch-project-to-buffer)
     (+leader-key buffer-map "B" "Switch buffer (all)" #'switch-to-buffer)
     (+leader-key buffer-map "c" "Clone buffer" #'clone-indirect-buffer)
     (+leader-key buffer-map "C" "Clone buffer in other window" #'clone-indirect-buffer-other-window)
@@ -172,7 +188,7 @@
     (+leader-key insert-map "e" "Insert emoji" #'emoji-search)
     (+leader-key insert-map "r" "Show Evil registers" #'evil-show-registers)
     (+leader-key insert-map "u" "Insert Unicode character" #'insert-char)
-    (+leader-key insert-map "y" "Insert from kill ring" #'consult-yank-from-kill-ring)
+    (+leader-key insert-map "y" "Insert from kill ring" #'yank-from-kill-ring)
 
     ;; <leader> n --- notes
     (+leader-key notes-map "a" "Org agenda" #'org-agenda)
@@ -195,8 +211,7 @@
     (+leader-key open-map "f" "Make frame" #'make-frame)
     (+leader-key open-map "F" "Select frame by name" #'select-frame-by-name)
     (+leader-key open-map "E" "Open Eshell" #'eshell)
-    (+leader-key open-map "t" "Toggle terminal" #'+toggle-ghostel)
-    (+leader-key open-map "T" "Open terminal at home" #'+open-ghostel)
+    (+leader-key open-map "t" "Open terminal at home" #'+open-ghostel)
 
     ;; <leader> p --- project
     (+leader-key project-map "." "Browse project root" #'project-dired)
@@ -216,19 +231,20 @@
     (+leader-key project-map "s" "Save project files" #'project-save-some-buffers)
 
     ;; <leader> s --- search
-    (+leader-key search-map "B" "Search open buffers" #'+search-open-buffers)
-    (+leader-key search-map "D" "Search directory recursively" #'+search-directory)
+    (+leader-key search-map "B" "Search selected buffers" #'multi-isearch-buffers)
+    (+leader-key search-map "D" "Search directory recursively" #'rgrep)
     (+leader-key search-map "i" "Jump to symbol" #'imenu)
     (+leader-key search-map "L" "Jump to link" #'ffap-menu)
     (+leader-key search-map "j" "Show jump list" #'evil-show-jumps)
     (+leader-key search-map "m" "Jump to bookmark" #'bookmark-jump)
-    (+leader-key search-map "p" "Search project" #'consult-ripgrep)
-    (+leader-key search-map "r" "Jump to mark" #'evil-show-marks)
-    (+leader-key search-map "s" "Search buffer" #'consult-line)
-    (+leader-key search-map "S" "Search for symbol at point" #'+search-buffer-symbol)
+    (+leader-key search-map "p" "Search project" #'project-find-regexp)
+    (+leader-key search-map "r" "Show marks" #'evil-show-marks)
+    (+leader-key search-map "S" "Search for symbol at point" #'isearch-forward-symbol-at-point)
     (+leader-key search-map "t" "Look up dictionary definition" #'dictionary-search)
 
     ;; <leader> t --- toggles
+    (+leader-key toggle-map "t" "Toggle terminal" #'+toggle-ghostel)
+    (+leader-key toggle-map "TAB" "Toggle tab bar" #'tab-bar-mode)
     (+leader-key toggle-map "c" "Toggle fill-column indicator" #'global-display-fill-column-indicator-mode)
     (+leader-key toggle-map "f" "Toggle Flymake" #'flymake-mode)
     (+leader-key toggle-map "F" "Toggle fullscreen" #'toggle-frame-fullscreen)
@@ -252,15 +268,16 @@
     (+leader-prefix leader-map "toggle" toggle-map)
     (evil-define-key '(normal visual) 'global (kbd "<leader>") leader-map)))
 
-(use-package consult
-  :bind ([remap evil-show-marks] . consult-mark))
-
 (with-eval-after-load 'dired
   (evil-define-key '(normal visual) dired-mode-map
     (kbd "m") #'dired-mark
     (kbd "M") #'dired-unmark-all-marks)
 
   (evil-define-key 'normal dired-mode-map
+    (kbd "RET") #'dired-find-alternate-file
+    (kbd "<return>") #'dired-find-alternate-file
+    (kbd "S-RET") #'dired-do-open
+    (kbd "<S-return>") #'dired-do-open
     (kbd "<left>") #'dired-up-directory
     (kbd "<right>") #'dired-find-file
     (kbd "a") #'dired-create-empty-file
