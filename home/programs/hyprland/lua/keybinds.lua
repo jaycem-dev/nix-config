@@ -97,7 +97,7 @@ hl.bind(mod .. "m", hl.dsp.workspace.toggle_special("music"))
 hl.bind(mod .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Laptop multimedia keys for volume and LCD brightness
+-- Laptop multimedia keys for volume and brightness
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
@@ -113,6 +113,15 @@ hl.bind(
     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
     { locked = true, repeating = true }
 )
--- Builtin screen backlight only for now
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightness-osd up"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightness-osd down"), { locked = true, repeating = true })
+hl.bind(
+    mod .. "XF86MonBrightnessUp",
+    hl.dsp.exec_cmd("brightnessctl -d kbd_backlight set +25%"),
+    { desc = "Increase keyboard backlight", locked = true, repeating = true }
+)
+hl.bind(
+    mod .. "XF86MonBrightnessDown",
+    hl.dsp.exec_cmd("brightnessctl -d kbd_backlight set 25%-"),
+    { desc = "Decrease keyboard backlight", locked = true, repeating = true }
+)
