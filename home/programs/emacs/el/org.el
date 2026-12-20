@@ -92,16 +92,18 @@
                 (goto-char position)
                 (org-fold-show-context)))))
 
-(defun +org-use-variable-pitch ()
-    "Use proportional prose and fixed-width code and tables in Org."
+(defun +org-set-buffer-faces ()
+    "Use proportional prose, fixed-width code, and larger top-level headings."
     (variable-pitch-mode 1)
     (dolist (face '(org-block org-block-begin-line org-block-end-line
                     org-code org-verbatim org-table))
-        (face-remap-add-relative face :inherit 'fixed-pitch)))
+        (face-remap-add-relative face :inherit 'fixed-pitch))
+    (face-remap-add-relative 'org-level-1 :height 1.25)
+    (face-remap-add-relative 'org-level-2 :height 1.10))
 
 (use-package org
     :commands org-store-link
-    :hook (org-mode . +org-use-variable-pitch)
+    :hook (org-mode . +org-set-buffer-faces)
     :init
     (setq org-directory "~/Documents/org/"
           org-default-notes-file (expand-file-name "inbox.org" org-directory)
