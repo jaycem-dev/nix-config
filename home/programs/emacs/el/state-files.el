@@ -2,13 +2,14 @@
 
 (require 'xdg)
 
+(setq create-lockfiles nil
+      make-backup-files nil)
+
 (let* ((state-directory (expand-file-name "emacs/" (xdg-state-home)))
        (auto-save-directory (expand-file-name "auto-save/" state-directory))
-       (backup-directory (expand-file-name "backups/" state-directory))
        (transient-directory (expand-file-name "transient/" state-directory)))
   (make-directory auto-save-directory t)
-  (setq backup-directory-alist `(("." . ,backup-directory))
-        auto-save-file-name-transforms `((".*" ,auto-save-directory t))
+  (setq auto-save-file-name-transforms `((".*" ,auto-save-directory t))
         auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
         bookmark-default-file (expand-file-name "bookmarks.eld" state-directory)
         custom-file null-device
