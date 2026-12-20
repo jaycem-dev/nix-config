@@ -53,9 +53,6 @@ in
   services.fprintd.package = auroraPkgs.fprintd;
   aurora.sep.requirePasswordAfterBoot = false;
 
-  # The upgrade's silent self-check invokes aurora-speaker-tuning via PATH.
-  systemd.services.aurora-speaker-upgrade.path = [ auroraPkgs.speakerguardd-v2 ];
-
   boot.initrd.luks.devices."cryptroot" = {
     allowDiscards = true;
     bypassWorkqueues = true;
