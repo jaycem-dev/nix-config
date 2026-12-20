@@ -59,8 +59,8 @@ in
 
     fonts = {
       serif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Serif";
+        package = pkgs.geist-font;
+        name = "Geist Serif";
       };
 
       sansSerif = {
@@ -69,8 +69,8 @@ in
       };
 
       monospace = {
-        package = pkgs.jetbrains-mono;
-        name = "JetBrains Mono";
+        package = pkgs.geist-font;
+        name = "Geist Mono";
       };
 
       emoji = {
