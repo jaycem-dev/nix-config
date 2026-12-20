@@ -92,8 +92,16 @@
                 (goto-char position)
                 (org-fold-show-context)))))
 
+(defun +org-use-variable-pitch ()
+    "Use proportional prose and fixed-width code and tables in Org."
+    (variable-pitch-mode 1)
+    (dolist (face '(org-block org-block-begin-line org-block-end-line
+                    org-code org-verbatim org-table))
+        (face-remap-add-relative face :inherit 'fixed-pitch)))
+
 (use-package org
     :commands org-store-link
+    :hook (org-mode . +org-use-variable-pitch)
     :init
     (setq org-directory "~/Documents/org/"
           org-default-notes-file (expand-file-name "inbox.org" org-directory)
