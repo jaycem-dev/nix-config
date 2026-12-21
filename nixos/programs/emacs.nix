@@ -1,17 +1,8 @@
+{ pkgs, ... }:
 {
-  config,
-  pkgs,
-  ...
-}:
-{
-  services.emacs.enable = true;
-
-  programs.emacs = {
-    enable = true;
-    # pure GTK build, runs natively on Wayland
-    package = pkgs.emacs-pgtk;
-
-    extraPackages = epkgs: [
+  environment.systemPackages = [
+    # TODO: Move plugin installation to Emacs's built-in package manager.
+    ((pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [
       epkgs.agent-shell
       epkgs.agent-shell-attention
       epkgs.apheleia
@@ -29,9 +20,6 @@
       epkgs.nix-ts-mode
       epkgs.orderless
       epkgs.treesit-grammars.with-all-grammars
-    ];
-  };
-
-  xdg.configFile."emacs".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/nix-config/home/programs/emacs/el";
+    ]))
+  ];
 }

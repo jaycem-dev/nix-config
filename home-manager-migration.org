@@ -118,19 +118,20 @@ dotfiles/git/config; Git LFS is deferred.
 *** DONE oxlint
 *** DONE bash-language-server
 *** DONE shellcheck
-** TODO home/programs/emacs/
-*** TODO home/programs/emacs/default.nix
-Emacs PGTK, packages, user service, and config directory link.
+** DONE home/programs/emacs/
+*** DONE home/programs/emacs/default.nix
+Emacs PGTK and its plugins are installed by nixos/programs/emacs.nix.
+Hyprland starts the daemon, and the Elisp configuration lives in dotfiles/emacs/.
 *** DONE home/programs/emacs/theme.nix
 Removed the generated Stylix theme.
-*** TODO home/programs/emacs/el/agents.el
-*** TODO home/programs/emacs/el/completion.el
-*** TODO home/programs/emacs/el/evil-binds.el
-*** TODO home/programs/emacs/el/init.el
-*** TODO home/programs/emacs/el/org.el
-*** TODO home/programs/emacs/el/programming.el
-*** TODO home/programs/emacs/el/state-files.el
-*** TODO home/programs/emacs/el/terminal.el
+*** DONE home/programs/emacs/el/agents.el
+*** DONE home/programs/emacs/el/completion.el
+*** DONE home/programs/emacs/el/evil-binds.el
+*** DONE home/programs/emacs/el/init.el
+*** DONE home/programs/emacs/el/org.el
+*** DONE home/programs/emacs/el/programming.el
+*** DONE home/programs/emacs/el/state-files.el
+*** DONE home/programs/emacs/el/terminal.el
 ** DONE home/programs/flatpak.nix
 Moved to nixos/programs/flatpak.nix for system-wide Flatpak management.
 *** DONE Flatpak module, automatic updates, and unmanaged app removal
