@@ -30,6 +30,8 @@
   };
 
   environment.systemPackages = with pkgs; [
+    kitty
+
     # libvirt networking
     dnsmasq
   ];

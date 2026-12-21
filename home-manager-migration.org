@@ -1,0 +1,221 @@
+#+title: Home Manager to NixOS migration
+
+* TODO home/default.nix
+** TODO Replace shared Home Manager imports
+** TODO Fontconfig
+** TODO GTK 3 bookmarks
+** TODO User and home directory settings
+** TODO Pointer cursor
+** TODO Session PATH and XDG local bin
+** TODO XDG directory preferences and user directories
+** TODO XDG MIME defaults for imv and mpv
+** TODO Retire the Home Manager state version
+
+* TODO home/programs/
+** TODO home/programs/default.nix
+*** TODO Replace the program module imports
+** TODO home/programs/ai.nix
+*** TODO Antigravity CLI
+*** TODO Codex
+*** TODO OpenCode
+** TODO home/programs/apps.nix
+*** TODO anki
+*** TODO freetube
+*** TODO mpv
+*** TODO zed-editor
+*** TODO imv
+*** TODO foot
+*** TODO zapfast
+*** TODO ente-desktop
+*** TODO photocraft
+*** TODO vectorcraft
+*** TODO proton-vpn
+*** TODO jellyfin-desktop
+*** TODO localsend
+*** TODO lollypop
+*** TODO moonlight-qt
+*** TODO nicotine-plus
+*** TODO file-roller
+*** TODO pavucontrol
+*** TODO seahorse
+*** TODO signal-desktop
+*** TODO transmission_4-gtk
+*** TODO qalculate-gtk
+*** TODO anomaly-hex
+*** TODO Thunar and its archive and volume-management plugins
+*** TODO font-awesome
+*** TODO jetbrains-mono
+*** TODO geist-font
+*** TODO nerd-fonts.symbols-only
+** TODO home/programs/beets.nix
+*** TODO Beets settings and plugins
+** TODO home/programs/browser.nix
+*** TODO Brave Origin, extensions, and default browser associations
+** TODO home/programs/cli.nix
+*** TODO zoxide
+*** TODO bat
+*** TODO btop
+*** TODO fastfetch
+*** TODO fd
+*** TODO jq
+*** TODO parallel
+*** TODO ripgrep
+*** TODO yt-dlp
+*** TODO yazi
+*** TODO impala
+*** TODO wiremix
+*** TODO devenv
+*** TODO fzf
+*** TODO eza
+*** TODO bluetui
+*** TODO brightnessctl
+*** TODO ddcutil
+*** TODO exfatprogs
+*** TODO ffmpeg
+*** TODO fwupd
+*** TODO grim
+*** TODO imagemagick
+*** TODO libnotify
+*** TODO playerctl
+*** TODO slurp
+*** TODO tealdeer
+*** TODO trash-cli
+*** TODO unrar
+*** TODO wl-clipboard
+** TODO home/programs/desktop-items.nix
+*** TODO Spotify desktop entry
+*** TODO Proton Mail desktop entry
+*** TODO Proton Drive desktop entry
+*** TODO YouTube desktop entry
+*** TODO Lazygit desktop entry
+*** TODO Bluetui desktop entry
+*** TODO Impala desktop entry
+*** TODO OpenCode desktop entry
+** TODO home/programs/dev.nix
+*** TODO Lazygit
+*** TODO GitHub CLI (gh)
+*** TODO npm
+*** TODO Git and Git LFS
+*** TODO android-tools
+*** TODO nixfmt
+*** TODO alejandra
+*** TODO nixd
+*** TODO stylua
+*** TODO lua-language-server
+*** TODO vscode-langservers-extracted
+*** TODO oxfmt
+*** TODO oxlint
+*** TODO bash-language-server
+*** TODO shellcheck
+** TODO home/programs/emacs/
+*** TODO home/programs/emacs/default.nix
+Emacs PGTK, packages, user service, and config directory link.
+*** TODO home/programs/emacs/theme.nix
+*** TODO home/programs/emacs/el/agents.el
+*** TODO home/programs/emacs/el/completion.el
+*** TODO home/programs/emacs/el/evil-binds.el
+*** TODO home/programs/emacs/el/init.el
+*** TODO home/programs/emacs/el/org.el
+*** TODO home/programs/emacs/el/programming.el
+*** TODO home/programs/emacs/el/state-files.el
+*** TODO home/programs/emacs/el/terminal.el
+** TODO home/programs/flatpak.nix
+*** TODO Flatpak module, automatic updates, and unmanaged app removal
+*** TODO DuckStation
+*** TODO Ladybird
+*** TODO Metrolist
+** TODO home/programs/gaming.nix
+*** TODO mangohud
+*** TODO gamescope
+*** TODO lsfg-vk
+*** TODO lsfg-vk-ui
+*** TODO ryubing
+*** TODO dolphin-emu
+*** TODO gopher64
+*** TODO rpcs3
+*** TODO pcsx2 (x86_64 only)
+*** TODO shadps4 (x86_64 only)
+*** TODO heroic (x86_64 only)
+** TODO home/programs/herdr/
+*** TODO home/programs/herdr/default.nix
+Herdr core and desktop, user service, and live key config link.
+*** TODO home/programs/herdr/keys.json
+*** TODO home/programs/herdr/theme.nix
+** TODO home/programs/hyprland/
+*** TODO home/programs/hyprland/default.nix
+Hyprland configuration, Lua config link, and hyprshutdown package.
+*** TODO home/programs/hyprland/lua/keybinds.lua
+*** TODO home/programs/hyprland/lua/main.lua
+*** TODO home/programs/hyprland/lua/rules.lua
+*** TODO home/programs/hyprland/lua/utils.lua
+** TODO home/programs/hyprlock.nix
+*** TODO Hyprlock layout and fingerprint authentication
+** DONE home/programs/kitty/
+*** DONE home/programs/kitty/default.nix
+Kitty is installed by nixos/programs/default.nix. Its configuration lives
+in dotfiles/kitty/ and uses the Noctalia theme.
+** TODO home/programs/neovim/
+*** TODO home/programs/neovim/default.nix
+Neovim package, editor aliases, plugins, and Lua config loading.
+*** TODO home/programs/neovim/lua/keymaps.lua
+*** TODO home/programs/neovim/lua/languages.lua
+*** TODO home/programs/neovim/lua/main.lua
+*** TODO home/programs/neovim/lua/picker.lua
+*** TODO home/programs/neovim/lua/statusline.lua
+** TODO home/programs/quickshell/
+*** TODO home/programs/quickshell/default.nix
+Quickshell user service, live config link, and reload hook.
+*** TODO home/programs/quickshell/theme.nix
+*** TODO home/programs/quickshell/qml/bar/Bar.qml
+*** TODO home/programs/quickshell/qml/bar/BarHover.qml
+*** TODO home/programs/quickshell/qml/bar/BatteryStatus.qml
+*** TODO home/programs/quickshell/qml/bar/BluetoothStatus.qml
+*** TODO home/programs/quickshell/qml/bar/DateTime.qml
+*** TODO home/programs/quickshell/qml/bar/DisplayBrightness.qml
+*** TODO home/programs/quickshell/qml/bar/IdleControl.qml
+*** TODO home/programs/quickshell/qml/bar/NetworkStatus.qml
+*** TODO home/programs/quickshell/qml/bar/NightLight.qml
+*** TODO home/programs/quickshell/qml/bar/PowerMode.qml
+*** TODO home/programs/quickshell/qml/bar/StatusItem.qml
+*** TODO home/programs/quickshell/qml/bar/TrayStatus.qml
+*** TODO home/programs/quickshell/qml/bar/VolumeStatus.qml
+*** TODO home/programs/quickshell/qml/bar/Workspaces.qml
+*** TODO home/programs/quickshell/qml/launcher/AppLauncher.qml
+*** TODO home/programs/quickshell/qml/launcher/LauncherApps.qml
+*** TODO home/programs/quickshell/qml/notifications/NotificationPopups.qml
+*** TODO home/programs/quickshell/qml/osd/OsdPopup.qml
+*** TODO home/programs/quickshell/qml/services/Brightness.qml
+*** TODO home/programs/quickshell/qml/services/ShellExec.qml
+*** TODO home/programs/quickshell/qml/shell.qml
+** TODO home/programs/sh.nix
+*** TODO Shell aliases and session variables
+*** TODO Bash
+*** TODO Carapace
+*** TODO Starship
+*** TODO Zsh
+** TODO home/programs/tmux.nix
+*** TODO tmux settings, theme, and keybindings
+
+* TODO home/scripts/
+** TODO home/scripts/default.nix
+Package the scripts and retain their runtime dependencies.
+** TODO home/scripts/brightness-osd.sh
+** DONE home/scripts/kitty-sessions.sh
+Removed; no migration needed.
+** TODO home/scripts/ns.sh
+** TODO home/scripts/plex-video-fix.sh
+** TODO home/scripts/steam-exes.sh
+** TODO home/scripts/tmux-sessions.sh
+** TODO home/scripts/volume-osd.sh
+
+* TODO home/services/
+** TODO home/services/default.nix
+*** TODO Replace the service module imports
+*** TODO udiskie
+*** TODO playerctld
+*** TODO KDE Connect
+*** TODO hyprpolkitagent
+*** TODO hyprsunset
+*** TODO Syncthing
+** TODO home/services/hypridle.nix
+*** TODO Hypridle lock, display, and keyboard backlight handling

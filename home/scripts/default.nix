@@ -12,20 +12,6 @@
     })
 
     (pkgs.writeShellApplication {
-      name = "kitty-sessions";
-      text = builtins.readFile ./kitty-sessions.sh;
-      runtimeInputs = with pkgs; [
-        coreutils
-        fd
-        fzf
-        git
-        jq
-        kitty
-        libnotify
-      ];
-    })
-
-    (pkgs.writeShellApplication {
       name = "ns";
       text = builtins.readFile ./ns.sh;
       runtimeInputs = with pkgs; [
