@@ -35,7 +35,6 @@ window-rule {
     match app-id=r#"nvim"#
     match app-id=r#"opencode"#
     match app-id=r#"kitty"#
-    match app-id=r#"foot"#
     match app-id=r#"com.mitchellh.ghostty"#
     open-on-workspace "2"
     open-focused true

@@ -30,7 +30,6 @@
     dnsmasq # libvirt networking
     ente-desktop
     file-roller # archive manager used by thunar-archive-plugin
-    foot
     freetube
     herdr-core
     herdr-desktop

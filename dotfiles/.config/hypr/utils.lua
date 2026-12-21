@@ -50,14 +50,14 @@ function M.spawn_or_focus_webapp(url)
 end
 
 ---Build the terminal command string for a TUI app with a unique app ID.
----Eg. `tui_cmd("yazi")` → `"foot --app-id yazi yazi"`
+---Eg. `tui_cmd("yazi")` → `"kitty -1 --app-id yazi yazi"`
 ---@param app string|{cmd: string, class: string}
 ---@return string
 function M.tui_cmd(app)
     if type(app) == "string" then
         app = { cmd = app, class = app }
     end
-    return "foot --app-id " .. app.class .. " " .. app.cmd
+    return "kitty -1 --app-id " .. app.class .. " " .. app.cmd
 end
 
 ---Spawn or focus a terminal TUI app using terminal with a unique app ID.

@@ -35,14 +35,14 @@
     (pkgs.makeDesktopItem {
       name = "bluetui";
       desktopName = "Bluetui (bluetooth settings)";
-      exec = "foot --app-id bluetui bluetui";
+      exec = "kitty -1 --app-id bluetui bluetui";
       icon = "preferences-bluetooth";
       terminal = false;
     })
     (pkgs.makeDesktopItem {
       name = "impala";
       desktopName = "Impala (wifi settings)";
-      exec = "foot --app-id impala impala";
+      exec = "kitty -1 --app-id impala impala";
       icon = "nm-device-wireless";
       terminal = false;
     })
