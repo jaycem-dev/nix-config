@@ -37,6 +37,7 @@
     ripgrep
     slurp
     tealdeer
+    tmux
     trash-cli
     unrar
     wiremix

@@ -209,8 +209,9 @@ Noctalia provides the desktop shell.
 *** TODO Carapace
 *** TODO Starship
 *** TODO Zsh
-** TODO home/programs/tmux.nix
-*** TODO tmux settings, theme, and keybindings
+** DONE home/programs/tmux.nix
+tmux is installed by nixos/programs/cli.nix. Its configuration lives in
+dotfiles/tmux/tmux.conf.
 
 * TODO home/scripts/
 ** TODO home/scripts/default.nix
