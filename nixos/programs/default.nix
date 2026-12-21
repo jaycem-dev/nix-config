@@ -30,7 +30,9 @@
   };
 
   environment.systemPackages = with pkgs; [
+    hyprshutdown
     kitty
+    noctalia
 
     # libvirt networking
     dnsmasq

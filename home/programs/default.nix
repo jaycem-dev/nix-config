@@ -2,7 +2,6 @@
   imports = [
     ./neovim
     ./emacs
-    ./hyprland
     ./beets.nix
     ./browser.nix
     ./desktop-items.nix
@@ -15,7 +14,6 @@
     ./ai.nix
     ./dev.nix
     ./quickshell
-    ./hyprlock.nix
     ./herdr
   ];
 }

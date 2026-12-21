@@ -1,16 +1,27 @@
 local utils = require("utils")
 
 -- pip
-hl.window_rule({
-    name = "Pip",
-    match = { title = "Picture in picture" },
-    float = true,
-    pin = true,
-    keep_aspect_ratio = true,
-    no_initial_focus = true,
-    size = { 384, 216 },
-    move = { "monitor_w - 384 - 5", "5 + 30" },
-})
+do
+    local pip_width = 400
+    local pip_height = math.floor(pip_width * 9 / 16 + 0.5)
+    local gaps = hl.get_config("general:gaps_out")
+    local bar_height = 25
+
+    hl.window_rule({
+        name = "Pip",
+        match = { title = "Picture in picture" },
+        float = true,
+        pin = true,
+        keep_aspect_ratio = true,
+        no_initial_focus = true,
+        border_size = 0,
+        size = { pip_width, pip_height },
+        move = {
+            "monitor_w - window_w - " .. gaps.right,
+            gaps.top .. " + " .. bar_height,
+        },
+    })
+end
 
 hl.window_rule({
     name = "disable-focus-on-activate",
@@ -18,14 +29,24 @@ hl.window_rule({
     focus_on_activate = false,
 })
 
+hl.window_rule({
+    name = "fullscreen-border",
+    match = { fullscreen = true },
+    border_color = require("noctalia").colors.error,
+})
+
 -- workspace assignment
 hl.window_rule({
-    match = { class = "brave-origin" },
+    match = { class = "brave-origin|org.ladybird.Ladybird" },
     workspace = 1,
 })
 hl.window_rule({
-    match = { class = "nvim" },
+    match = { class = "emacs", initial_title = "main" },
     workspace = 2,
+})
+hl.window_rule({
+    match = { class = "kitty|herdr-app" },
+    workspace = 3,
 })
 hl.window_rule({
     match = {
@@ -60,20 +81,22 @@ hl.window_rule({
     no_focus = true,
 })
 
+for i = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end
+
 hl.workspace_rule({ workspace = "s[true]", gaps_out = 50 })
 
--- scratchpads: auto-spawn once when empty special is first toggled
-hl.workspace_rule({ workspace = "special:scratch", on_created_empty = "kitty -1 --app-id scratch" })
-hl.workspace_rule({ workspace = "special:music", on_created_empty = utils.webapp_cmd("open.spotify.com") })
-hl.workspace_rule({
-    workspace = "special:ai",
-    on_created_empty = utils.tui_cmd({ cmd = "projects-picker opencode", class = "opencode" }),
-})
-
-hl.layer_rule({
-    name = "noctalia",
-    match = {
-        namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
-    },
-    no_anim = true,
-})
+-- scratchpads https://wiki.hypr.land/configuring/code-snippets/#launching-programs-on-workspace-creation
+local workspace_programs = {
+    ["special:scratch"] = [[emacsclient -c -F '((title . "scratch"))' -e '(+ghostel-spawn "*ghostel-scratch*")']],
+    ["special:music"] = utils.webapp_cmd("open.spotify.com"),
+}
+hl.on("workspace.created", function(ws)
+    local workspace = ws.addressable_name
+    local cmd = workspace_programs[workspace]
+    if not ws.is_empty or not cmd then
+        return
+    end
+    hl.exec_cmd(cmd, { workspace = workspace .. " silent" })
+end)

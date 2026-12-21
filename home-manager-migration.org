@@ -141,15 +141,28 @@ Emacs PGTK, packages, user service, and config directory link.
 Herdr core and desktop, user service, and live key config link.
 *** TODO home/programs/herdr/keys.json
 *** TODO home/programs/herdr/theme.nix
-** TODO home/programs/hyprland/
-*** TODO home/programs/hyprland/default.nix
-Hyprland configuration, Lua config link, and hyprshutdown package.
-*** TODO home/programs/hyprland/lua/keybinds.lua
-*** TODO home/programs/hyprland/lua/main.lua
-*** TODO home/programs/hyprland/lua/rules.lua
-*** TODO home/programs/hyprland/lua/utils.lua
-** TODO home/programs/hyprlock.nix
-*** TODO Hyprlock layout and fingerprint authentication
+** DONE home/programs/hyprland/
+*** DONE home/programs/hyprland/default.nix
+Removed the Home Manager module and Lua config link. Hyprland and
+hyprshutdown are installed by nixos/programs/default.nix.
+*** DONE home/programs/hyprland/lua/keybinds.lua
+Moved to dotfiles/hypr/keybinds.lua.
+*** DONE home/programs/hyprland/lua/main.lua
+Moved to dotfiles/hypr/hyprland.lua.
+*** DONE home/programs/hyprland/lua/rules.lua
+Moved to dotfiles/hypr/rules.lua.
+*** DONE home/programs/hyprland/lua/utils.lua
+Moved to dotfiles/hypr/utils.lua.
+** TODO Hyprland session setup outside Home Manager
+*** TODO Deploy dotfiles/hypr/ and dotfiles/noctalia/
+*** DONE Install Noctalia through nixos/programs/default.nix
+*** TODO Restore D-Bus environment export and graphical session target lifecycle
+*** TODO Port the Asahi display overrides from hosts/asahi/home.nix
+*** TODO Choose a single Udiskie startup path
+*** TODO Review rounding and compositor background formerly configured by Nix
+** DONE home/programs/hyprlock.nix
+Retired Hyprlock and removed its NixOS PAM entry. The configuration is
+saved in dotfiles/.backup/hypr/hyprlock.conf with a solid background.
 ** DONE home/programs/kitty/
 *** DONE home/programs/kitty/default.nix
 Kitty is installed by nixos/programs/default.nix. Its configuration lives
@@ -217,5 +230,6 @@ Removed; no migration needed.
 *** TODO hyprpolkitagent
 *** TODO hyprsunset
 *** TODO Syncthing
-** TODO home/services/hypridle.nix
-*** TODO Hypridle lock, display, and keyboard backlight handling
+** DONE home/services/hypridle.nix
+Retired in favor of Noctalia's idle handling. The old configuration is
+saved in dotfiles/.backup/hypr/hypridle.conf.
