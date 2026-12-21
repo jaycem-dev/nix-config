@@ -1,4 +1,1 @@
-# Herdr generated mod type files
-dotfiles/.config/herdr-app/mods/*/gpui-kit.d.ts
-dotfiles/.config/herdr-app/mods/*/herdr.d.ts
-dotfiles/.config/herdr-app/mods/*/jsconfig.json
+dotfiles/.config/opencode/service.json
