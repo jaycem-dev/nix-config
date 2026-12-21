@@ -51,13 +51,15 @@ Applications moved to nixos/programs/apps.nix and fonts to nixos/programs/style.
 *** DONE jetbrains-mono
 *** DONE geist-font
 *** DONE nerd-fonts.symbols-only
-** TODO home/programs/beets.nix
-*** TODO Beets settings and plugins
+** DONE home/programs/beets.nix
+Beets is installed by nixos/programs/cli.nix. The settings and plugins
+live in dotfiles/beets/config.yaml.
 ** TODO home/programs/browser.nix
 *** TODO Brave Origin, extensions, and default browser associations
 ** DONE home/programs/cli.nix
 The tools from this module are installed as system packages by
-nixos/programs/cli.nix. The custom fzf and eza settings were removed.
+nixos/programs/cli.nix, with devenv in nixos/programs/dev.nix.
+The custom fzf and eza settings were removed.
 The existing NixOS nh and Zsh declarations were moved to the same file.
 *** DONE zoxide
 *** DONE bat
@@ -71,7 +73,6 @@ The existing NixOS nh and Zsh declarations were moved to the same file.
 *** DONE yazi
 *** DONE impala
 *** DONE wiremix
-*** DONE devenv
 *** DONE fzf
 *** DONE eza
 *** DONE bluetui
@@ -98,22 +99,25 @@ The existing NixOS nh and Zsh declarations were moved to the same file.
 *** TODO Bluetui desktop entry
 *** TODO Impala desktop entry
 *** TODO OpenCode desktop entry
-** TODO home/programs/dev.nix
-*** TODO Lazygit
-*** TODO GitHub CLI (gh)
-*** TODO npm
-*** TODO Git and Git LFS
-*** TODO android-tools
-*** TODO nixfmt
-*** TODO alejandra
-*** TODO nixd
-*** TODO stylua
-*** TODO lua-language-server
-*** TODO vscode-langservers-extracted
-*** TODO oxfmt
-*** TODO oxlint
-*** TODO bash-language-server
-*** TODO shellcheck
+** DONE home/programs/dev.nix
+Development tools moved to nixos/programs/dev.nix. Git settings live in
+dotfiles/git/config; Git LFS is deferred.
+*** DONE Lazygit
+*** DONE GitHub CLI (gh)
+*** DONE npm (via Node.js)
+*** DONE Git
+*** DONE android-tools
+*** DONE devenv
+*** DONE nixfmt
+*** DONE alejandra
+*** DONE nixd
+*** DONE stylua
+*** DONE lua-language-server
+*** DONE vscode-langservers-extracted
+*** DONE oxfmt
+*** DONE oxlint
+*** DONE bash-language-server
+*** DONE shellcheck
 ** TODO home/programs/emacs/
 *** TODO home/programs/emacs/default.nix
 Emacs PGTK, packages, user service, and config directory link.

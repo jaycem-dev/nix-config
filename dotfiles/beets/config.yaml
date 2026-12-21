@@ -5,7 +5,6 @@ plugins:
     - lastgenre
     - lyrics
     - missing
-    - fish
     - permissions
 
 fetchart:

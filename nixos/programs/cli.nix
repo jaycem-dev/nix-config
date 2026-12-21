@@ -15,11 +15,11 @@
 
   environment.systemPackages = with pkgs; [
     bat
+    beets
     bluetui
     brightnessctl
     btop
     ddcutil
-    devenv
     eza
     exfatprogs
     fastfetch
