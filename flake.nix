@@ -10,11 +10,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    caveman = {
-      url = "github:JuliusBrussee/caveman/v2.6.0";
-      flake = false;
-    };
   };
 
   nixConfig = {

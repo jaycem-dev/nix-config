@@ -44,23 +44,6 @@
         "type": "github"
       }
     },
-    "caveman": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1788480809,
-        "narHash": "sha256-tEQDv0sIsCzdzaq/tdUSN8nb2xmQJkmjPtq8wKChqvQ=",
-        "owner": "JuliusBrussee",
-        "repo": "caveman",
-        "rev": "b82c0ad42c2bedc1f2cd78e414dadfaffbaaeec3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "JuliusBrussee",
-        "ref": "v2.6.0",
-        "repo": "caveman",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "locked": {
         "lastModified": 1761640442,
@@ -237,7 +220,6 @@
     "root": {
       "inputs": {
         "aurora": "aurora",
-        "caveman": "caveman",
         "home-manager": "home-manager",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_2"

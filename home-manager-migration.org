@@ -20,10 +20,13 @@ NixOS adds ~/.local/bin to PATH via nixos/modules/options.nix.
 * TODO home/programs/
 ** TODO home/programs/default.nix
 *** TODO Replace the program module imports
-** TODO home/programs/ai.nix
-*** TODO Antigravity CLI
-*** TODO Codex
-*** TODO OpenCode
+** DONE home/programs/ai.nix
+*** DONE Antigravity CLI
+Installed by nixos/programs/dev.nix. Its settings were left outside the dotfiles.
+*** DONE Codex
+Installed by nixos/programs/dev.nix. Settings live in dotfiles/codex/config.toml.
+*** DONE OpenCode
+Installed by nixos/programs/dev.nix. Settings live in dotfiles/opencode/.
 ** DONE home/programs/apps.nix
 Applications moved to nixos/programs/apps.nix and fonts to nixos/programs/style.nix.
 *** DONE anki
