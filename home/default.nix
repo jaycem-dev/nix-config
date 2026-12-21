@@ -5,8 +5,7 @@
 }:
 {
   imports = [
-    ./programs
-    ./scripts
+    ./programs/desktop-items.nix
   ];
 
   fonts.fontconfig.enable = true;

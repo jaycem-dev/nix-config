@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Nix flake for NixOS with Home Manager integrated as a NixOS module. `flake.nix` defines host names and their system architectures. Under `hosts/<host>/`, `default.nix` configures the NixOS system and `home.nix` configures Home Manager; hardware-specific settings also live in the host directory. Shared system modules, services, and programs are under `nixos/`; user settings, programs, services, and scripts are under `home/`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees. Shell utilities belong in `home/scripts/` and are exposed through its Nix module.
+This repository is a Nix flake for NixOS with Home Manager integrated as a NixOS module. `flake.nix` defines host names and their system architectures. Under `hosts/<host>/`, `default.nix` configures the NixOS system and `home.nix` configures Home Manager; hardware-specific settings also live in the host directory. Shared system modules, services, and programs are under `nixos/`; remaining user settings, programs, and services are under `home/`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees. Shell utilities belong in `dotfiles/.local/bin/`, which stow exposes at `~/.local/bin`.
 
 ## Build, Test, and Development Commands
 

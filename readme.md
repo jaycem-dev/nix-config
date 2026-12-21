@@ -24,7 +24,7 @@ nix-shell -p git neovim --command "git clone https://github.com/jaycem-dev/nix-c
 sudo nixos-rebuild switch --flake .#<host>
 ```
 
-After the initial rebuild, run `ns` from anywhere to rebuild and switch. The [`ns` script](./home/scripts/ns.sh) uses the configured flake at `~/Projects/nix-config` with [nh](https://github.com/nix-community/nh) and sends a desktop notification when the switch succeeds or fails.
+After the initial rebuild, run `ns` from anywhere to rebuild and switch. The [`ns` script](./dotfiles/.local/bin/ns) uses the configured flake at `~/Projects/nix-config` with [nh](https://github.com/nix-community/nh) and sends a desktop notification when the switch succeeds or fails.
 
 ## Software
 

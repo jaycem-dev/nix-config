@@ -18,4 +18,4 @@ stow .
 
 ## Requirements
 
-`~/.config/scripts` must be on `PATH`.
+`~/.local/bin` must be on `PATH`.

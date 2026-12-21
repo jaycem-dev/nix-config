@@ -18,8 +18,9 @@ NixOS adds ~/.local/bin to PATH via nixos/modules/options.nix.
 ** TODO Retire the Home Manager state version
 
 * TODO home/programs/
-** TODO home/programs/default.nix
-*** TODO Replace the program module imports
+** DONE home/programs/default.nix
+Removed; home/default.nix imports desktop-items.nix directly.
+*** DONE Replace the program module imports
 ** DONE home/programs/ai.nix
 *** DONE Antigravity CLI
 Installed by nixos/programs/dev.nix. Its settings were left outside the dotfiles.
@@ -212,12 +213,14 @@ Moved to dotfiles/.config/nvim/lua/statusline.lua.
 ** DONE home/programs/quickshell/
 Removed the Quickshell service, configuration, theme, and reload hook.
 Noctalia provides the desktop shell.
-** TODO home/programs/sh.nix
-*** TODO Shell aliases and session variables
+** DONE home/programs/sh.nix
+Shell aliases, session variables, and shell program settings moved to the
+dotfiles and NixOS packages; the Home Manager module was removed.
+*** DONE Shell aliases and session variables
 Aliases moved to dotfiles/.zshrc. TERMINAL and CARAPACE_MATCH moved there;
 PAGER was removed. EDITOR is omitted pending the Emacs/Emacsclient decision.
-*** TODO Bash
-Home Manager still enables Bash for loading the compositor environment.
+*** DONE Bash
+Removed with the Home Manager shell module.
 *** DONE Carapace
 CARAPACE_MATCH and initialization live in dotfiles/.zshrc, and carapace is
 installed by nixos/programs/cli.nix.
@@ -232,17 +235,22 @@ search uses zsh built-in widgets.
 tmux is installed by nixos/programs/cli.nix. Its configuration lives in
 dotfiles/.config/tmux/tmux.conf.
 
-* TODO home/scripts/
-** TODO home/scripts/default.nix
-Package the scripts and retain their runtime dependencies.
+* DONE home/scripts/
+** DONE home/scripts/default.nix
+Scripts live in dotfiles/.local/bin, which stows to ~/.local/bin on PATH.
+NixOS provides their runtime packages; the Home Manager module was removed.
 ** DONE home/scripts/brightness-osd.sh
 Removed the Quickshell brightness OSD script.
 ** DONE home/scripts/kitty-sessions.sh
 Removed; no migration needed.
-** TODO home/scripts/ns.sh
-** TODO home/scripts/plex-video-fix.sh
-** TODO home/scripts/steam-exes.sh
-** TODO home/scripts/tmux-sessions.sh
+** DONE home/scripts/ns.sh
+Copied to dotfiles/.local/bin/ns.
+** DONE home/scripts/plex-video-fix.sh
+Copied to dotfiles/.local/bin/plex-video-fix.
+** DONE home/scripts/steam-exes.sh
+Copied to dotfiles/.local/bin/steam-exes.
+** DONE home/scripts/tmux-sessions.sh
+Copied to dotfiles/.local/bin/tmux-sessions.
 ** DONE home/scripts/volume-osd.sh
 Removed the Quickshell volume OSD script.
 
