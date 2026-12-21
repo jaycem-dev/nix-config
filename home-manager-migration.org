@@ -131,11 +131,12 @@ Removed the generated Stylix theme.
 *** TODO home/programs/emacs/el/programming.el
 *** TODO home/programs/emacs/el/state-files.el
 *** TODO home/programs/emacs/el/terminal.el
-** TODO home/programs/flatpak.nix
-*** TODO Flatpak module, automatic updates, and unmanaged app removal
-*** TODO DuckStation
-*** TODO Ladybird
-*** TODO Metrolist
+** DONE home/programs/flatpak.nix
+Moved to nixos/programs/flatpak.nix for system-wide Flatpak management.
+*** DONE Flatpak module, automatic updates, and unmanaged app removal
+*** DONE DuckStation
+*** DONE Ladybird
+*** DONE Metrolist
 ** DONE home/programs/gaming.nix
 Gaming packages and the existing shared Steam and GameMode settings now
 live in nixos/programs/gaming.nix. Asahi retains its host-specific Steam setup.
