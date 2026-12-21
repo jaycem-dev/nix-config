@@ -24,6 +24,7 @@ bindkey "^[[A" history-search-backward
 bindkey "^[[B" history-search-forward
 
 eval "$(starship init zsh)"
+eval "$(zoxide init zsh)"
 source <(carapace _carapace zsh)
 source zsh-autosuggestions
 source zsh-syntax-highlighting
