@@ -28,6 +28,5 @@ After the initial rebuild, run `ns` from anywhere to rebuild and switch. The [`n
 
 ## Software
 
-- Compositor and tools: Hyprland, Custom Quickshell
+- Compositor and desktop shell: Hyprland, Noctalia
 - Main programs: Neovim, Emacs, Kitty
-- Theming: Stylix

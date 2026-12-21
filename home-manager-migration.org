@@ -1,5 +1,8 @@
 #+title: Home Manager to NixOS migration
 
+* DONE nixos/programs/stylix.nix and themes/
+Removed Stylix, its host overrides, and the old Nix theme collection.
+
 * TODO home/default.nix
 ** TODO Replace shared Home Manager imports
 ** TODO Fontconfig
@@ -114,7 +117,8 @@ The existing NixOS nh and Zsh declarations were moved to the same file.
 ** TODO home/programs/emacs/
 *** TODO home/programs/emacs/default.nix
 Emacs PGTK, packages, user service, and config directory link.
-*** TODO home/programs/emacs/theme.nix
+*** DONE home/programs/emacs/theme.nix
+Removed the generated Stylix theme.
 *** TODO home/programs/emacs/el/agents.el
 *** TODO home/programs/emacs/el/completion.el
 *** TODO home/programs/emacs/el/evil-binds.el
@@ -144,7 +148,8 @@ Emacs PGTK, packages, user service, and config directory link.
 *** TODO home/programs/herdr/default.nix
 Herdr core and desktop, user service, and live key config link.
 *** TODO home/programs/herdr/keys.json
-*** TODO home/programs/herdr/theme.nix
+*** DONE home/programs/herdr/theme.nix
+Removed the generated Stylix theme.
 ** DONE home/programs/hyprland/
 *** DONE home/programs/hyprland/default.nix
 Removed the Home Manager module and Lua config link. Hyprland and
@@ -179,31 +184,9 @@ Neovim package, editor aliases, plugins, and Lua config loading.
 *** TODO home/programs/neovim/lua/main.lua
 *** TODO home/programs/neovim/lua/picker.lua
 *** TODO home/programs/neovim/lua/statusline.lua
-** TODO home/programs/quickshell/
-*** TODO home/programs/quickshell/default.nix
-Quickshell user service, live config link, and reload hook.
-*** TODO home/programs/quickshell/theme.nix
-*** TODO home/programs/quickshell/qml/bar/Bar.qml
-*** TODO home/programs/quickshell/qml/bar/BarHover.qml
-*** TODO home/programs/quickshell/qml/bar/BatteryStatus.qml
-*** TODO home/programs/quickshell/qml/bar/BluetoothStatus.qml
-*** TODO home/programs/quickshell/qml/bar/DateTime.qml
-*** TODO home/programs/quickshell/qml/bar/DisplayBrightness.qml
-*** TODO home/programs/quickshell/qml/bar/IdleControl.qml
-*** TODO home/programs/quickshell/qml/bar/NetworkStatus.qml
-*** TODO home/programs/quickshell/qml/bar/NightLight.qml
-*** TODO home/programs/quickshell/qml/bar/PowerMode.qml
-*** TODO home/programs/quickshell/qml/bar/StatusItem.qml
-*** TODO home/programs/quickshell/qml/bar/TrayStatus.qml
-*** TODO home/programs/quickshell/qml/bar/VolumeStatus.qml
-*** TODO home/programs/quickshell/qml/bar/Workspaces.qml
-*** TODO home/programs/quickshell/qml/launcher/AppLauncher.qml
-*** TODO home/programs/quickshell/qml/launcher/LauncherApps.qml
-*** TODO home/programs/quickshell/qml/notifications/NotificationPopups.qml
-*** TODO home/programs/quickshell/qml/osd/OsdPopup.qml
-*** TODO home/programs/quickshell/qml/services/Brightness.qml
-*** TODO home/programs/quickshell/qml/services/ShellExec.qml
-*** TODO home/programs/quickshell/qml/shell.qml
+** DONE home/programs/quickshell/
+Removed the Quickshell service, configuration, theme, and reload hook.
+Noctalia provides the desktop shell.
 ** TODO home/programs/sh.nix
 *** TODO Shell aliases and session variables
 *** TODO Bash
@@ -216,14 +199,16 @@ Quickshell user service, live config link, and reload hook.
 * TODO home/scripts/
 ** TODO home/scripts/default.nix
 Package the scripts and retain their runtime dependencies.
-** TODO home/scripts/brightness-osd.sh
+** DONE home/scripts/brightness-osd.sh
+Removed the Quickshell brightness OSD script.
 ** DONE home/scripts/kitty-sessions.sh
 Removed; no migration needed.
 ** TODO home/scripts/ns.sh
 ** TODO home/scripts/plex-video-fix.sh
 ** TODO home/scripts/steam-exes.sh
 ** TODO home/scripts/tmux-sessions.sh
-** TODO home/scripts/volume-osd.sh
+** DONE home/scripts/volume-osd.sh
+Removed the Quickshell volume OSD script.
 
 * TODO home/services/
 ** TODO home/services/default.nix

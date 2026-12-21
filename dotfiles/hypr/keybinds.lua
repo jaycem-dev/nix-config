@@ -43,25 +43,19 @@ hl.bind(mod .. "space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 hl.bind(mod .. "p", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 hl.bind(mod2 .. "b", hl.dsp.exec_cmd("noctalia msg bar-toggle"))
 hl.bind(mod .. "i", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"))
+hl.bind(
+    mod .. "d",
+    hl.dsp.exec_cmd("noctalia msg notification-clear-active"),
+    { desc = "Dismiss active notifications" }
+)
 hl.bind(mod2 .. "s", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
 
--- Nix alternatives for the Noctalia launcher, notification, and screenshot keys.
--- hl.bind(mod .. "space", hl.dsp.exec_cmd("qs -c custom ipc call launcher toggle"))
--- hl.bind(
---     mod .. "i",
---     hl.dsp.exec_cmd("qs -c custom ipc call notifications activate"),
---     { desc = "Activate last notification" }
--- )
+-- Alternative screenshot binding.
 -- hl.bind(
 --     mod2 .. "s",
 --     hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | wl-copy']]),
 --     { desc = "Screenshot region to clipboard" }
 -- )
-hl.bind(
-    mod .. "d",
-    hl.dsp.exec_cmd("qs -c custom ipc call notifications dismiss"),
-    { desc = "Dismiss last notification" }
-)
 -- Hex voice dictation (GlobalShortcuts portal)
 hl.bind(mod2 .. "d", hl.dsp.global("anomaly.hex:dictation"), { desc = "Hex dictation" })
 hl.bind(mod2 .. "q", hl.dsp.exec_cmd("hyprshutdown"))
@@ -139,11 +133,9 @@ hl.bind(
 -- hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 -- hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 -- hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
--- hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("volume-osd up"), { locked = true, repeating = true })
--- hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("volume-osd down"), { locked = true, repeating = true })
 -- hl.bind(
 --     "XF86AudioMute",
---     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && volume-osd"),
+--     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
 --     { locked = true, repeating = true }
 -- )
 -- hl.bind(
@@ -151,8 +143,6 @@ hl.bind(
 --     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
 --     { locked = true, repeating = true }
 -- )
--- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightness-osd up"), { locked = true, repeating = true })
--- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightness-osd down"), { locked = true, repeating = true })
 hl.bind(
     mod .. "XF86MonBrightnessUp",
     hl.dsp.exec_cmd("brightnessctl -d kbd_backlight set +25%"),

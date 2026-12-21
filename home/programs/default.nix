@@ -11,7 +11,6 @@
     ./tmux.nix
     ./ai.nix
     ./dev.nix
-    ./quickshell
     ./herdr
   ];
 }

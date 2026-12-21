@@ -1,17 +1,6 @@
 { pkgs, ... }: {
   home.packages = [
     (pkgs.writeShellApplication {
-      name = "brightness-osd";
-      text = builtins.readFile ./brightness-osd.sh;
-      runtimeInputs = with pkgs; [
-        brightnessctl
-        ddcutil
-        libnotify
-        quickshell
-      ];
-    })
-
-    (pkgs.writeShellApplication {
       name = "ns";
       text = builtins.readFile ./ns.sh;
       runtimeInputs = with pkgs; [
@@ -47,16 +36,6 @@
         fd
         fzf
         tmux
-      ];
-    })
-
-    (pkgs.writeShellApplication {
-      name = "volume-osd";
-      text = builtins.readFile ./volume-osd.sh;
-      runtimeInputs = with pkgs; [
-        pulseaudio
-        quickshell
-        wireplumber
       ];
     })
   ];

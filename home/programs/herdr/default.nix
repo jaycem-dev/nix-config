@@ -5,8 +5,6 @@ let
   herdrDir = "${config.home.homeDirectory}/Projects/nix-config/home/programs/herdr";
 in
 {
-  imports = [ ./theme.nix ];
-
   programs.herdr = {
     core.enable = true;
 
@@ -14,9 +12,9 @@ in
       enable = true;
       mutableSettings = true;
       settings = {
-        font = config.stylix.fonts.monospace.name;
+        font = "Geist Mono";
         font_ligatures = true;
-        theme = "base16";
+        theme = "graphite";
         telemetry = false;
         sounds.enabled = true;
       };

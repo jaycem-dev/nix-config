@@ -1,6 +1,5 @@
-{ osConfig, pkgs, ... }:
+{ pkgs, ... }:
 let
-  border = if osConfig.customSettings.theme.borderRadius == 0 then "single" else "rounded";
   # not in nixpkgs (no PR yet), so build from the repo
   org-nvim = pkgs.vimUtils.buildVimPlugin {
     name = "org.nvim";
@@ -51,8 +50,8 @@ in
     ];
 
     initLua = ''
-      vim.opt.winborder = "${border}"
-      vim.opt.pumborder = "${border}"
+      vim.opt.winborder = "single"
+      vim.opt.pumborder = "single"
       ${builtins.readFile ./lua/main.lua}
       ${builtins.readFile ./lua/statusline.lua}
       ${builtins.readFile ./lua/picker.lua}

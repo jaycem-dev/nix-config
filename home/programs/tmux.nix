@@ -1,4 +1,3 @@
-{ config, ... }:
 {
   programs.tmux = {
     enable = true;
@@ -8,7 +7,7 @@
     focusEvents = true;
     mouse = true;
 
-    extraConfig = with config.lib.stylix.colors.withHashtag; ''
+    extraConfig = ''
       set -g default-terminal "$TERM"
       set -ag terminal-overrides ",$TERM:Tc"
       set -g allow-passthrough on
@@ -22,13 +21,13 @@
       set -g status-position top
       set -g status-justify absolute-centre
       set -g status-right ""
-      setw -g window-status-format "#[fg=${base04}] #I #W #{?window_zoomed_flag, ,}"
-      setw -g window-status-current-format "#[fg=${base0D}] #I #W #{?window_zoomed_flag, ,}"
+      setw -g window-status-format "#[fg=brightblack] #I #W #{?window_zoomed_flag, ,}"
+      setw -g window-status-current-format "#[fg=blue] #I #W #{?window_zoomed_flag, ,}"
       set -g status-style fg=brightblack,bg=default
-      set -g status-left " #[fg=${base06}]#S #{?client_prefix,#[bg=default]#[fg=${base0D}] ,#[bg=default]#[fg=default]}"
+      set -g status-left " #[fg=brightwhite]#S #{?client_prefix,#[bg=default]#[fg=blue] ,#[bg=default]#[fg=default]}"
 
       set -g popup-border-lines "rounded"
-      setw -g mode-style "fg=${base0D}"
+      setw -g mode-style "fg=blue"
 
       bind '"' split-window -v -c "#{pane_current_path}"
       bind % split-window -h -c "#{pane_current_path}"

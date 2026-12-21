@@ -4,8 +4,6 @@
   ...
 }:
 {
-  imports = [ ./theme.nix ];
-
   services.emacs.enable = true;
 
   programs.emacs = {

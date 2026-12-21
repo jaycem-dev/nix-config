@@ -24,10 +24,16 @@
     preferXdgDirectories = true;
     username = user;
     homeDirectory = "/home/${user}";
-    pointerCursor.enable = true;
     sessionPath = [ "$HOME/.local/bin" ];
     # don't change this!
     stateVersion = "26.05";
+
+    pointerCursor = {
+      enable = true;
+      name = "Bibata-Modern-Ice";
+      package = pkgs.bibata-cursors;
+      size = 24;
+    };
   };
 
   xdg = {

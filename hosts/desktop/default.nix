@@ -15,14 +15,7 @@
   networking.hostName = "desktop";
   system.stateVersion = "25.11";
 
-  customSettings = {
-    theme = {
-      name = "vesper";
-      # opacity = 0.9;
-      # borderRadius = 10;
-    };
-    homelab = true;
-  };
+  customSettings.homelab = true;
 
   # FIXME: move this and add opt
   services.sunshine = {
