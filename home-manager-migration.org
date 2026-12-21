@@ -184,14 +184,20 @@ saved in dotfiles/.backup/hypr/hyprlock.conf with a solid background.
 *** DONE home/programs/kitty/default.nix
 Kitty is installed by nixos/programs/default.nix. Its configuration lives
 in dotfiles/kitty/ and uses the Noctalia theme.
-** TODO home/programs/neovim/
-*** TODO home/programs/neovim/default.nix
-Neovim package, editor aliases, plugins, and Lua config loading.
-*** TODO home/programs/neovim/lua/keymaps.lua
-*** TODO home/programs/neovim/lua/languages.lua
-*** TODO home/programs/neovim/lua/main.lua
-*** TODO home/programs/neovim/lua/picker.lua
-*** TODO home/programs/neovim/lua/statusline.lua
+** DONE home/programs/neovim/
+*** DONE home/programs/neovim/default.nix
+Neovim and its plugins are installed by nixos/programs/neovim.nix.
+Neovim loads its configuration from the dotfiles.
+*** DONE home/programs/neovim/lua/keymaps.lua
+Moved to dotfiles/nvim/lua/keymaps.lua.
+*** DONE home/programs/neovim/lua/languages.lua
+Moved to dotfiles/nvim/lua/languages.lua.
+*** DONE home/programs/neovim/lua/main.lua
+Moved to dotfiles/nvim/init.lua, along with the options set by the Nix init.
+*** DONE home/programs/neovim/lua/picker.lua
+Moved to dotfiles/nvim/lua/picker.lua.
+*** DONE home/programs/neovim/lua/statusline.lua
+Moved to dotfiles/nvim/lua/statusline.lua.
 ** DONE home/programs/quickshell/
 Removed the Quickshell service, configuration, theme, and reload hook.
 Noctalia provides the desktop shell.
@@ -218,16 +224,19 @@ Removed; no migration needed.
 ** DONE home/scripts/volume-osd.sh
 Removed the Quickshell volume OSD script.
 
-* TODO home/services/
-** TODO home/services/default.nix
-*** TODO Replace the service module imports
+* DONE home/services/
+** DONE home/services/default.nix
+Removed the Home Manager services import.
 *** DONE udiskie
 Installed by nixos/programs/apps.nix and started from the Hyprland dotfiles.
 *** DONE playerctld
 Enabled by nixos/services/default.nix.
-*** TODO KDE Connect
-*** TODO hyprpolkitagent
-*** TODO hyprsunset
+*** DONE KDE Connect
+Removed from Home Manager.
+*** DONE hyprpolkitagent
+Removed from Home Manager.
+*** DONE hyprsunset
+Removed from Home Manager.
 *** DONE Syncthing
 Enabled by nixos/services/default.nix with the existing user state and GUI address.
 ** DONE home/services/hypridle.nix

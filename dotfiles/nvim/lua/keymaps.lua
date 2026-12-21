@@ -1,4 +1,3 @@
--- for plugin keymaps look into each plugin spec in /lua/plugins/*
 local map = vim.keymap.set
 
 -- builtin plugins

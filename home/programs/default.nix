@@ -1,6 +1,5 @@
 {
   imports = [
-    ./neovim
     ./emacs
     ./browser.nix
     ./desktop-items.nix

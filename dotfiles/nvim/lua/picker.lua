@@ -1,4 +1,3 @@
--- plugins managed via programs.neovim.plugins in default.nix
 local fzf = require("fzf-lua")
 local map = vim.keymap.set
 
