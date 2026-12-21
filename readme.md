@@ -20,11 +20,14 @@ Choose a `<host>` from the [host configurations](./hosts):
 # Clone this repo using nix-shell:
 nix-shell -p git neovim --command "git clone https://github.com/jaycem-dev/nix-config ~/Projects/nix-config && cd ~/Projects/nix-config; return"
 
-# Modify the config if necessary, then rebuild the system:
-sudo nixos-rebuild switch --flake .#<host>
+# Modify the config if necessary, then switch the system and stow dotfiles:
+cd ~/Projects/nix-config
+./install.sh <host>
 ```
 
-After the initial rebuild, run `ns` from anywhere to rebuild and switch. The [`ns` script](./dotfiles/.local/bin/ns) uses the configured flake at `~/Projects/nix-config` with [nh](https://github.com/nix-community/nh) and sends a desktop notification when the switch succeeds or fails.
+`install.sh` runs [`nh`](https://github.com/nix-community/nh) through `nix run` for the initial switch, then stows `dotfiles/` into the home directory.
+
+After the initial rebuild, run `ns` from anywhere to rebuild and switch. The [`ns` script](./dotfiles/.local/bin/ns) uses the configured flake at `~/Projects/nix-config` with `nh` and sends a desktop notification when the switch succeeds or fails.
 
 ## Software
 
