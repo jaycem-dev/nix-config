@@ -1,0 +1,5 @@
+--target=~/.config
+--ignore=.stowrc
+--ignore=\.backup
+--ignore=\.luarc\.json
+--ignore=\.editorconfig

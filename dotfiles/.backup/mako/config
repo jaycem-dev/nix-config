@@ -1,0 +1,14 @@
+include=~/.config/mako/colors
+layer=overlay
+width=400
+padding=10
+border-size=2
+border-radius=0
+
+[category=osd]
+anchor=top-center
+width=200
+height=50
+padding=5
+default-timeout=1500
+history=0
