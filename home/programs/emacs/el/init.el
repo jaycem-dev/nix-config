@@ -7,6 +7,7 @@
       use-short-answers t)
 (setq display-line-numbers-type 'relative
       display-line-numbers-current-absolute t)
+(setq-default display-line-numbers-width 3)
 (global-auto-revert-mode 1) ; auto update files
 (electric-pair-mode 1)
 (global-visual-line-mode 1) ; soft wrap
