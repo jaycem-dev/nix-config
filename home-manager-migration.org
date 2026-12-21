@@ -51,37 +51,40 @@
 *** TODO Beets settings and plugins
 ** TODO home/programs/browser.nix
 *** TODO Brave Origin, extensions, and default browser associations
-** TODO home/programs/cli.nix
-*** TODO zoxide
-*** TODO bat
-*** TODO btop
-*** TODO fastfetch
-*** TODO fd
-*** TODO jq
-*** TODO parallel
-*** TODO ripgrep
-*** TODO yt-dlp
-*** TODO yazi
-*** TODO impala
-*** TODO wiremix
-*** TODO devenv
-*** TODO fzf
-*** TODO eza
-*** TODO bluetui
-*** TODO brightnessctl
-*** TODO ddcutil
-*** TODO exfatprogs
-*** TODO ffmpeg
-*** TODO fwupd
-*** TODO grim
-*** TODO imagemagick
-*** TODO libnotify
-*** TODO playerctl
-*** TODO slurp
-*** TODO tealdeer
-*** TODO trash-cli
-*** TODO unrar
-*** TODO wl-clipboard
+** DONE home/programs/cli.nix
+The tools from this module are installed as system packages by
+nixos/programs/cli.nix. The custom fzf and eza settings were removed.
+The existing NixOS nh and Zsh declarations were moved to the same file.
+*** DONE zoxide
+*** DONE bat
+*** DONE btop
+*** DONE fastfetch
+*** DONE fd
+*** DONE jq
+*** DONE parallel
+*** DONE ripgrep
+*** DONE yt-dlp
+*** DONE yazi
+*** DONE impala
+*** DONE wiremix
+*** DONE devenv
+*** DONE fzf
+*** DONE eza
+*** DONE bluetui
+*** DONE brightnessctl
+*** DONE ddcutil
+*** DONE exfatprogs
+*** DONE ffmpeg
+*** DONE fwupd
+*** DONE grim
+*** DONE imagemagick
+*** DONE libnotify
+*** DONE playerctl
+*** DONE slurp
+*** DONE tealdeer
+*** DONE trash-cli
+*** DONE unrar
+*** DONE wl-clipboard
 ** TODO home/programs/desktop-items.nix
 *** TODO Spotify desktop entry
 *** TODO Proton Mail desktop entry

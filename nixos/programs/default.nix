@@ -1,26 +1,18 @@
 {
   pkgs,
   lib,
-  user,
   ...
 }:
 {
-  imports = [ ./stylix.nix ];
+  imports = [
+    ./cli.nix
+    ./stylix.nix
+  ];
 
   programs = {
     gamemode.enable = true;
     virt-manager.enable = true;
     hyprland.enable = true;
-    zsh.enable = true;
-
-    nh = {
-      enable = true;
-      flake = "/home/${user}/Projects/nix-config";
-      clean = {
-        enable = true;
-        extraArgs = "--keep 2";
-      };
-    };
 
     steam = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {
       enable = true;

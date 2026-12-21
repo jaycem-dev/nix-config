@@ -79,10 +79,4 @@ in
       };
     };
   };
-
-  config.home-manager.sharedModules = [
-    {
-      stylix.targets.fzf.enable = false; # Environment variables only update on logout.
-    }
-  ];
 }

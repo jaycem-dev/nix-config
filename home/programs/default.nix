@@ -10,7 +10,6 @@
     ./sh.nix
     ./tmux.nix
     ./apps.nix
-    ./cli.nix
     ./ai.nix
     ./dev.nix
     ./quickshell
