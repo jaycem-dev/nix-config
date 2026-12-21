@@ -1,25 +1,40 @@
 #+title: Home Manager to NixOS migration
 
+* DONE Home Manager integration
+Removed the Home Manager flake input, NixOS module wiring, per-host home.nix
+files, and the home/ tree. Remaining user settings moved to NixOS modules
+and dotfiles.
+
 * DONE nixos/programs/stylix.nix and themes/
 Removed Stylix, its host overrides, and the old Nix theme collection.
 
-* TODO home/default.nix
-** TODO Replace shared Home Manager imports
-** TODO Fontconfig
-** TODO GTK 3 bookmarks
-** TODO User and home directory settings
+* DONE home/default.nix
+Removed after porting the shared settings below.
+** DONE Replace shared Home Manager imports
+No shared Home Manager module remains.
+** DONE Fontconfig
+NixOS enables fontconfig by default; nixos/programs/style.nix configures fonts.
+** DONE GTK 3 bookmarks
+Moved to dotfiles/.config/gtk-3.0/bookmarks, including Documents.
+** DONE User and home directory settings
+The user and home directory are configured by nixos/modules/users.nix;
+Home Manager-only options and the state version were retired.
 ** DONE Pointer cursor
 Bibata is installed by nixos/programs/style.nix. The Hyprland dotfiles
 set the cursor theme and size.
 ** DONE Session PATH and XDG local bin
 NixOS adds ~/.local/bin to PATH via nixos/modules/options.nix.
-** TODO XDG directory preferences and user directories
-** TODO XDG MIME defaults for imv and mpv
-** TODO Retire the Home Manager state version
+** DONE XDG directory preferences and user directories
+No custom overrides remain; xdg-user-dirs generates the defaults in
+~/.config/user-dirs.dirs. xdg-user-dirs is installed by nixos/programs/cli.nix.
+** DONE XDG MIME defaults for imv and mpv
+Removed; the additional default MIME associations were dropped.
+** DONE Retire the Home Manager state version
+Removed with home/default.nix.
 
-* TODO home/programs/
+* DONE home/programs/
 ** DONE home/programs/default.nix
-Removed; home/default.nix imports desktop-items.nix directly.
+Removed; home/default.nix no longer imports program modules.
 *** DONE Replace the program module imports
 ** DONE home/programs/ai.nix
 *** DONE Antigravity CLI
@@ -100,15 +115,17 @@ zshPluginSources for bare source names in dotfiles/.zshrc.
 *** DONE trash-cli
 *** DONE unrar
 *** DONE wl-clipboard
-** TODO home/programs/desktop-items.nix
-*** TODO Spotify desktop entry
-*** TODO Proton Mail desktop entry
-*** TODO Proton Drive desktop entry
-*** TODO YouTube desktop entry
-*** TODO Lazygit desktop entry
-*** TODO Bluetui desktop entry
-*** TODO Impala desktop entry
-*** TODO OpenCode desktop entry
+** DONE home/programs/desktop-items.nix
+Moved to nixos/programs/desktop-items.nix as makeDesktopItem packages in
+environment.systemPackages.
+*** DONE Spotify desktop entry
+*** DONE Proton Mail desktop entry
+*** DONE Proton Drive desktop entry
+*** DONE YouTube desktop entry
+*** DONE Lazygit desktop entry
+*** DONE Bluetui desktop entry
+*** DONE Impala desktop entry
+*** DONE OpenCode desktop entry
 ** DONE home/programs/dev.nix
 Development tools moved to nixos/programs/dev.nix. Git settings live in
 dotfiles/.config/git/config; Git LFS is deferred.
@@ -186,7 +203,9 @@ Moved to dotfiles/.config/hypr/utils.lua.
 *** TODO Deploy dotfiles/.config/hypr/ and dotfiles/.config/noctalia/
 *** DONE Install Noctalia through nixos/programs/default.nix
 *** TODO Restore D-Bus environment export and graphical session target lifecycle
-*** TODO Port the Asahi display overrides from hosts/asahi/home.nix
+*** DONE Remove Asahi display overrides and Hyprland host hooks
+Removed the ASAHI display workaround, xrdb package, and the host-specific
+Hyprland loader.
 *** DONE Use the Hyprland startup command for Udiskie
 *** TODO Review rounding and compositor background formerly configured by Nix
 ** DONE home/programs/hyprlock.nix

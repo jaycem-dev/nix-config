@@ -51,6 +51,7 @@ in
     unrar
     wiremix
     wl-clipboard
+    xdg-user-dirs
     yazi
     yt-dlp
     zoxide

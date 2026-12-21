@@ -5,11 +5,6 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   nixConfig = {
@@ -27,25 +22,11 @@
     {
       nixpkgs,
       aurora,
-      home-manager,
       ...
     }@inputs:
     let
       user = "jay";
       commonArgs = { inherit inputs user aurora; };
-
-      homeModules = home: [
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
-            extraSpecialArgs = commonArgs;
-            users.${user} = home;
-          };
-        }
-      ];
 
       systems = {
         linux-arm = "aarch64-linux";
@@ -57,12 +38,12 @@
         desktop = nixpkgs.lib.nixosSystem {
           system = systems.linux;
           specialArgs = commonArgs;
-          modules = [ ./hosts/desktop ] ++ homeModules ./hosts/desktop/home.nix;
+          modules = [ ./hosts/desktop ];
         };
         asahi = nixpkgs.lib.nixosSystem {
           system = systems.linux-arm;
           specialArgs = commonArgs;
-          modules = [ ./hosts/asahi ] ++ homeModules ./hosts/asahi/home.nix;
+          modules = [ ./hosts/asahi ];
         };
       };
     };

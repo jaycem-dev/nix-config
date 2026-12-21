@@ -1,6 +1,6 @@
 # Nix Config
 
-My NixOS setup with Home Manager integrated as a NixOS module. Each host's `home.nix` is applied with its system configuration.
+My NixOS setup. Each host in `hosts/` has its own system configuration.
 
 I use Colemak-DH-ISO keyboard layout by default, you can change this in [keyboard.nix](./nixos/services/default.nix) and [hyprland](./dotfiles/.config/hypr/hyprland.lua).
 
@@ -20,7 +20,7 @@ Choose a `<host>` from the [host configurations](./hosts):
 # Clone this repo using nix-shell:
 nix-shell -p git neovim --command "git clone https://github.com/jaycem-dev/nix-config ~/Projects/nix-config && cd ~/Projects/nix-config; return"
 
-# Modify the config if necessary, then rebuild the system and home together:
+# Modify the config if necessary, then rebuild the system:
 sudo nixos-rebuild switch --flake .#<host>
 ```
 

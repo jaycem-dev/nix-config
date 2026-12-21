@@ -27,8 +27,6 @@
       inherit user;
       group = config.users.users.${user}.group;
       dataDir = config.users.users.${user}.home;
-      # Reuse the state from the Home Manager service.
-      configDir = "${config.services.syncthing.dataDir}/.local/state/syncthing";
       guiAddress = "0.0.0.0:8384";
     };
 

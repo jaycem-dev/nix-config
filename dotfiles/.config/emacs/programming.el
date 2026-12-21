@@ -62,7 +62,7 @@
 (use-package eglot
   :commands (eglot-code-actions eglot-find-implementation
 				eglot-code-action-organize-imports eglot-rename eglot-find-typeDefinition)
-  ;; These servers are installed by home/programs/dev.nix.
+  ;; These servers are installed by nixos/programs/dev.nix.
   :hook ((nix-ts-mode lua-mode lua-ts-mode bash-ts-mode
                       html-mode html-ts-mode mhtml-mode mhtml-ts-mode
                       css-mode css-ts-mode js-json-mode json-ts-mode) . eglot-ensure)
