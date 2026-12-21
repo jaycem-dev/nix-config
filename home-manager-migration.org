@@ -150,10 +150,12 @@ live in nixos/programs/gaming.nix. Asahi retains its host-specific Steam setup.
 *** DONE pcsx2 (x86_64 only)
 *** DONE shadps4 (x86_64 only)
 *** DONE heroic (x86_64 only)
-** TODO home/programs/herdr/
-*** TODO home/programs/herdr/default.nix
-Herdr core and desktop, user service, and live key config link.
-*** TODO home/programs/herdr/keys.json
+** DONE home/programs/herdr/
+*** DONE home/programs/herdr/default.nix
+Herdr Core and Desktop are system packages. Settings moved to
+dotfiles/herdr-app/settings.json. The user service was removed.
+*** DONE home/programs/herdr/keys.json
+Moved to dotfiles/herdr-app/keys.json.
 *** DONE home/programs/herdr/theme.nix
 Removed the generated Stylix theme.
 ** DONE home/programs/hyprland/
@@ -173,7 +175,7 @@ Moved to dotfiles/hypr/utils.lua.
 *** DONE Install Noctalia through nixos/programs/default.nix
 *** TODO Restore D-Bus environment export and graphical session target lifecycle
 *** TODO Port the Asahi display overrides from hosts/asahi/home.nix
-*** TODO Choose a single Udiskie startup path
+*** DONE Use the Hyprland startup command for Udiskie
 *** TODO Review rounding and compositor background formerly configured by Nix
 ** DONE home/programs/hyprlock.nix
 Retired Hyprlock and removed its NixOS PAM entry. The configuration is
@@ -219,12 +221,15 @@ Removed the Quickshell volume OSD script.
 * TODO home/services/
 ** TODO home/services/default.nix
 *** TODO Replace the service module imports
-*** TODO udiskie
-*** TODO playerctld
+*** DONE udiskie
+Installed by nixos/programs/apps.nix and started from the Hyprland dotfiles.
+*** DONE playerctld
+Enabled by nixos/services/default.nix.
 *** TODO KDE Connect
 *** TODO hyprpolkitagent
 *** TODO hyprsunset
-*** TODO Syncthing
+*** DONE Syncthing
+Enabled by nixos/services/default.nix with the existing user state and GUI address.
 ** DONE home/services/hypridle.nix
 Retired in favor of Noctalia's idle handling. The old configuration is
 saved in dotfiles/.backup/hypr/hypridle.conf.

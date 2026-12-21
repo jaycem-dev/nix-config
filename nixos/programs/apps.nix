@@ -21,6 +21,8 @@
     file-roller # archive manager used by thunar-archive-plugin
     foot
     freetube
+    herdr-core
+    herdr-desktop
     hyprshutdown
     imv
     jellyfin-desktop
@@ -39,6 +41,7 @@
     seahorse
     signal-desktop
     transmission_4-gtk
+    udiskie
     vectorcraft
     zapfast
     zed-editor

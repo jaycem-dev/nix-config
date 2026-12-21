@@ -1,4 +1,4 @@
 # Herdr generated mod type files
-home/programs/herdr/mods/*/gpui-kit.d.ts
-home/programs/herdr/mods/*/herdr.d.ts
-home/programs/herdr/mods/*/jsconfig.json
+dotfiles/herdr-app/mods/*/gpui-kit.d.ts
+dotfiles/herdr-app/mods/*/herdr.d.ts
+dotfiles/herdr-app/mods/*/jsconfig.json

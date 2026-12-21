@@ -8,6 +8,5 @@
     ./sh.nix
     ./tmux.nix
     ./ai.nix
-    ./herdr
   ];
 }
