@@ -9,7 +9,6 @@
     ./gaming.nix
     ./sh.nix
     ./tmux.nix
-    ./apps.nix
     ./ai.nix
     ./dev.nix
     ./quickshell

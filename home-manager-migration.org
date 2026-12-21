@@ -18,35 +18,36 @@
 *** TODO Antigravity CLI
 *** TODO Codex
 *** TODO OpenCode
-** TODO home/programs/apps.nix
-*** TODO anki
-*** TODO freetube
-*** TODO mpv
-*** TODO zed-editor
-*** TODO imv
-*** TODO foot
-*** TODO zapfast
-*** TODO ente-desktop
-*** TODO photocraft
-*** TODO vectorcraft
-*** TODO proton-vpn
-*** TODO jellyfin-desktop
-*** TODO localsend
-*** TODO lollypop
-*** TODO moonlight-qt
-*** TODO nicotine-plus
-*** TODO file-roller
-*** TODO pavucontrol
-*** TODO seahorse
-*** TODO signal-desktop
-*** TODO transmission_4-gtk
-*** TODO qalculate-gtk
-*** TODO anomaly-hex
-*** TODO Thunar and its archive and volume-management plugins
-*** TODO font-awesome
-*** TODO jetbrains-mono
-*** TODO geist-font
-*** TODO nerd-fonts.symbols-only
+** DONE home/programs/apps.nix
+Applications moved to nixos/programs/apps.nix and fonts to nixos/programs/style.nix.
+*** DONE anki
+*** DONE freetube
+*** DONE mpv
+*** DONE zed-editor
+*** DONE imv
+*** DONE foot
+*** DONE zapfast
+*** DONE ente-desktop
+*** DONE photocraft
+*** DONE vectorcraft
+*** DONE proton-vpn
+*** DONE jellyfin-desktop
+*** DONE localsend
+*** DONE lollypop
+*** DONE moonlight-qt
+*** DONE nicotine-plus
+*** DONE file-roller
+*** DONE pavucontrol
+*** DONE seahorse
+*** DONE signal-desktop
+*** DONE transmission_4-gtk
+*** DONE qalculate-gtk
+*** DONE anomaly-hex
+*** DONE Thunar and its archive and volume-management plugins
+*** DONE font-awesome
+*** DONE jetbrains-mono
+*** DONE geist-font
+*** DONE nerd-fonts.symbols-only
 ** TODO home/programs/beets.nix
 *** TODO Beets settings and plugins
 ** TODO home/programs/browser.nix
