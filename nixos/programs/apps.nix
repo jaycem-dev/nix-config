@@ -4,6 +4,17 @@
     virt-manager.enable = true;
     hyprland.enable = true;
 
+    brave = {
+      package = pkgs.brave-origin;
+      enable = true;
+      extensions = [
+        "ghmbeldphafepmbegfdlkpapadhbakde" # protonpass
+        "eimadpbcbfnmbkopoojfekhnkhdbieeh" # dark reader
+        "hfjbmagddngcpeloejdejnfgbamkjaeg" # vimium
+        "mnjggcdmjocbbbhaepdhchncahnbgone" # sponsorblock
+      ];
+    };
+
     thunar = {
       enable = true;
       plugins = with pkgs; [

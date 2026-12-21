@@ -54,8 +54,9 @@ Applications moved to nixos/programs/apps.nix and fonts to nixos/programs/style.
 ** DONE home/programs/beets.nix
 Beets is installed by nixos/programs/cli.nix. The settings and plugins
 live in dotfiles/beets/config.yaml.
-** TODO home/programs/browser.nix
-*** TODO Brave Origin, extensions, and default browser associations
+** DONE home/programs/browser.nix
+Brave Origin and its extensions moved to nixos/programs/apps.nix.
+Default browser MIME associations were dropped.
 ** DONE home/programs/cli.nix
 The tools from this module are installed as system packages by
 nixos/programs/cli.nix, with devenv in nixos/programs/dev.nix.
