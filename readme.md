@@ -2,7 +2,7 @@
 
 My NixOS setup with Home Manager integrated as a NixOS module. Each host's `home.nix` is applied with its system configuration.
 
-I use Colemak-DH-ISO keyboard layout by default, you can change this in [keyboard.nix](./nixos/services/default.nix) and [hyprland](./dotfiles/hypr/hyprland.lua).
+I use Colemak-DH-ISO keyboard layout by default, you can change this in [keyboard.nix](./nixos/services/default.nix) and [hyprland](./dotfiles/.config/hypr/hyprland.lua).
 
 > [!IMPORTANT]
 > New NixOS installs usually require copying `/etc/nixos/hardware-configuration.nix` to the host directory or you won't be able to boot.

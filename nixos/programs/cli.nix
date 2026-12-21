@@ -1,4 +1,11 @@
 { pkgs, user, ... }:
+let
+  zshPluginSources = pkgs.runCommandLocal "zsh-plugin-sources" { } ''
+    mkdir -p $out/bin
+    ln -s ${pkgs.zsh-autosuggestions}/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh $out/bin/zsh-autosuggestions
+    ln -s ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh $out/bin/zsh-syntax-highlighting
+  '';
+in
 {
   programs = {
     zsh.enable = true;
@@ -19,6 +26,7 @@
     bluetui
     brightnessctl
     btop
+    carapace
     ddcutil
     eza
     exfatprogs
@@ -36,6 +44,7 @@
     playerctl
     ripgrep
     slurp
+    starship
     tealdeer
     tmux
     trash-cli
@@ -45,5 +54,8 @@
     yazi
     yt-dlp
     zoxide
+    zsh-autosuggestions
+    zsh-syntax-highlighting
+    zshPluginSources
   ];
 }

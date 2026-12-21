@@ -13,11 +13,7 @@ git clone https://github.com/jaycem-dev/dotfiles.git ~/Projects/dotfiles && cd ~
 - Symlink with stow:
 
 ```bash
-# All packages
 stow .
-
-# Specific package
-stow nvim
 ```
 
 ## Requirements

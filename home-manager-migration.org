@@ -24,9 +24,9 @@ NixOS adds ~/.local/bin to PATH via nixos/modules/options.nix.
 *** DONE Antigravity CLI
 Installed by nixos/programs/dev.nix. Its settings were left outside the dotfiles.
 *** DONE Codex
-Installed by nixos/programs/dev.nix. Settings live in dotfiles/codex/config.toml.
+Installed by nixos/programs/dev.nix. Settings live in dotfiles/.config/codex/config.toml.
 *** DONE OpenCode
-Installed by nixos/programs/dev.nix. Settings live in dotfiles/opencode/.
+Installed by nixos/programs/dev.nix. Settings live in dotfiles/.config/opencode/.
 ** DONE home/programs/apps.nix
 Applications moved to nixos/programs/apps.nix and fonts to nixos/programs/style.nix.
 *** DONE anki
@@ -59,7 +59,7 @@ Applications moved to nixos/programs/apps.nix and fonts to nixos/programs/style.
 *** DONE nerd-fonts.symbols-only
 ** DONE home/programs/beets.nix
 Beets is installed by nixos/programs/cli.nix. The settings and plugins
-live in dotfiles/beets/config.yaml.
+live in dotfiles/.config/beets/config.yaml.
 ** DONE home/programs/browser.nix
 Brave Origin and its extensions moved to nixos/programs/apps.nix.
 Default browser MIME associations were dropped.
@@ -68,6 +68,8 @@ The tools from this module are installed as system packages by
 nixos/programs/cli.nix, with devenv in nixos/programs/dev.nix.
 The custom fzf and eza settings were removed.
 The existing NixOS nh and Zsh declarations were moved to the same file.
+zsh-autosuggestions and zsh-syntax-highlighting are exposed through
+zshPluginSources for bare source names in dotfiles/.zshrc.
 *** DONE zoxide
 *** DONE bat
 *** DONE btop
@@ -108,7 +110,7 @@ The existing NixOS nh and Zsh declarations were moved to the same file.
 *** TODO OpenCode desktop entry
 ** DONE home/programs/dev.nix
 Development tools moved to nixos/programs/dev.nix. Git settings live in
-dotfiles/git/config; Git LFS is deferred.
+dotfiles/.config/git/config; Git LFS is deferred.
 *** DONE Lazygit
 *** DONE GitHub CLI (gh)
 *** DONE npm (via Node.js)
@@ -128,7 +130,7 @@ dotfiles/git/config; Git LFS is deferred.
 ** DONE home/programs/emacs/
 *** DONE home/programs/emacs/default.nix
 Emacs PGTK and its plugins are installed by nixos/programs/emacs.nix.
-Hyprland starts the daemon, and the Elisp configuration lives in dotfiles/emacs/.
+Hyprland starts the daemon, and the Elisp configuration lives in dotfiles/.config/emacs/.
 *** DONE home/programs/emacs/theme.nix
 Removed the generated Stylix theme.
 *** DONE home/programs/emacs/el/agents.el
@@ -162,9 +164,9 @@ live in nixos/programs/gaming.nix. Asahi retains its host-specific Steam setup.
 ** DONE home/programs/herdr/
 *** DONE home/programs/herdr/default.nix
 Herdr Core and Desktop are system packages. Settings moved to
-dotfiles/herdr-app/settings.json. The user service was removed.
+dotfiles/.config/herdr-app/settings.json. The user service was removed.
 *** DONE home/programs/herdr/keys.json
-Moved to dotfiles/herdr-app/keys.json.
+Moved to dotfiles/.config/herdr-app/keys.json.
 *** DONE home/programs/herdr/theme.nix
 Removed the generated Stylix theme.
 ** DONE home/programs/hyprland/
@@ -172,15 +174,15 @@ Removed the generated Stylix theme.
 Removed the Home Manager module and Lua config link. Hyprland and
 hyprshutdown are installed by nixos/programs/default.nix.
 *** DONE home/programs/hyprland/lua/keybinds.lua
-Moved to dotfiles/hypr/keybinds.lua.
+Moved to dotfiles/.config/hypr/keybinds.lua.
 *** DONE home/programs/hyprland/lua/main.lua
-Moved to dotfiles/hypr/hyprland.lua.
+Moved to dotfiles/.config/hypr/hyprland.lua.
 *** DONE home/programs/hyprland/lua/rules.lua
-Moved to dotfiles/hypr/rules.lua.
+Moved to dotfiles/.config/hypr/rules.lua.
 *** DONE home/programs/hyprland/lua/utils.lua
-Moved to dotfiles/hypr/utils.lua.
+Moved to dotfiles/.config/hypr/utils.lua.
 ** TODO Hyprland session setup outside Home Manager
-*** TODO Deploy dotfiles/hypr/ and dotfiles/noctalia/
+*** TODO Deploy dotfiles/.config/hypr/ and dotfiles/.config/noctalia/
 *** DONE Install Noctalia through nixos/programs/default.nix
 *** TODO Restore D-Bus environment export and graphical session target lifecycle
 *** TODO Port the Asahi display overrides from hosts/asahi/home.nix
@@ -192,33 +194,43 @@ saved in dotfiles/.backup/hypr/hyprlock.conf with a solid background.
 ** DONE home/programs/kitty/
 *** DONE home/programs/kitty/default.nix
 Kitty is installed by nixos/programs/default.nix. Its configuration lives
-in dotfiles/kitty/ and uses the Noctalia theme.
+in dotfiles/.config/kitty/ and uses the Noctalia theme.
 ** DONE home/programs/neovim/
 *** DONE home/programs/neovim/default.nix
 Neovim and its plugins are installed by nixos/programs/neovim.nix.
 Neovim loads its configuration from the dotfiles.
 *** DONE home/programs/neovim/lua/keymaps.lua
-Moved to dotfiles/nvim/lua/keymaps.lua.
+Moved to dotfiles/.config/nvim/lua/keymaps.lua.
 *** DONE home/programs/neovim/lua/languages.lua
-Moved to dotfiles/nvim/lua/languages.lua.
+Moved to dotfiles/.config/nvim/lua/languages.lua.
 *** DONE home/programs/neovim/lua/main.lua
-Moved to dotfiles/nvim/init.lua, along with the options set by the Nix init.
+Moved to dotfiles/.config/nvim/init.lua, along with the options set by the Nix init.
 *** DONE home/programs/neovim/lua/picker.lua
-Moved to dotfiles/nvim/lua/picker.lua.
+Moved to dotfiles/.config/nvim/lua/picker.lua.
 *** DONE home/programs/neovim/lua/statusline.lua
-Moved to dotfiles/nvim/lua/statusline.lua.
+Moved to dotfiles/.config/nvim/lua/statusline.lua.
 ** DONE home/programs/quickshell/
 Removed the Quickshell service, configuration, theme, and reload hook.
 Noctalia provides the desktop shell.
 ** TODO home/programs/sh.nix
 *** TODO Shell aliases and session variables
+Aliases moved to dotfiles/.zshrc. TERMINAL and CARAPACE_MATCH moved there;
+PAGER was removed. EDITOR is omitted pending the Emacs/Emacsclient decision.
 *** TODO Bash
-*** TODO Carapace
-*** TODO Starship
-*** TODO Zsh
+Home Manager still enables Bash for loading the compositor environment.
+*** DONE Carapace
+CARAPACE_MATCH and initialization live in dotfiles/.zshrc, and carapace is
+installed by nixos/programs/cli.nix.
+*** DONE Starship
+dotfiles/.config/starship.toml and initialization are ready, and starship is
+installed by nixos/programs/cli.nix.
+*** DONE Zsh
+Configuration moved to dotfiles/.zshrc. zsh-autosuggestions and
+zsh-syntax-highlighting are exposed by nixos/programs/cli.nix. History
+search uses zsh built-in widgets.
 ** DONE home/programs/tmux.nix
 tmux is installed by nixos/programs/cli.nix. Its configuration lives in
-dotfiles/tmux/tmux.conf.
+dotfiles/.config/tmux/tmux.conf.
 
 * TODO home/scripts/
 ** TODO home/scripts/default.nix

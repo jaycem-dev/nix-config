@@ -16,7 +16,7 @@ Use `nix-shell -p <package>` to get a tool temporarily without adding it to the 
 
 ## Coding Style & Naming Conventions
 
-Follow `.editorconfig`: use spaces and four-space indentation. Format Nix files with `nixfmt` and Lua files with `stylua` (also configured in `dotfiles/nvim/lua/languages.lua`). Use descriptive lower-case filenames (typically `kebab-case.nix`) and group related options into the existing modules. Keep consecutive one-line options together, for example `test.enable = true;` and `test2.enable = true;`. Add a blank line before a multi-line option set such as `test = { ... };`. Shell scripts should remain readable and executable where invoked directly. Avoid unrelated formatting or configuration changes.
+Follow `.editorconfig`: use spaces and four-space indentation. Format Nix files with `nixfmt` and Lua files with `stylua` (also configured in `dotfiles/.config/nvim/lua/languages.lua`). Use descriptive lower-case filenames (typically `kebab-case.nix`) and group related options into the existing modules. Keep consecutive one-line options together, for example `test.enable = true;` and `test2.enable = true;`. Add a blank line before a multi-line option set such as `test = { ... };`. Shell scripts should remain readable and executable where invoked directly. Avoid unrelated formatting or configuration changes.
 
 ## Testing Guidelines
 
