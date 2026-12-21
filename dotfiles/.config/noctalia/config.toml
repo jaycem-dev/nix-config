@@ -10,19 +10,19 @@ end = [
     "volume",
     "brightness",
     "battery",
-    "notifications"
+    "notifications",
 ]
 margin_ends = 0
 padding = 10
 radius = 0
 start = ["session", "workspaces", "space", "taskbar"]
-thickness = 30
+thickness = 25
 
 [[bar.default.capsule_group]]
 accordion = false
 accordion_direction = "end"
 enabled = true
-fill = "surface_variant"
+fill = "surface_container"
 id = "g1"
 members = ["privacy", "tray", "caffeine", "power_profile"]
 opacity = 1.0
@@ -63,7 +63,7 @@ settings_show_advanced = true
 builtin = "Rosé Pine"
 
 [theme.templates]
-builtin_ids = ["gtk3", "gtk4", "hyprland", "kitty", "niri", "qt"]
+builtin_ids = ["gtk3", "gtk4", "hyprland", "emacs", "kitty", "qt"]
 community_ids = ["neovim"]
 
 [widget.clock]

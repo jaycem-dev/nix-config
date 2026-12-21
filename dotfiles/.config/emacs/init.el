@@ -44,6 +44,10 @@
   :config
   (recentf-mode 1))
 
+;;;; Theme
+(add-to-list 'custom-theme-load-path (expand-file-name "themes" user-emacs-directory))
+(load-theme 'noctalia t)
+
 ;;;; Display and mode line
 (use-package colorful-mode
   :config
