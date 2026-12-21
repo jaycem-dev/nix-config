@@ -136,18 +136,20 @@ Removed the generated Stylix theme.
 *** TODO DuckStation
 *** TODO Ladybird
 *** TODO Metrolist
-** TODO home/programs/gaming.nix
-*** TODO mangohud
-*** TODO gamescope
-*** TODO lsfg-vk
-*** TODO lsfg-vk-ui
-*** TODO ryubing
-*** TODO dolphin-emu
-*** TODO gopher64
-*** TODO rpcs3
-*** TODO pcsx2 (x86_64 only)
-*** TODO shadps4 (x86_64 only)
-*** TODO heroic (x86_64 only)
+** DONE home/programs/gaming.nix
+Gaming packages and the existing shared Steam and GameMode settings now
+live in nixos/programs/gaming.nix. Asahi retains its host-specific Steam setup.
+*** DONE mangohud
+*** DONE gamescope
+*** DONE lsfg-vk
+*** DONE lsfg-vk-ui
+*** DONE ryubing
+*** DONE dolphin-emu
+*** DONE gopher64
+*** DONE rpcs3
+*** DONE pcsx2 (x86_64 only)
+*** DONE shadps4 (x86_64 only)
+*** DONE heroic (x86_64 only)
 ** TODO home/programs/herdr/
 *** TODO home/programs/herdr/default.nix
 Herdr core and desktop, user service, and live key config link.
