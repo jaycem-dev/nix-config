@@ -8,8 +8,11 @@ Removed Stylix, its host overrides, and the old Nix theme collection.
 ** TODO Fontconfig
 ** TODO GTK 3 bookmarks
 ** TODO User and home directory settings
-** TODO Pointer cursor
-** TODO Session PATH and XDG local bin
+** DONE Pointer cursor
+Bibata is installed by nixos/programs/style.nix. The Hyprland dotfiles
+set the cursor theme and size.
+** DONE Session PATH and XDG local bin
+NixOS adds ~/.local/bin to PATH via nixos/modules/options.nix.
 ** TODO XDG directory preferences and user directories
 ** TODO XDG MIME defaults for imv and mpv
 ** TODO Retire the Home Manager state version
