@@ -1,6 +1,9 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.bibata-cursors ];
+  environment.systemPackages = with pkgs; [
+    adw-gtk3
+    bibata-cursors
+  ];
 
   fonts = {
     enableDefaultPackages = true;
