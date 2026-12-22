@@ -1,0 +1,81 @@
+[bar.default]
+position = "bottom"
+capsule_radius = 0
+center = ["launcher", "power_profile", "clock", "caffeine", "notifications"]
+concave_edge_corners = false
+end = ["group:g1", "network", "bluetooth", "volume", "brightness", "battery"]
+margin_ends = 0
+padding = 5
+radius = 0
+shadow = false
+start = ["workspaces"]
+thickness = 25
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g1"
+members = ["tray", "privacy"]
+opacity = 1.0
+padding = 6.0
+
+[brightness]
+enable_ddcutil = true
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 240.0
+
+[idle.behavior.lock-and-suspend]
+action = "lock_and_suspend"
+enabled = true
+timeout = 300.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 180.0
+
+[location]
+auto_locate = true
+
+[shell]
+clipboard_enabled = false
+corner_radius_scale = 0.0
+font_family = "Geist"
+polkit_agent = true
+settings_show_advanced = true
+
+[theme]
+community_palette = "Vesper"
+mode = "dark"
+source = "community"
+
+[theme.templates]
+builtin_ids = ["gtk3", "gtk4", "hyprland", "emacs", "kitty", "qt"]
+community_ids = ["neovim"]
+
+[widget.clock]
+format = "{:%A %H:%M}"
+
+[widget.network]
+show_label = false
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.weather]
+show_condition = false
+
+[widget.workspaces]
+occupied_color = "surface"
+
+[widget.tray]
+drawer = true

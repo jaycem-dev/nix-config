@@ -1,0 +1,12 @@
+[mgr]
+show_hidden = true
+
+[opener]
+extract_rar = [
+	{ run = "unrar x -y %s", desc = "Extract with unrar" },
+]
+
+[open]
+prepend_rules = [
+	{ url = "*.rar", use = [ "extract_rar", "reveal" ] },
+]

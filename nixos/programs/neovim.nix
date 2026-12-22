@@ -1,0 +1,46 @@
+{ pkgs, ... }:
+let
+  # not in nixpkgs (no PR yet), so build from the repo
+  org-nvim = pkgs.vimUtils.buildVimPlugin {
+    name = "org.nvim";
+    # full discovery trips over org.nvim's lazy module loader; the entry point is the real check
+    nvimRequireCheck = "org";
+    src = pkgs.fetchFromGitHub {
+      owner = "xheisenbugx";
+      repo = "org.nvim";
+      rev = "v3.9.1";
+      hash = "sha256-dkc+sCOuJoXOQgCx8lzviqYG071OKAjRsWe5cBRF8pg=";
+    };
+  };
+in
+{
+  environment.systemPackages = [
+    (pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+      wrapRc = false;
+      # TODO: Move plugin installation to Neovim's built-in plugin manager (vim.pack).
+      plugins = with pkgs.vimPlugins; [
+        base16-nvim
+        blink-cmp
+        conform-nvim
+        copilot-vim
+        codediff-nvim
+        flash-nvim
+        friendly-snippets
+        fzf-lua
+        mini-ai
+        mini-diff
+        mini-icons
+        mini-pairs
+        mini-surround
+        neogit
+        nvim-colorizer-lua
+        nvim-lspconfig
+        nvim-treesitter.withAllGrammars
+        oil-nvim
+        org-nvim
+        render-markdown-nvim
+        which-key-nvim
+      ];
+    })
+  ];
+}

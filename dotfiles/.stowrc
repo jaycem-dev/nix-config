@@ -1,0 +1,4 @@
+--target=~
+--ignore=.stowrc
+--ignore=\.luarc\.json
+--ignore=\.editorconfig

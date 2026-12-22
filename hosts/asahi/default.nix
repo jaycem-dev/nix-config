@@ -67,12 +67,6 @@ in
     cores = 2;
   };
 
-  customSettings.theme = {
-    name = "vesper";
-    # opacity = 0.95;
-    # borderRadius = 10;
-  };
-
   environment.systemPackages = [ auroraPkgs.fex ];
 
   # Flutter's ARM64 engine looks here instead of using Fontconfig:

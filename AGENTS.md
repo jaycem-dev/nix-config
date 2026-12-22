@@ -2,21 +2,21 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Nix flake for NixOS with Home Manager integrated as a NixOS module. `flake.nix` defines host names and their system architectures. Under `hosts/<host>/`, `default.nix` configures the NixOS system and `home.nix` configures Home Manager; hardware-specific settings also live in the host directory. Shared system modules, services, and programs are under `nixos/`; user settings, programs, services, and scripts are under `home/`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees. Shell utilities belong in `home/scripts/` and are exposed through its Nix module.
+This repository is a Nix flake for NixOS. `flake.nix` defines host names and their system architectures. Under `hosts/<host>/`, `default.nix` configures the NixOS system; hardware-specific settings also live in the host directory. Shared system modules, services, and programs are under `nixos/`; portable user configuration lives under `dotfiles/`, with XDG configs under `dotfiles/.config/`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees. Shell utilities belong in `dotfiles/.local/bin/`, which stow exposes at `~/.local/bin`.
 
 ## Build, Test, and Development Commands
 
 - `nix flake check` evaluates the flake outputs and catches many evaluation errors.
-- `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` evaluates a host's system derivation, including its Home Manager configuration.
-- `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` builds a host's system and Home Manager configuration without activating them.
+- `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` evaluates a host's system derivation.
+- `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` builds a host's system configuration without activating it.
 
-Validate Home Manager changes by evaluating or building the affected NixOS host's top-level output with the commands above.
+Validate NixOS changes by evaluating or building the affected host's top-level output with the commands above.
 
 Use `nix-shell -p <package>` to get a tool temporarily without adding it to the configuration; for example, `nix-shell -p stylua`.
 
 ## Coding Style & Naming Conventions
 
-Follow `.editorconfig`: use spaces and four-space indentation. Format Nix files with `nixfmt` and Lua files with `stylua` (also configured in `home/programs/neovim/lua/languages.lua`). Use descriptive lower-case filenames (typically `kebab-case.nix`) and group related options into the existing modules. Keep consecutive one-line options together, for example `test.enable = true;` and `test2.enable = true;`. Add a blank line before a multi-line option set such as `test = { ... };`. Shell scripts should remain readable and executable where invoked directly. Avoid unrelated formatting or configuration changes.
+Follow `.editorconfig`: use spaces and four-space indentation. Format Nix files with `nixfmt` and Lua files with `stylua` (also configured in `dotfiles/.config/nvim/lua/languages.lua`). Use descriptive lower-case filenames (typically `kebab-case.nix`) and group related options into the existing modules. Keep consecutive one-line options together, for example `test.enable = true;` and `test2.enable = true;`. Add a blank line before a multi-line option set such as `test = { ... };`. Shell scripts should remain readable and executable where invoked directly. Avoid unrelated formatting or configuration changes.
 
 ## Testing Guidelines
 

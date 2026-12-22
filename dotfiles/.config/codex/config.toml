@@ -1,0 +1,12 @@
+default_permissions = "mine"
+
+[analytics]
+enabled = false
+
+[permissions.mine]
+extends = ":workspace"
+
+[permissions.mine.filesystem]
+"/home/jay/.config" = "read"
+"/nix/store" = "read"
+"/tmp" = "read"
