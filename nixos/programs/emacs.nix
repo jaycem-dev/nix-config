@@ -2,7 +2,7 @@
 {
   environment.systemPackages = [
     # TODO: Move plugin installation to Emacs's built-in package manager.
-    ((pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [
+    (pkgs.emacs-pgtk.pkgs.withPackages (epkgs: [
       epkgs.agent-shell
       epkgs.agent-shell-attention
       epkgs.apheleia
