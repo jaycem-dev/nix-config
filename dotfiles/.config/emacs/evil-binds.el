@@ -31,6 +31,7 @@
   :after evil
   :custom
   (evil-collection-key-blacklist '("SPC"))
+  (evil-collection-evil-ghostel-escape 'auto)
   :config
   (evil-collection-init))
 
@@ -269,17 +270,13 @@
     (evil-define-key '(normal visual) 'global (kbd "<leader>") leader-map)))
 
 (with-eval-after-load 'dired
-  (evil-define-key '(normal visual) dired-mode-map
-    (kbd "m") #'dired-mark
-    (kbd "M") #'dired-unmark-all-marks)
-
   (evil-define-key 'normal dired-mode-map
     (kbd "RET") #'dired-find-alternate-file
     (kbd "<return>") #'dired-find-alternate-file
-    (kbd "S-RET") #'dired-do-open
-    (kbd "<S-return>") #'dired-do-open
+    (kbd "C-RET") #'dired-do-open
+    (kbd "<C-return>") #'dired-do-open
     (kbd "<left>") #'dired-up-directory
-    (kbd "<right>") #'dired-find-file
+    (kbd "<right>") #'dired-find-alternate-file
     (kbd "a") #'dired-create-empty-file
     (kbd "A") #'dired-create-directory
     (kbd "y") #'dired-do-copy
