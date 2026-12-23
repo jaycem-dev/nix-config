@@ -14,71 +14,37 @@
     (save-excursion
       (org-sort-list nil ?x))))
 
-(defun +org-refile-completed (change)
-  "Move newly done tasks under the current file's top-level Completed heading."
-  (when (and buffer-file-name
-             (eq (plist-get change :type) 'todo-state-change)
-             (member (plist-get change :to) org-done-keywords)
-             (org-entry-is-done-p))
-    (org-with-wide-buffer
-     (org-back-to-heading t)
-     (unless (equal (car (org-get-outline-path t)) "Completed")
-       (let ((mark-active nil)
-             (org-reverse-note-order nil)
-             (target
-              (save-excursion
-                (goto-char (point-min))
-                (if (re-search-forward "^\\* Completed[ \t]*$" nil 'move)
-                    (match-beginning 0)
-                  (unless (bolp) (newline))
-                  (unless (org-previous-line-empty-p) (newline))
-                  (prog1 (point)
-                    (insert "* Completed\n"))))))
-         (org-refile nil nil (list "Completed" buffer-file-name nil target)))))))
-
-(defun +org-notes-directory ()
-  "Return the directory for standalone notes."
-  (expand-file-name "notes/" org-directory))
-
 (defun +org-find-note ()
-  "Open or create a file in the Org notes directory."
+  "Open or create a file in the Org directory."
   (interactive)
-  (let ((default-directory (+org-notes-directory)))
+  (let ((default-directory org-directory))
     (call-interactively #'find-file)))
 
 (defun +org-browse-notes ()
-  "Browse the Org notes directory in Dired."
+  "Browse the Org directory in Dired."
   (interactive)
-  (dired (+org-notes-directory)))
+  (dired org-directory))
 
-(defun +org-search-notes ()
-  "Search recursively for a regexp in the Org notes directory."
-  (interactive)
-  (require 'grep)
-  (let ((default-directory (+org-notes-directory)))
-    (rgrep (grep-read-regexp) "*" default-directory)))
-
-(defun +org-jump-to-heading ()
-  "Jump to an Org heading up to level three in agenda files or notes."
-  (interactive)
-  (require 'org-refile)
-  (let* ((files (delete-dups
-                 (append (org-agenda-files)
-                         (directory-files-recursively (+org-notes-directory) "\\.org\\'"))))
-         (org-refile-targets (list (cons files '(:maxlevel . 3))))
-         (org-refile-use-outline-path 'file)
-         (org-outline-path-complete-in-steps nil)
-         (org-refile-history nil)
-         (org-refile-target-table nil))
-    (unless files
-      (user-error "No Org files found"))
-    (pcase-let ((`(,_ ,file ,_ ,position)
-                 (org-refile-get-location "Jump to Org heading")))
-      (find-file file)
-      (when position
-        (widen)
-        (goto-char position)
-        (org-fold-show-context)))))
+(defun +org-capture-payment-plan ()
+  "Build a capture template for a fixed number of monthly payments."
+  (let ((count (read-number "Number of payments: ")))
+    (unless (and (integerp count) (> count 0))
+      (user-error "Enter a positive whole number of payments"))
+    (let* ((first (decode-time (org-read-date nil t nil "First due date")))
+           (first-day (decoded-time-day first))
+           (month (decoded-time-month first))
+           (year (decoded-time-year first))
+           (payments
+            (cl-loop for number from 1 to count
+                     for due-month = (decode-time (encode-time 0 0 12 1 (+ month (1- number)) year))
+                     for due-year = (decoded-time-year due-month)
+                     for due-month-number = (decoded-time-month due-month)
+                     for day = (min first-day (calendar-last-day-of-month due-month-number due-year))
+                     for date = (encode-time 0 0 12 day due-month-number due-year)
+                     collect (format "** TODO %%\\1 (%d/%d) - %%\\2\nDEADLINE: %s"
+                                     number count (format-time-string "<%Y-%m-%d %a>" date)))))
+      (concat "* %^{Title}\n:PROPERTIES:\n:AMOUNT_PER_PAYMENT: %^{Amount per payment}\n:END:\n%?\n\n"
+              (string-join payments "\n\n")))))
 
 (defun +org-set-buffer-faces ()
   "Use proportional prose, fixed-width code, and bold headings."
@@ -101,28 +67,56 @@
   (setq org-insert-heading-respect-content t)
   :init
   (setq org-directory "~/Documents/org/"
-        org-default-notes-file (expand-file-name "inbox.org" org-directory)
-        org-agenda-files (list org-directory))
-  (make-directory (+org-notes-directory) t)
-  (add-hook 'org-checkbox-statistics-hook #'+org-sort-checkbox-list)
-  (add-hook 'org-trigger-hook #'+org-refile-completed))
+        org-default-notes-file (expand-file-name "tasks.org" org-directory)
+        org-agenda-files
+        (mapcar (lambda (file) (expand-file-name file org-directory))
+                '("notes.org" "tasks.org" "calendar.org" "contacts.org")))
+  (make-directory org-directory t)
+  (add-hook 'org-checkbox-statistics-hook #'+org-sort-checkbox-list))
 
 (use-package org-capture
   :commands (org-capture org-capture-goto-target)
   :init
   (setq org-capture-templates
-        '(("n" "Inbox note" entry (file org-default-notes-file)
-           "* %^{Title}\n%U\n%?")
-          ("t" "Task" entry (file "todo.org")
-           "* TODO %?")
-          ("j" "Journal" entry (file+olp+datetree "journal.org")
-           "* %U %?")
-          ("p" "Project" entry (file "projects.org")
-           "* %^{Project name}\n%?")
-          ("e" "Event" entry (file "calendar.org")
-           "* %^{Event}\n%^T\n%?")
+        '(("t" "Task" entry (file "tasks.org")
+           "* TODO %^{Title}
+:PROPERTIES:
+:CREATED: %U
+:CAPTURED: %a
+:END:
+%?")
+          ("n" "Note" entry (file "notes.org")
+           "* %^{Title}
+:PROPERTIES:
+:CREATED: %U
+:CAPTURED: %a
+:END:
+%?"
+           :prepend t)
+          ("e" "Event" entry (file+headline "calendar.org" "Events")
+           "* %^{Event}
+%^{Date and time}T
+%?")
+          ("b" "Payment plan" entry (file "calendar.org")
+           (function +org-capture-payment-plan))
+          ("d" "Task with deadline" entry (file "tasks.org")
+           "* TODO %^{Title}
+DEADLINE: %^{Due date}t
+:PROPERTIES:
+:CREATED: %U
+:CAPTURED: %a
+:END:
+%?")
           ("c" "Contact" entry (file "contacts.org")
-           "* %^{Name}\n:PROPERTIES:\n:EMAIL: %^{Email}\n:PHONE: %^{Phone}\n:END:\n%?"))))
+           "* %^{Name} %^{Groups}g
+:PROPERTIES:
+:EMAIL: %^{Email}
+:PHONE: %^{Phone}
+:CATEGORY: Birthday
+:BIRTHDAY: %^{Birthday (type <YYYY-MM-DD +1y> or leave blank)}
+:CREATED: %U
+:END:
+%?"))))
 
 (use-package org-clock
   :commands (org-clock-cancel org-clock-goto))

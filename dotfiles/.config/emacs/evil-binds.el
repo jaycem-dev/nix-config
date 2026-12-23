@@ -194,15 +194,13 @@
     ;; <leader> n --- notes
     (+leader-key notes-map "a" "Org agenda" #'org-agenda)
     (+leader-key notes-map "C" "Cancel Org clock" #'org-clock-cancel)
-    (+leader-key notes-map "f" "Find or create note" #'+org-find-note)
-    (+leader-key notes-map "F" "Browse notes" #'+org-browse-notes)
+    (+leader-key notes-map "f" "Find or create Org file" #'+org-find-note)
+    (+leader-key notes-map "d" "Open Dired on Org files" #'+org-browse-notes)
     (+leader-key notes-map "l" "Store Org link" #'org-store-link)
     (+leader-key notes-map "m" "Search Org tags" #'org-tags-view)
     (+leader-key notes-map "n" "Org capture" #'org-capture)
     (+leader-key notes-map "N" "Go to capture target" #'org-capture-goto-target)
     (+leader-key notes-map "o" "Go to active Org clock" #'org-clock-goto)
-    (+leader-key notes-map "s" "Search note contents" #'+org-search-notes)
-    (+leader-key notes-map "S" "Jump to Org heading" #'+org-jump-to-heading)
     (+leader-key notes-map "t" "List Org TODOs" #'org-todo-list)
     (+leader-key notes-map "v" "Search Org agenda" #'org-search-view)
 
