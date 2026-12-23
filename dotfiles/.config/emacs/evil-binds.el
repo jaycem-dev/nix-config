@@ -113,7 +113,7 @@
     (+leader-key agent-map "d" "Open attention dashboard" #'agent-shell-attention-dashboard)
 
     ;; <leader> b --- buffer
-    (+leader-key buffer-map "b" "Switch project buffer" #'switch-project-to-buffer)
+    (+leader-key buffer-map "b" "Switch project buffer" #'project-switch-to-buffer)
     (+leader-key buffer-map "B" "Switch buffer (all)" #'switch-to-buffer)
     (+leader-key buffer-map "c" "Clone buffer" #'clone-indirect-buffer)
     (+leader-key buffer-map "C" "Clone buffer in other window" #'clone-indirect-buffer-other-window)
