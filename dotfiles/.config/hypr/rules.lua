@@ -37,19 +37,13 @@ hl.window_rule({
     focus_on_activate = false,
 })
 
-hl.window_rule({
-    name = "fullscreen-border",
-    match = { fullscreen = true },
-    border_color = require("noctalia").colors.error,
-})
-
 -- workspace assignment
 hl.window_rule({
-    match = { class = "brave-origin|org.ladybird.Ladybird" },
+    match = { class = "emacs", initial_title = "main" },
     workspace = 1,
 })
 hl.window_rule({
-    match = { class = "emacs", initial_title = "main" },
+    match = { class = "brave-origin|org.ladybird.Ladybird" },
     workspace = 2,
 })
 hl.window_rule({

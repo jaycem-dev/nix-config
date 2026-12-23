@@ -4,12 +4,18 @@ local mod = "SUPER+"
 local mod2 = mod .. "SHIFT+"
 local mod3 = mod .. "CTRL+"
 
-hl.bind(mod2 .. "F", hl.dsp.window.fullscreen())
+hl.bind(mod .. "F", hl.dsp.window.fullscreen())
 hl.bind(mod .. "Q", hl.dsp.window.close())
-hl.bind(mod .. "F", hl.dsp.window.fullscreen({ mode = 1 }), { desc = "Fullscreen (maximize)" })
 
-hl.bind(mod .. "r", hl.dsp.layout("mfact +0.05"))
-hl.bind(mod2 .. "r", hl.dsp.layout("mfact -0.05"))
+hl.bind(mod .. "r", hl.dsp.submap("resize"), { desc = "Enter resize mode" })
+hl.define_submap("resize", function()
+    hl.bind("left", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
+    hl.bind("right", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
+    hl.bind("up", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
+    hl.bind("down", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
+    hl.bind("Escape", hl.dsp.submap("reset"), { desc = "Exit resize mode" })
+end)
+
 hl.bind(mod .. "c", hl.dsp.layout("orientationnext"), { desc = "Cycle layout next" })
 hl.bind(mod2 .. "c", hl.dsp.layout("orientationprev"), { desc = "Cycle layout prev" })
 hl.bind(mod .. "comma", hl.dsp.layout("addmaster"), { desc = "Add master" })
@@ -50,12 +56,6 @@ hl.bind(
 )
 hl.bind(mod2 .. "s", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
 
--- Alternative screenshot binding.
--- hl.bind(
---     mod2 .. "s",
---     hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | wl-copy']]),
---     { desc = "Screenshot region to clipboard" }
--- )
 -- Hex voice dictation (GlobalShortcuts portal)
 hl.bind(mod2 .. "d", hl.dsp.global("anomaly.hex:dictation"), { desc = "Hex dictation" })
 hl.bind(mod2 .. "q", hl.dsp.exec_cmd("hyprshutdown"))
@@ -64,8 +64,6 @@ hl.bind(mod2 .. "g", utils.spawn_or_focus("steam"))
 hl.bind(mod .. "b", utils.spawn_or_focus("brave-origin"))
 hl.bind(mod .. "w", utils.spawn_or_focus("zapfast"))
 hl.bind(mod2 .. "m", utils.spawn_or_focus_webapp("mail.proton.me"))
-
--- hl.bind(mod .. "t", utils.spawn_or_focus("herdr-app"))
 
 hl.bind(
     mod .. "e",
@@ -129,20 +127,6 @@ hl.bind(
     { locked = true, repeating = true }
 )
 
--- Nix alternatives for the Noctalia multimedia keys.
--- hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
--- hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
--- hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
--- hl.bind(
---     "XF86AudioMute",
---     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
---     { locked = true, repeating = true }
--- )
--- hl.bind(
---     "XF86AudioMicMute",
---     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
---     { locked = true, repeating = true }
--- )
 hl.bind(
     mod .. "XF86MonBrightnessUp",
     hl.dsp.exec_cmd("brightnessctl -d kbd_backlight set +25%"),

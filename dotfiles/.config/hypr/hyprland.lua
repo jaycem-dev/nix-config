@@ -16,7 +16,7 @@ hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@72" })
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.config({
-    animations = { enabled = true },
+    animations = { enabled = false },
     ecosystem = { no_donation_nag = true },
     cursor = { inactive_timeout = 0.5, hide_on_key_press = true },
 
@@ -35,9 +35,9 @@ hl.config({
     },
 
     general = {
-        gaps_out = 5,
-        gaps_in = 2.5,
-        border_size = 3,
+        gaps_out = 0,
+        gaps_in = 0,
+        border_size = 2,
         allow_tearing = false,
         layout = "master",
         no_focus_fallback = true,
@@ -45,7 +45,7 @@ hl.config({
     },
 
     decoration = {
-        inactive_opacity = 0.9,
+        -- inactive_opacity = 0.9,
         shadow = { enabled = false },
         blur = {
             enabled = true,
