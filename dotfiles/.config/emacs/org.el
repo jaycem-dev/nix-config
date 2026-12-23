@@ -108,6 +108,11 @@
 (use-package org
   :commands org-store-link
   :hook (org-mode . +org-set-buffer-faces)
+  :config
+  (setq org-M-RET-may-split-line '((default . nil)))
+  (setq org-log-done 'time)
+  (setq org-log-into-drawer t)
+  (setq org-insert-heading-respect-content t)
   :init
   (setq org-directory "~/Documents/org/"
         org-default-notes-file (expand-file-name "inbox.org" org-directory)
