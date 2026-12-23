@@ -14,20 +14,6 @@
     (save-excursion
       (org-sort-list nil ?x))))
 
-(defun +org-sync-checkbox-state ()
-  "Sync a TODO or DONE heading with its checkbox progress cookie."
-  (save-excursion
-    (unless (org-before-first-heading-p)
-      (org-back-to-heading t)
-      (let ((state (org-get-todo-state))
-            (title (org-get-heading t t t t)))
-        (when (and (member state '("TODO" "DONE"))
-                   (string-match "\\[\\([0-9]+\\)\\(?:/\\([1-9][0-9]*\\)\\|%\\)\\]" title))
-          (let* ((total (or (match-string 2 title) "100"))
-                 (next (if (equal (match-string 1 title) total) "DONE" "TODO")))
-            (unless (equal state next)
-              (org-todo next))))))))
-
 (defun +org-refile-completed (change)
   "Move newly done tasks under the current file's top-level Completed heading."
   (when (and buffer-file-name
@@ -42,12 +28,12 @@
              (target
               (save-excursion
                 (goto-char (point-min))
-                (unless (re-search-forward "^\\* Completed[ \t]*$" nil t)
-                  (goto-char (point-max))
-                  (unless (bolp) (insert "\n"))
-                  (insert "* Completed\n")
-                  (forward-line -1))
-                (line-beginning-position))))
+                (if (re-search-forward "^\\* Completed[ \t]*$" nil 'move)
+                    (match-beginning 0)
+                  (unless (bolp) (newline))
+                  (unless (org-previous-line-empty-p) (newline))
+                  (prog1 (point)
+                    (insert "* Completed\n"))))))
          (org-refile nil nil (list "Completed" buffer-file-name nil target)))))))
 
 (defun +org-notes-directory ()
@@ -119,7 +105,6 @@
         org-agenda-files (list org-directory))
   (make-directory (+org-notes-directory) t)
   (add-hook 'org-checkbox-statistics-hook #'+org-sort-checkbox-list)
-  (add-hook 'org-checkbox-statistics-hook #'+org-sync-checkbox-state 90)
   (add-hook 'org-trigger-hook #'+org-refile-completed))
 
 (use-package org-capture
