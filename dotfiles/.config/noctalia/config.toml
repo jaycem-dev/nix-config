@@ -79,3 +79,9 @@ occupied_color = "surface"
 
 [widget.tray]
 drawer = true
+
+[notification]
+background_opacity = 1
+
+[osd]
+background_opacity = 1
