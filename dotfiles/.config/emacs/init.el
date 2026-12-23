@@ -1,21 +1,15 @@
 ;; init.el --- Emacs config -*- lexical-binding: t; -*-
 
 ;;;; general preferences
-(setq inhibit-startup-echo-area-message "jay")
-(setq initial-buffer-choice t) ; open scratch on startup
 (setq use-dialog-box nil
-      use-short-answers t)
-(setq display-line-numbers-type 'relative
+      use-short-answers t
+      display-line-numbers-type 'relative
       display-line-numbers-current-absolute t)
 (setq-default display-line-numbers-width 3)
 (global-auto-revert-mode 1) ; auto update files
 (electric-pair-mode 1)
 (global-visual-line-mode 1) ; soft wrap
 (pixel-scroll-precision-mode 1)
-(scroll-bar-mode -1)
-(menu-bar-mode -1)
-(tool-bar-mode -1)
-(tooltip-mode -1)
 (save-place-mode 1)
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -43,10 +37,6 @@
 (use-package recentf
   :config
   (recentf-mode 1))
-
-;;;; Theme
-(add-to-list 'custom-theme-load-path (expand-file-name "themes" user-emacs-directory))
-(load-theme 'noctalia t)
 
 ;;;; Display and mode line
 (use-package colorful-mode
