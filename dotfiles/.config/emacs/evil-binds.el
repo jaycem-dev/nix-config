@@ -63,6 +63,9 @@
   (which-key-mode 1))
 
 (with-eval-after-load 'evil
+  (with-eval-after-load 'org
+    ;; Keep Org's list-aware insertion instead of the inherited Outline binding.
+    (evil-define-key 'normal org-mode-map (kbd "M-<return>") #'org-meta-return))
   (evil-define-key 'normal 'global (kbd "gcc") #'comment-line)
   (evil-define-key 'visual 'global (kbd "gc") #'comment-or-uncomment-region)
   (evil-set-leader '(normal visual) (kbd "SPC"))
