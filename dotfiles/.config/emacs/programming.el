@@ -26,7 +26,6 @@
 (require 'treesit)
 (when (treesit-available-p)
   (setopt treesit-auto-install-grammar 'never
-          ;; `sh-mode' also handles Zsh and other non-Bash shells.
           treesit-enabled-modes (delq 'bash-ts-mode (mapcar #'cdr treesit-major-mode-remap-alist)))
   (when (treesit-language-available-p 'bash)
     (add-to-list 'interpreter-mode-alist '("bash" . bash-ts-mode))
