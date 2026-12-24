@@ -17,6 +17,7 @@
         desktop-path (list state-directory)
         elfeed-db-directory (expand-file-name "elfeed/" state-directory)
         forge-database-file (expand-file-name "forge-database.sqlite" state-directory)
+        multisession-directory (expand-file-name "multisession/" state-directory)
         project-list-file (expand-file-name "projects.eld" state-directory)
         recentf-save-file (expand-file-name "recentf" state-directory)
         save-place-file (expand-file-name "places.eld" state-directory)
