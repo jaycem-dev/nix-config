@@ -113,8 +113,9 @@ DEADLINE: %^{Due date}t
 :EMAIL: %^{Email}
 :PHONE: %^{Phone}
 :CATEGORY: Birthday
-:BIRTHDAY: %^{Birthday (type <YYYY-MM-DD +1y> or leave blank)}
-:CREATED: %U
+%(if (y-or-n-p \"Add a birthday? \")
+     (format \":BIRTHDAY: <%s +1y>\\n\" (org-read-date nil nil nil \"Birthday\"))
+   \"\"):CREATED: %U
 :END:
 %?"))))
 
