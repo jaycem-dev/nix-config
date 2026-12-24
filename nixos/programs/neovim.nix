@@ -20,14 +20,11 @@ in
       # TODO: Move plugin installation to Neovim's built-in plugin manager (vim.pack).
       plugins = with pkgs.vimPlugins; [
         base16-nvim
-        blink-cmp
         conform-nvim
         copilot-vim
         codediff-nvim
         flash-nvim
-        friendly-snippets
         fzf-lua
-        mini-ai
         mini-diff
         mini-icons
         mini-pairs
@@ -36,9 +33,7 @@ in
         nvim-colorizer-lua
         nvim-lspconfig
         nvim-treesitter.withAllGrammars
-        oil-nvim
         org-nvim
-        render-markdown-nvim
         which-key-nvim
       ];
     })

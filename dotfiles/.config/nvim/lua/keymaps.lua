@@ -7,6 +7,18 @@ vim.keymap.set("n", "<leader>u", require("undotree").open, { desc = "Toggle undo
 map("t", "<esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlights" })
 
+-- file explorer
+map("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })
+
+-- Leave Tab to native snippet navigation.
+vim.g.copilot_no_tab_map = true
+map("i", "<C-j>", [[copilot#Accept("\<CR>")]], {
+    desc = "Accept Copilot suggestion",
+    expr = true,
+    replace_keycodes = false,
+    silent = true,
+})
+
 -- buffers
 map("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Delete current buffer" })
 map("n", "<leader>bl", "<cmd>buffer #<cr>", { desc = "Last buffer" })
@@ -20,21 +32,6 @@ map("n", "<leader>tt", "<cmd>tabnew<cr>", { desc = "New tab" })
 map("n", "<leader>tq", "<cmd>tabclose<cr>", { desc = "Close tab" })
 map("n", "<leader>tn", "<cmd>tabnext<cr>", { desc = "Next tab" })
 map("n", "<leader>tp", "<cmd>tabprevious<cr>", { desc = "Previous tab" })
-
--- window navigation
-map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
-map("n", "<C-j>", "<C-w>j", { desc = "Move to lower window" })
-map("n", "<C-k>", "<C-w>k", { desc = "Move to upper window" })
-map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
-map("n", "<C-left>", "<C-w>h", { desc = "Move to left window" })
-map("n", "<C-down>", "<C-w>j", { desc = "Move to lower window" })
-map("n", "<C-up>", "<C-w>k", { desc = "Move to upper window" })
-map("n", "<C-right>", "<C-w>l", { desc = "Move to right window" })
--- move lines
-map("v", "<C-down>", ":m '>+1<cr>gv=gv", { silent = true, desc = "Moves visual selection down" })
-map("v", "<C-j>", ":m '>+1<cr>gv=gv", { silent = true, desc = "Moves visual selection down" })
-map("v", "<C-up>", ":m '<-2<cr>gv=gv", { silent = true, desc = "Moves visual selection up" })
-map("v", "<C-k>", ":m '<-2<cr>gv=gv", { silent = true, desc = "Moves visual selection up" })
 
 map("n", "<leader>q", function()
     local is_open = vim.iter(vim.fn.getwininfo()):any(function(win)

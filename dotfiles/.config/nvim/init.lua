@@ -2,6 +2,8 @@
 vim.g.mapleader = " "
 vim.opt.winborder = "single"
 vim.opt.pumborder = "single"
+vim.opt.autocomplete = true
+vim.opt.completeopt = { "menuone", "noselect", "popup" }
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.scrolloff = 10
@@ -41,7 +43,6 @@ require("colorizer").setup()
 require("mini.pairs").setup()
 require("mini.diff").setup()
 require("mini.surround").setup()
-require("mini.ai").setup()
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
 require("which-key").setup({ preset = "helix", delay = 500 })
@@ -49,16 +50,7 @@ require("which-key").setup({ preset = "helix", delay = 500 })
 -- org mode (org.nvim): configure org_directory / agenda_files here as needed
 require("org").setup()
 
-require("blink.cmp").setup({
-    completion = { documentation = { auto_show = true } },
-    signature = { enabled = true },
-})
-
 vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Open Neogit UI" })
-
-require("oil").setup()
-vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Open parent directory" })
-vim.keymap.set("n", "<leader>e", "<cmd>edit .<cr>", { desc = "Open file explorer" })
 
 -- flash
 require("flash").setup({ rainbow = { enabled = true } })
