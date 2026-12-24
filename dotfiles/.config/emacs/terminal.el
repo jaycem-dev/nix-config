@@ -1,7 +1,12 @@
 ;;; terminal.el --- Ghostel terminal setup and commands -*- lexical-binding: t; -*-
 
 (use-package ghostel
-  :commands (ghostel ghostel-buffer-list))
+  :commands (ghostel ghostel-buffer-list)
+  :hook (ghostel-mode . (lambda ()
+                          ;; TODO: Remove this wrapping workaround once Ghostel
+                          ;; includes https://redirect.github.com/dakra/ghostel/pull/869.
+                          (visual-line-mode -1)
+                          (setq-local truncate-lines t))))
 
 (use-package ghostel-project
   :commands (ghostel-project ghostel-project-buffer-list))
@@ -9,17 +14,8 @@
 ;; Display Ghostel buffers in a bottom side window by default.
 (add-to-list 'display-buffer-alist
              '("\\`\\*.*ghostel.*\\*" (display-buffer-in-side-window)
-               (side . bottom)
-               (window-height . 0.3)))
-
-(defun +ghostel-spawn (&optional buffer-name)
-  "Open a Ghostel terminal in the selected window, starting in home.
-Reuse the terminal for BUFFER-NAME when given; otherwise start a fresh one."
-  (require 'ghostel)
-  (let ((ghostel-buffer-name (or buffer-name ghostel-buffer-name))
-        (default-directory (expand-file-name "~/"))
-        (display-buffer-alist nil))
-    (ghostel (not buffer-name))))
+                (side . bottom)
+                (window-height . 0.3)))
 
 (defun +hide-ghostel-side-window ()
   "Hide Ghostel side windows without moving focus from the minibuffer."
@@ -45,8 +41,8 @@ Reuse the terminal for BUFFER-NAME when given; otherwise start a fresh one."
   (interactive)
   (let* ((project (project-current))
          (buffers (if project
-                      (ghostel-project-buffer-list)
-                    (ghostel-buffer-list))))
+                       (ghostel-project-buffer-list)
+                     (ghostel-buffer-list))))
     (if-let* ((window (seq-some (lambda (buffer) (get-buffer-window buffer))
                                 buffers)))
         (quit-window nil window)

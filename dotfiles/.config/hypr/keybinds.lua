@@ -73,23 +73,13 @@ hl.bind(
         initial_title = "main",
     })
 )
-hl.bind(
-    mod .. "t",
-    utils.spawn_or_focus({
-        cmd = [[emacsclient -c -n -F '((title . "terminal"))' -e '(+ghostel-spawn "*ghostel-terminal*")']],
-        class = "emacs",
-        initial_title = "terminal",
-    }),
-    { desc = "Open or focus Ghostel" }
-)
 
 for i = 1, 9 do
     hl.bind(mod .. i, hl.dsp.focus({ workspace = i }))
     hl.bind(mod2 .. i, hl.dsp.window.move({ workspace = i }))
 end
 
--- scratchpads (auto-spawned by rules.lua)
-hl.bind(mod .. "s", hl.dsp.workspace.toggle_special("scratch"))
+-- Music scratchpad (auto-spawned by rules.lua)
 hl.bind(mod .. "m", hl.dsp.workspace.toggle_special("music"))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
