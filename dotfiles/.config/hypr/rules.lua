@@ -2,10 +2,10 @@ local utils = require("utils")
 
 -- pip
 do
-    local pip_width = 400
+    local pip_width = 350
     local pip_height = math.floor(pip_width * 9 / 16 + 0.5)
     local gaps = hl.get_config("general:gaps_out")
-    local bar_height = 25
+    local border_size = hl.get_config("general:border_size")
 
     hl.window_rule({
         name = "Pip",
@@ -17,8 +17,8 @@ do
         border_size = 0,
         size = { pip_width, pip_height },
         move = {
-            "monitor_w - window_w - " .. gaps.right,
-            gaps.top .. " + " .. bar_height,
+            "monitor_w - window_w - " .. (gaps.right + border_size),
+            gaps.top + border_size,
         },
     })
 end
