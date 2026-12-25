@@ -1,7 +1,6 @@
 ;;; programming.el --- Projects, Git and language support -*- lexical-binding: t; -*-
 
 (use-package magit
-  :demand t
   :custom
   (magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1)
   :bind ("C-x g" . magit-status))
@@ -11,8 +10,7 @@
   (auth-sources '("~/.authinfo")))
 
 (use-package forge
-  :after magit
-  :demand t)
+  :after magit)
 
 (use-package project
   :custom

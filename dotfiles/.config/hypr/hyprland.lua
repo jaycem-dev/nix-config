@@ -15,6 +15,13 @@ hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@72" })
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
+-- auto scroll on middle mouse button
+hl.device({
+    name = "my-mouse",
+    scroll_method = "on_button_down",
+    scroll_button = 274,
+})
+
 hl.config({
     animations = { enabled = false },
     ecosystem = { no_donation_nag = true },
