@@ -4,7 +4,6 @@
 
   services.flatpak = {
     enable = true;
-    uninstallUnmanaged = true;
     update.auto.enable = true; # weekly auto updates
 
     packages = [

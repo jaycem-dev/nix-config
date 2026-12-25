@@ -47,6 +47,15 @@ in
     (aurora + "/modules/steam.nix")
     (withAuroraPkgs (aurora + "/modules/sep.nix"))
     (withAuroraPkgs (aurora + "/modules/fex-mesa.nix"))
+    (
+      { config, lib, ... }:
+      import (aurora + "/modules/flatpak.nix") {
+        inherit lib;
+        pkgs = auroraPkgs;
+        # This host already configures its own desktop portals.
+        config = lib.recursiveUpdate config { aurora.desktop = null; };
+      }
+    )
     installed
   ];
 
