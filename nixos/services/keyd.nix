@@ -5,15 +5,17 @@
     # but the config is on qwerty so some combos won't make much sense
     keyboards.default.settings = {
       main = {
-        a = "overloadt(alt, a, 180)";
+        a = "overloadt(shift, a, 180)";
         s = "overloadt(meta, s, 180)";
-        d = "overloadt(shift, d, 180)";
+        d = "overloadt(alt, d, 180)";
         f = "overloadt(control, f, 180)";
+        c = "overloadt(meta, c, 180)";
         g = "overloadt(altgr, g, 180)";
+        m = "overloadt(meta, m, 180)";
         j = "overloadt(control, j, 180)";
-        k = "overloadt(shift, k, 180)";
+        k = "overloadt(alt, 180)";
         l = "overloadt(meta, l, 180)";
-        ";" = "overloadt(alt, ;, 180)";
+        ";" = "overloadt(shift, ;, 180)";
 
         # Chords
         "w+e" = "backspace";
@@ -34,9 +36,9 @@
         # o = "";
         # p = "";
 
-        a = "alt";
+        a = "shift";
         s = "meta";
-        d = "shift";
+        d = "alt";
         f = "control";
         g = "altgr";
         h = "backspace";
