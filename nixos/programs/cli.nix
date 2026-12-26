@@ -15,6 +15,7 @@
 
   environment.systemPackages = with pkgs; [
     socat
+    localsend-cli
     bat
     beets
     bluetui
