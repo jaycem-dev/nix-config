@@ -12,7 +12,7 @@
   (setq auto-save-file-name-transforms `((".*" ,auto-save-directory t))
         auto-save-list-file-prefix (expand-file-name ".saves-" auto-save-directory)
         bookmark-default-file (expand-file-name "bookmarks.eld" state-directory)
-        custom-file null-device
+        custom-file (expand-file-name "custom.el" state-directory)
         desktop-dirname state-directory
         desktop-path (list state-directory)
         elfeed-db-directory (expand-file-name "elfeed/" state-directory)
@@ -30,6 +30,8 @@
         url-configuration-directory (expand-file-name "url/" state-directory)
         url-cache-directory (expand-file-name "emacs/url/" (xdg-cache-home)))
   (make-directory url-configuration-directory t))
+
+(load custom-file 'noerror 'nomessage)
 
 (setq agent-shell-dot-subdir-function
       (lambda (subdir)

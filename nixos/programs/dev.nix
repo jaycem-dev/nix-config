@@ -6,6 +6,7 @@
     android-tools
     antigravity-cli
     codex
+    gcc # provides cc and c++ for building Tree-sitter grammars
     gh
     git
     grok-build

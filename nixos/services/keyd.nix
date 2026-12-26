@@ -13,7 +13,7 @@
         g = "overloadt(altgr, g, 180)";
         m = "overloadt(meta, m, 180)";
         j = "overloadt(control, j, 180)";
-        k = "overloadt(alt, 180)";
+        k = "overloadt(alt, k, 180)";
         l = "overloadt(meta, l, 180)";
         ";" = "overloadt(shift, ;, 180)";
 

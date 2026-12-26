@@ -1,7 +1,10 @@
 ;;; terminal.el --- Ghostel terminal setup and commands -*- lexical-binding: t; -*-
 
 (use-package ghostel
+  :ensure t
   :commands (ghostel ghostel-buffer-list)
+  :custom
+  (ghostel-module-auto-install 'download)
   :hook (ghostel-mode . (lambda ()
                           ;; TODO: Remove this wrapping workaround once Ghostel
                           ;; includes https://redirect.github.com/dakra/ghostel/pull/869.

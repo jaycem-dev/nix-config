@@ -20,14 +20,13 @@
   (+copy-file-path t))
 
 (use-package evil
-  :init
-  (setq evil-want-C-u-scroll t
-        evil-want-keybinding nil
-        evil-undo-system 'undo-redo)
+  :ensure t
+  :pin melpa ; The snapshot fixes Normal mode on Emacs 31.
   :config
   (evil-mode 1))
 
 (use-package evil-collection
+  :ensure t
   :after evil
   :custom
   (evil-collection-key-blacklist '("SPC"))
@@ -36,6 +35,7 @@
   (evil-collection-init))
 
 (use-package evil-ghostel
+  :ensure t
   :after (evil ghostel)
   :hook (ghostel-mode . evil-ghostel-mode))
 

@@ -8,10 +8,11 @@
 (setq inhibit-startup-screen t
       inhibit-startup-echo-area-message user-login-name)
 
+;; Keep installed packages and archive metadata outside the stowed config.
+(require 'xdg)
+(setq package-user-dir (expand-file-name "emacs/elpa/" (xdg-data-home)))
 
-;; Load the theme after the display is initialized, before the first frame.
-(add-hook 'before-init-hook
-          (lambda ()
-            (add-to-list 'custom-theme-load-path
-                         (expand-file-name "themes" user-emacs-directory))
-            (load-theme 'noctalia t)))
+;; Package installation can load Evil while compiling its dependents.
+(setq evil-want-C-u-scroll t
+      evil-want-keybinding nil
+      evil-undo-system 'undo-redo)

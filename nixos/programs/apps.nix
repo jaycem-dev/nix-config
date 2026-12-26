@@ -28,6 +28,7 @@
     anki
     anomaly-hex
     dnsmasq # libvirt networking
+    emacs-pgtk
     ente-desktop
     file-roller # archive manager used by thunar-archive-plugin
     freetube

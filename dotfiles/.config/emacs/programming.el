@@ -1,6 +1,7 @@
 ;;; programming.el --- Projects, Git and language support -*- lexical-binding: t; -*-
 
 (use-package magit
+  :ensure t
   :custom
   (magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1)
   :bind ("C-x g" . magit-status))
@@ -10,6 +11,7 @@
   (auth-sources '("~/.authinfo")))
 
 (use-package forge
+  :ensure t
   :after magit)
 
 (use-package project
@@ -22,24 +24,21 @@
   (when (file-directory-p "~/Projects/")
     (project-remember-projects-under "~/Projects/")))
 
-;; Use Nix-managed grammars with Emacs's built-in Tree-sitter modes.
+;; Build missing grammars on demand and keep them outside the stowed config.
 (require 'treesit)
 (when (treesit-available-p)
-  (setopt treesit-auto-install-grammar 'never
-          treesit-enabled-modes (delq 'bash-ts-mode (mapcar #'cdr treesit-major-mode-remap-alist)))
-  (when (treesit-language-available-p 'bash)
-    (add-to-list 'interpreter-mode-alist '("bash" . bash-ts-mode))
-    (add-to-list 'auto-mode-alist '("\\.\\(?:sh\\|bash\\)\\'\\|/\\.bashrc\\'" . bash-ts-mode)))
-  (when (treesit-language-available-p 'gomod)
-    (add-to-list 'auto-mode-alist '("/go\\.mod\\'" . go-mod-ts-mode)))
-  (when (treesit-language-available-p 'gowork)
-    (add-to-list 'auto-mode-alist '("/go\\.work\\'" . go-work-ts-mode)))
-  (when (and (treesit-language-available-p 'markdown)
-             (treesit-language-available-p 'markdown-inline))
-    (autoload 'markdown-ts-mode "markdown-ts-mode" nil t)
-    (add-to-list 'auto-mode-alist '("\\.\\(?:md\\|markdown\\)\\'" . markdown-ts-mode))))
+  (let ((grammar-dir (expand-file-name "emacs/tree-sitter/" (xdg-data-home))))
+    (make-directory grammar-dir t)
+    (add-to-list 'treesit-extra-load-path grammar-dir))
+  (setopt treesit-auto-install-grammar 'ask
+          treesit-enabled-modes t))
+
+(use-package markdown-ts-mode
+  :if (treesit-available-p)
+  :mode (rx (or ".md" ".markdown") eos))
 
 (use-package apheleia
+  :ensure t
   :config
   (setf (alist-get 'oxfmt apheleia-formatters) '("oxfmt" "--stdin-filepath" filepath))
   (setq apheleia-mode-alist '((emacs-lisp-mode . lisp-indent)))
@@ -78,7 +77,13 @@
   :commands flymake-show-buffer-diagnostics)
 
 (use-package nix-ts-mode
-  :mode "\\.nix\\'")
+  :ensure t
+  :mode "\\.nix\\'"
+  :init
+  (add-to-list 'treesit-language-source-alist
+               '(nix "https://github.com/nix-community/tree-sitter-nix"))
+  (advice-add 'nix-ts-mode :before
+              (lambda () (treesit-ensure-installed 'nix))))
 
 (defun +eval-elisp-buffer-or-region ()
   "Evaluate the active region or the current Emacs Lisp buffer."

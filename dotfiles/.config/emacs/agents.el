@@ -1,6 +1,7 @@
 ;;; agents.el --- Agent Shell setup and notifications -*- lexical-binding: t; -*-
 
 (use-package agent-shell
+  :ensure t
   :commands (agent-shell agent-shell-new-shell agent-shell-switch-buffer
              agent-shell-set-session-model agent-shell-fork)
   :custom
@@ -19,6 +20,7 @@
           (agent-shell-opencode-make-agent-config)))
 
 (use-package agent-shell-attention
+  :ensure t
   :commands (agent-shell-attention-open-menu agent-shell-attention-dashboard)
   :after agent-shell
   :demand t

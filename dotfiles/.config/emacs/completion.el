@@ -7,6 +7,7 @@
 (keymap-set icomplete-fido-mode-map "SPC" #'self-insert-command) ; insert spc instead of completion
 
 (use-package orderless
+  :ensure t
   :custom
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file (styles partial-completion))))
@@ -24,6 +25,7 @@
 (keymap-global-set "C-@" #'completion-at-point)
 
 (use-package corfu
+  :ensure t
   :custom
   (corfu-auto t)
   (corfu-preselect 'prompt)

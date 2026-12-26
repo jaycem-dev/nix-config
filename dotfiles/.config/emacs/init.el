@@ -6,6 +6,7 @@
       display-line-numbers-type 'relative
       display-line-numbers-current-absolute t)
 (setq-default display-line-numbers-width 3)
+(load-theme 'modus-vivendi-tritanopia t)
 (global-auto-revert-mode 1) ; auto update files
 (electric-pair-mode 1)
 (global-visual-line-mode 1) ; soft wrap
@@ -16,6 +17,15 @@
 (add-hook 'text-mode-hook #'display-line-numbers-mode)
 (add-hook 'conf-mode-hook #'display-line-numbers-mode)
 (add-hook 'emacs-lisp-mode-hook #'outline-minor-mode)
+
+;;;; Packages
+(require 'package)
+(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/"))
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
+(setq package-archive-priorities '(("gnu" . 30)
+                                   ("nongnu" . 20)
+                                   ("melpa-stable" . 10)
+                                   ("melpa" . 0)))
 
 ;;;; Local modules
 ;; Set the XDG paths before loading packages that use them.
@@ -40,10 +50,12 @@
 
 ;;;; Display and mode line
 (use-package colorful-mode
+  :ensure t
   :config
   (global-colorful-mode 1))
 
 (use-package doom-modeline
+  :ensure t
   :custom
   (doom-modeline-check 'simple)
   (nerd-icons-font-family "Symbols Nerd Font Mono")
@@ -52,6 +64,7 @@
 
 ;;;; RSS
 (use-package elfeed
+  :ensure t
   :commands elfeed
   :custom
   (elfeed-feeds '("https://news.ycombinator.com/rss"
@@ -77,4 +90,5 @@
   (put 'dired-find-alternate-file 'disabled nil))
 
 (use-package nerd-icons-dired
+  :ensure t
   :hook (dired-mode . nerd-icons-dired-mode))
