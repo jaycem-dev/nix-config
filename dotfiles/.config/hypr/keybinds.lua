@@ -69,8 +69,7 @@ hl.bind(
     mod .. "e",
     utils.spawn_or_focus({
         cmd = [[emacsclient -c -n -F '((title . "main"))']],
-        class = "emacs",
-        initial_title = "main",
+        tag = "emacs-main*", -- Hyprland appends * to rule-assigned tags.
     })
 )
 

@@ -7,20 +7,19 @@ local browser_class = "brave"
 ---Spawn an app or focus it if already running.
 ---Accepts a single string (used as both cmd and class) or a full table for distinct values.
 ---Eg. `spawn_or_focus("steam")` or `spawn_or_focus({ cmd = "brave", class = "brave-browser" })`
----@param app string|{cmd: string, class: string, initial_title?: string}
+---@param app string|{cmd: string, class?: string, tag?: string}
 ---@return function
 function M.spawn_or_focus(app)
     if type(app) == "string" then
         app = { cmd = app, class = app }
     end
     return function()
-        for _, w in ipairs(hl.get_windows({ class = app.class, floating = false })) do
-            if not app.initial_title or w.initial_title == app.initial_title then
-                hl.dispatch(hl.dsp.focus({ window = w }))
-                return
-            end
+        local window = hl.get_windows({ class = app.class, tag = app.tag, floating = false })[1]
+        if window then
+            hl.dispatch(hl.dsp.focus({ window = window }))
+        else
+            hl.dispatch(hl.dsp.exec_cmd(app.cmd))
         end
-        hl.dispatch(hl.dsp.exec_cmd(app.cmd))
     end
 end
 

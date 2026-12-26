@@ -39,7 +39,8 @@ hl.window_rule({
 
 -- workspace assignment
 hl.window_rule({
-    match = { class = "emacs", initial_title = "main" },
+    match = { class = "^emacs(-[0-9]+)*$", initial_title = "main" },
+    tag = "+emacs-main",
     workspace = 1,
 })
 hl.window_rule({
