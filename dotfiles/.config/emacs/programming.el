@@ -24,12 +24,9 @@
   (when (file-directory-p "~/Projects/")
     (project-remember-projects-under "~/Projects/")))
 
-;; Build missing grammars on demand and keep them outside the stowed config.
+;; Build missing grammars on demand.
 (require 'treesit)
 (when (treesit-available-p)
-  (let ((grammar-dir (expand-file-name "emacs/tree-sitter/" (xdg-data-home))))
-    (make-directory grammar-dir t)
-    (add-to-list 'treesit-extra-load-path grammar-dir))
   (setopt treesit-auto-install-grammar 'ask
           treesit-enabled-modes t))
 

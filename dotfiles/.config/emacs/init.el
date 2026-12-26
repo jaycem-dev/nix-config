@@ -3,6 +3,9 @@
 ;;;; general preferences
 (setq use-dialog-box nil
       use-short-answers t
+      auto-save-default nil
+      make-backup-files nil
+      create-lockfiles nil
       display-line-numbers-type 'relative
       display-line-numbers-current-absolute t)
 (setq-default display-line-numbers-width 3)
@@ -18,6 +21,10 @@
 (add-hook 'conf-mode-hook #'display-line-numbers-mode)
 (add-hook 'emacs-lisp-mode-hook #'outline-minor-mode)
 
+;;;; Customize
+(setq custom-file (locate-user-emacs-file "custom.el"))
+(load custom-file 'noerror 'nomessage)
+
 ;;;; Packages
 (require 'package)
 (add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/"))
@@ -28,9 +35,7 @@
                                    ("melpa" . 0)))
 
 ;;;; Local modules
-;; Set the XDG paths before loading packages that use them.
-(dolist (file '("state-files.el"
-                "evil-binds.el"
+(dolist (file '("evil-binds.el"
                 "terminal.el"
                 "programming.el"
 		"completion.el"
