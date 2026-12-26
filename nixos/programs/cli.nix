@@ -18,6 +18,7 @@
     localsend-cli
     bat
     beets
+    stow
     bluetui
     brightnessctl
     btop
