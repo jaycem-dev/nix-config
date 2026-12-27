@@ -4,6 +4,14 @@
   :ensure t
   :commands (agent-shell agent-shell-new-shell agent-shell-switch-buffer
              agent-shell-set-session-model agent-shell-fork)
+  :hook ((agent-shell-mode . (lambda ()
+                                (setq-local hl-line-range-function
+                                            (lambda ()
+                                                (unless (comint-after-pmark-p)
+                                                    (cons (line-beginning-position)
+                                                          (line-beginning-position 2)))))))
+         (agent-shell-viewport-edit-mode . (lambda ()
+                                              (setq-local global-hl-line-mode nil))))
   :custom
   (agent-shell-context-sources nil)
   (agent-shell-session-restore-verbosity 'full)

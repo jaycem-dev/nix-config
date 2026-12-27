@@ -138,7 +138,7 @@
     (+leader-key code-map "C" "Recompile" #'recompile)
     (+leader-key code-map "d" "Find definitions" #'xref-find-definitions)
     (+leader-key code-map "D" "Find references" #'xref-find-references)
-    (+leader-key code-map "e" "Evaluate buffer or region" #'+eval-elisp-buffer-or-region)
+    (+leader-key code-map "e" "Evaluate buffer or region" #'elisp-eval-region-or-buffer)
     (+leader-key code-map "f" "Format buffer" #'apheleia-format-buffer)
     (+leader-key code-map "F" "Format buffer or region (LSP)" #'eglot-format)
     (+leader-key code-map "i" "Find implementations (Eglot)" #'eglot-find-implementation)

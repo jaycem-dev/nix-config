@@ -1,5 +1,6 @@
 ;;; completion.el --- mini buffer, at-point and navigation -*- lexical-binding: t; -*-
 
+;;; opts
 ;; TODO: See alternative. This could interfere with other completions
 (setopt completion-eager-display nil ; don't open suggestion windows automatically when on minibuffer.
 	icomplete-vertical-render-prefix-indicator t) 
@@ -24,6 +25,7 @@
 (keymap-global-set "C-SPC" #'completion-at-point)
 (keymap-global-set "C-@" #'completion-at-point)
 
+;;; corfu - point completion
 (use-package corfu
   :ensure t
   :custom

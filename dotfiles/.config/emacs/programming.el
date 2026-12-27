@@ -19,7 +19,6 @@
   (project-switch-commands #'project-dired)
   (project-ignore-buffer-conditions
    '("\\`[ *]" "\\`acp-client-stderr(" (derived-mode . special-mode)))
-  (project-vc-extra-root-markers '(".projectile"))
   :config
   (when (file-directory-p "~/Projects/")
     (project-remember-projects-under "~/Projects/")))
@@ -80,13 +79,4 @@
   (add-to-list 'treesit-language-source-alist
                '(nix "https://github.com/nix-community/tree-sitter-nix"))
   (advice-add 'nix-ts-mode :before
-              (lambda () (treesit-ensure-installed 'nix))))
-
-(defun +eval-elisp-buffer-or-region ()
-  "Evaluate the active region or the current Emacs Lisp buffer."
-  (interactive)
-  (unless (derived-mode-p 'emacs-lisp-mode 'lisp-interaction-mode)
-    (user-error "This command evaluates Emacs Lisp buffers"))
-  (if (use-region-p)
-      (eval-region (region-beginning) (region-end))
-    (eval-buffer)))
+               (lambda () (treesit-ensure-installed 'nix))))
