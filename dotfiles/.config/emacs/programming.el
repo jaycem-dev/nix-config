@@ -26,7 +26,7 @@
 ;; Build missing grammars on demand.
 (require 'treesit)
 (when (treesit-available-p)
-  (setopt treesit-auto-install-grammar 'ask
+  (setopt treesit-auto-install-grammar 'always
           treesit-enabled-modes t))
 
 (use-package markdown-ts-mode

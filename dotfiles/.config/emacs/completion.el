@@ -21,10 +21,6 @@
       (setq-local completion-styles (default-value 'completion-styles)
                   completion-category-defaults (default-value 'completion-category-defaults)))))
 
-;; Some terminals report Ctrl+Space as C-@.
-(keymap-global-set "C-SPC" #'completion-at-point)
-(keymap-global-set "C-@" #'completion-at-point)
-
 ;;; corfu - point completion
 (use-package corfu
   :ensure t

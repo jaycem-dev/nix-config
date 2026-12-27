@@ -19,9 +19,16 @@
   (interactive)
   (+copy-file-path t))
 
+;; A fresh :ensure install can load evil-maps before :init.
+(setq evil-want-C-u-scroll t)
+
 (use-package evil
   :ensure t
   :pin melpa ; The snapshot fixes Normal mode on Emacs 31.
+  :init
+  (setq evil-want-keybinding nil)
+  :custom
+  (evil-undo-system 'undo-redo)
   :config
   (evil-mode 1))
 

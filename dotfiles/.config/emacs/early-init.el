@@ -11,8 +11,3 @@
 
 (setq inhibit-startup-screen t
       inhibit-startup-echo-area-message user-login-name)
-
-;; Package installation can load Evil while compiling its dependents.
-(setq evil-want-C-u-scroll t
-      evil-want-keybinding nil
-      evil-undo-system 'undo-redo)
