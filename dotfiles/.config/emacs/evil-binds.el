@@ -1,24 +1,5 @@
 ;;; evil-binds.el --- Evil setup, leader maps and keybindings -*- lexical-binding: t; -*-
 
-(defun +copy-file-path (&optional relative)
-  "Copy the current file's path.  If RELATIVE, use the project root."
-  (interactive)
-  (let ((path (buffer-file-name (buffer-base-buffer))))
-    (unless path
-      (user-error "Current buffer is not visiting a file"))
-    (when relative
-      (let ((project (project-current nil (file-name-directory path))))
-        (unless project
-          (user-error "Current file is not in a project"))
-        (setq path (file-relative-name path (project-root project)))))
-    (kill-new path)
-    (message "Copied path: %s" path)))
-
-(defun +copy-project-relative-file-path ()
-  "Copy the current file's path relative to the project root."
-  (interactive)
-  (+copy-file-path t))
-
 ;; A fresh :ensure install can load evil-maps before :init.
 (setq evil-want-C-u-scroll t)
 
@@ -61,13 +42,6 @@
   (+leader-key map (substring name 0 1) name prefix-map))
 
 (global-set-key (kbd "<escape>") #'keyboard-escape-quit)
-
-(use-package which-key
-  :config
-  (setq which-key-idle-delay 0.5
-        which-key-separator " → "
-        which-key-add-column-padding 5)
-  (which-key-mode 1))
 
 (with-eval-after-load 'evil
   (with-eval-after-load 'org
