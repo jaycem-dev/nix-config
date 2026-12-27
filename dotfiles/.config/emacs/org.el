@@ -46,20 +46,9 @@
       (concat "* %^{Title}\n:PROPERTIES:\n:AMOUNT_PER_PAYMENT: %^{Amount per payment}\n:END:\n%?\n\n"
               (string-join payments "\n\n")))))
 
-(defun +org-set-buffer-faces ()
-  "Use proportional prose, fixed-width code, and bold headings."
-  (variable-pitch-mode 1)
-  (dolist (face '(org-block org-block-begin-line org-block-end-line
-			    org-code org-verbatim org-table))
-    (face-remap-add-relative face :inherit 'fixed-pitch))
-  (dolist (face org-level-faces)
-    (face-remap-add-relative face :weight 'bold))
-  (face-remap-add-relative 'org-level-1 :height 1.25)
-  (face-remap-add-relative 'org-level-2 :height 1.10))
-
 (use-package org
   :commands org-store-link
-  :hook (org-mode . +org-set-buffer-faces)
+  :hook (org-mode . variable-pitch-mode)
   :config
   (setq org-M-RET-may-split-line '((default . nil)))
   (setq org-log-done 'time)

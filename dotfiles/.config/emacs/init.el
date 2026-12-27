@@ -7,14 +7,18 @@
       make-backup-files nil
       create-lockfiles nil
       display-line-numbers-type 'relative
+      display-time-default-load-average nil
       display-line-numbers-current-absolute t)
 (setq-default display-line-numbers-width 3)
-(load-theme 'modus-vivendi-tritanopia t)
 (global-auto-revert-mode 1) ; auto update files
 (electric-pair-mode 1)
 (global-visual-line-mode 1) ; soft wrap
+(global-hl-line-mode 1) 
 (pixel-scroll-precision-mode 1)
 (save-place-mode 1)
+(display-time-mode 1)
+(display-battery-mode 1)
+
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 (add-hook 'text-mode-hook #'display-line-numbers-mode)
@@ -35,7 +39,7 @@
                                    ("melpa" . 0)))
 
 ;;;; Local modules
-(dolist (file '("evil-binds.el"
+(dolist (file '("evil-binds.el"		
                 "terminal.el"
                 "programming.el"
 		"completion.el"
@@ -63,6 +67,7 @@
   :ensure t
   :custom
   (doom-modeline-check 'simple)
+  (doom-modeline-buffer-encoding 'nondefault)
   (nerd-icons-font-family "Symbols Nerd Font Mono")
   :config
   (doom-modeline-mode 1))
@@ -75,9 +80,26 @@
   (elfeed-feeds '("https://news.ycombinator.com/rss"
 		  "https://www.phoronix.com/rss.php"
                   "https://lemmy.world/feeds/c/rssfeeds.xml?sort=New")))
+(use-package modus-themes
+  :config
+  (setq modus-themes-italic-constructs t
+	modus-themes-mixed-fonts t
+	modus-themes-variable-pitch-ui t
+	modus-themes-bold-constructs t
+	modus-themes-completions '((t . (bold)))
+	modus-themes-prompts '(bold)
+	modus-themes-headings '((1 . (bold 1.5))
+				(2 . (bold 1.4))
+				(3 . (bold 1.3))
+				(agenda-structure . (variable-pitch light 2.2))
+				(agenda-date . (variable-pitch regular 1.3))
+				(t . (bold 1.2))))
+  (modus-themes-include-derivatives-mode 1)
+  (modus-themes-load-theme 'modus-vivendi))
 
-;;;; Dired
-(add-hook 'dired-mode-hook #'hl-line-mode)
+(use-package ef-themes
+  :ensure t)
+
 
 (use-package dired
   :hook ((dired-mode . auto-revert-mode)
