@@ -1,7 +1,7 @@
 local utils = require("utils")
 
 local mod = "SUPER+"
-local mod2 = mod .. "SHIFT+"
+local mod2 = mod .. "ALT+"
 local mod3 = mod .. "CTRL+"
 
 hl.bind(mod .. "F", hl.dsp.window.fullscreen())
