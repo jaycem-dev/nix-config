@@ -36,6 +36,7 @@
     impala
     jq
     libnotify
+    mupdf
     parallel
     playerctl
     ripgrep
