@@ -55,9 +55,15 @@
   :ensure t
   :commands elfeed
   :custom
-  (elfeed-feeds '("https://news.ycombinator.com/rss"
-		  "https://www.phoronix.com/rss.php"
-                  "https://lemmy.world/feeds/c/rssfeeds.xml?sort=New")))
+  (elfeed-feeds '(("https://hnrss.org/frontpage" tech forums)
+		  ("https://www.phoronix.com/rss.php" foss news)
+		  ("https://lemmy.ml/feeds/c/emacs.xml?sort=Hot" emacs forums)
+		  ("https://lemmy.ml/feeds/c/nixos.xml?sort=Hot" nixos forums)
+		  ("https://programming.dev/feeds/c/emacs.xml?sort=Hot" emacs forums)
+		  ("https://programming.dev/feeds/c/nix.xml?sort=Hot" nixos forums)
+		  ("https://programming.dev/feeds/c/neovim.xml?sort=Hot" neovim forums)
+		  ("https://protesilaos.com/codelog.xml" emacs)
+		  ("https://sachachua.com/blog/feed/" emacs news))))
 
 (use-package dired
   :bind (:map dired-mode-map
