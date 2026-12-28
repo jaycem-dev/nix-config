@@ -1,5 +1,14 @@
 ;; init.el --- Emacs config -*- lexical-binding: t; -*-
 
+;;; packages
+(require 'package)
+(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/"))
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
+(setq package-archive-priorities '(("gnu" . 30)
+                                   ("nongnu" . 20)
+                                   ("melpa-stable" . 10)
+                                   ("melpa" . 0)))
+
 ;;; opts
 (setq use-dialog-box nil
       use-short-answers t
@@ -23,20 +32,15 @@
 (savehist-mode 1)
 (recentf-mode 1)
 (repeat-mode 1)
+(indent-tabs-mode -1)
+(delete-selection-mode 1) ; typying replaces selection
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 (add-hook 'text-mode-hook #'display-line-numbers-mode)
 (add-hook 'conf-mode-hook #'display-line-numbers-mode)
 (add-hook 'emacs-lisp-mode-hook #'outline-minor-mode)
 
-;;; packages
-(require 'package)
-(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/"))
-(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
-(setq package-archive-priorities '(("gnu" . 30)
-                                   ("nongnu" . 20)
-                                   ("melpa-stable" . 10)
-                                   ("melpa" . 0)))
+
 
 ;;; local modules
 (dolist (file '("terminal.el"
@@ -57,13 +61,26 @@
   :custom
   (elfeed-feeds '(("https://hnrss.org/frontpage" tech forums)
 		  ("https://www.phoronix.com/rss.php" foss news)
+		  ;; emacs/neovim
 		  ("https://lemmy.ml/feeds/c/emacs.xml?sort=Hot" emacs forums)
-		  ("https://lemmy.ml/feeds/c/nixos.xml?sort=Hot" nixos forums)
 		  ("https://programming.dev/feeds/c/emacs.xml?sort=Hot" emacs forums)
-		  ("https://programming.dev/feeds/c/nix.xml?sort=Hot" nixos forums)
 		  ("https://programming.dev/feeds/c/neovim.xml?sort=Hot" neovim forums)
-		  ("https://protesilaos.com/codelog.xml" emacs)
-		  ("https://sachachua.com/blog/feed/" emacs news))))
+		  ("https://protesilaos.com/codelog.xml" emacs blog)
+		  ("https://sachachua.com/blog/feed/" emacs blog)
+		  ;; linux
+		  ("https://lemmy.ml/feeds/c/nixos.xml?sort=Hot" nix forums)
+		  ("https://lemmy.ml/feeds/c/linux.xml?sort=Hot" emacs forums)
+		  ("https://programming.dev/feeds/c/nix.xml?sort=Hot" nix forums)
+                  ("https://programming.dev/feeds/c/linux.xml?sort=Hot" nix forums)
+                  ("https://lemmy.world/feeds/c/linux.xml?sort=Hot" privacy forums)
+                  ;; privacy
+		  ("https://lemmy.ml/feeds/c/privacy.xml?sort=Hot" privacy forums)
+		  ("https://programming.dev/feeds/c/privacy.xml?sort=Hot" privacy forums)
+		  ("https://lemmy.world/feeds/c/privacy.xml?sort=Hot" privacy forums)
+		  ("https://lemmy.ml/feeds/c/privacyguides.xml?sort=Hot" privacy forums)
+		  ("https://lemmy.world/feeds/c/proton.xml?sort=Hot" privacy forums)	
+		  )))
+
 
 (use-package dired
   :bind (:map dired-mode-map
@@ -105,8 +122,10 @@
 				(t . (bold 1.2))))
   (modus-themes-include-derivatives-mode 1)
   (modus-themes-load-theme 'modus-vivendi))
+
 (use-package ef-themes
   :ensure t)
+
 (use-package au-themes
   :ensure t)
 
