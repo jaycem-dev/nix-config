@@ -78,6 +78,10 @@ in
 
   environment.systemPackages = [ auroraPkgs.fex ];
 
+  # TODO: Retest nixpkgs Heroic once our pin includes the ARM64 store helper lookup fix.
+  # https://nixpk.gs/pr-tracker.html?pr=593389
+  services.flatpak.packages = [ "com.heroicgameslauncher.hgl" ];
+
   # Flutter's ARM64 engine looks here instead of using Fontconfig:
   # https://github.com/NixOS/nixpkgs/issues/573374
   fonts.fontDir.enable = true;
