@@ -92,7 +92,9 @@ in
 
   programs.steam = {
     enable = true;
-    package = auroraPkgs.steam.override { proton = null; };
+    package = auroraPkgs.steam.override {
+      extraEnv.STEAM_FORCE_DESKTOPUI_SCALING = "2.0";
+    };
   };
 
   boot.loader = {
