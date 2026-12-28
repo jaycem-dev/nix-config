@@ -194,7 +194,7 @@
     (+leader-key open-map "f" "Make frame" #'make-frame)
     (+leader-key open-map "F" "Select frame by name" #'select-frame-by-name)
     (+leader-key open-map "E" "Open Eshell" #'eshell)
-    (+leader-key open-map "t" "Open terminal at home" #'+open-ghostel)
+    (+leader-key open-map "t" "Open terminal" #'ghostel)
 
     ;; <leader> p --- project
     (+leader-key project-map "." "Browse project root" #'project-dired)

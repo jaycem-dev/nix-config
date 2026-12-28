@@ -226,7 +226,7 @@
 (keymap-global-set "C-c p" #'+copy-project-relative-file-path)
 (keymap-global-set "C-c P" #'+copy-file-path)
 (keymap-global-set "C-c r" #'recentf-open)
-(keymap-global-set "C-c T" #'+open-ghostel)
+(keymap-global-set "C-c T" #'ghostel)
 (keymap-global-set "C-c x" #'scratch-buffer)
 
 (keymap-global-set "C-c s"
