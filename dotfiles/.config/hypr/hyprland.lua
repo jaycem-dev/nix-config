@@ -1,7 +1,6 @@
 hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
     hl.exec_cmd("udiskie -t")
-    hl.exec_cmd("kitty --start-as=hidden")
     hl.exec_cmd("hex start")
     hl.exec_cmd("emacs --daemon")
 end)
