@@ -108,6 +108,7 @@
 ;;; UI
 ;; themes
 (use-package modus-themes
+  :ensure t ; Built-in Modus isn't on load-path.
   :config
   (setq modus-themes-italic-constructs t
 	modus-themes-mixed-fonts t
