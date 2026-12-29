@@ -9,9 +9,7 @@
         s = "overloadt(meta, s, 180)";
         d = "overloadt(alt, d, 180)";
         f = "overloadt(control, f, 180)";
-        c = "overloadt(meta, c, 180)";
         g = "overloadt(altgr, g, 180)";
-        m = "overloadt(meta, m, 180)";
         j = "overloadt(control, j, 180)";
         k = "overloadt(alt, k, 180)";
         l = "overloadt(meta, l, 180)";
