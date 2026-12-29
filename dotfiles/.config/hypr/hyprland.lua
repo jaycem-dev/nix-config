@@ -1,5 +1,4 @@
 hl.on("hyprland.start", function()
-    hl.exec_cmd("noctalia")
     hl.exec_cmd("udiskie -t")
     hl.exec_cmd("hex start")
     hl.exec_cmd("emacs --daemon")
@@ -79,6 +78,3 @@ hl.env("XCURSOR_SIZE", "24")
 -- Some files read config values, so load them after the base config.
 require("rules")
 require("keybinds")
-
--- For Noctalia Color templates
-require("noctalia").apply_theme()
