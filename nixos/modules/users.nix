@@ -1,7 +1,7 @@
 { pkgs, user, ... }: {
   users.users.${user} = {
     isNormalUser = true;
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
 
     extraGroups = [
       "video"

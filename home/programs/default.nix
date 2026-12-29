@@ -1,0 +1,23 @@
+{
+  imports = [
+    ./neovim
+    ./emacs
+    ./hyprland
+    ./kitty
+    ./beets.nix
+    ./browser.nix
+    ./desktop-items.nix
+    ./flatpak.nix
+    ./gaming.nix
+    ./sh.nix
+    ./stylix.nix
+    ./tmux.nix
+    ./apps.nix
+    ./cli.nix
+    ./ai.nix
+    ./dev.nix
+    ./quickshell
+    ./hyprlock.nix
+    ./herdr
+  ];
+}
