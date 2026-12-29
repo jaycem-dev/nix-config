@@ -65,10 +65,3 @@ require("statusline")
 require("picker")
 require("languages")
 require("keymaps")
-
--- Keep single quotes: Noctalia's apply.sh checks for this exact string.
--- stylua: ignore
-local ok, matugen = pcall(require, 'matugen')
-if ok then
-    matugen.setup()
-end

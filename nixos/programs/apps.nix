@@ -43,7 +43,6 @@
     moonlight-qt
     mpv
     nicotine-plus
-    noctalia
     pavucontrol
     photocraft
     proton-vpn
