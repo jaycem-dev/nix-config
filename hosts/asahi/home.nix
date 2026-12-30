@@ -4,6 +4,8 @@
 
   customSettings.theme.name = "vesper";
 
+  programs.waybar.settings.mainBar.backlight.device = "apple-panel-bl";
+
   # TODO: Retest nixpkgs Heroic once our pin includes the ARM64 store helper lookup fix.
   # https://nixpk.gs/pr-tracker.html?pr=593389
   services.flatpak.packages = [ "com.heroicgameslauncher.hgl" ];

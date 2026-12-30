@@ -7,7 +7,6 @@
         brightnessctl
         ddcutil
         libnotify
-        quickshell
       ];
     })
 
@@ -68,8 +67,8 @@
       name = "volume-osd";
       text = builtins.readFile ./volume-osd.sh;
       runtimeInputs = with pkgs; [
+        libnotify
         pulseaudio
-        quickshell
         wireplumber
       ];
     })

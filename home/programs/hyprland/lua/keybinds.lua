@@ -45,17 +45,10 @@ hl.bind(mod .. "v", function()
     }))
 end, { desc = "Switch focus between tiled and floating windows" })
 
-hl.bind(mod .. "space", hl.dsp.exec_cmd("qs -c custom ipc call launcher toggle"))
-hl.bind(
-    mod .. "d",
-    hl.dsp.exec_cmd("qs -c custom ipc call notifications dismiss"),
-    { desc = "Dismiss last notification" }
-)
-hl.bind(
-    mod .. "i",
-    hl.dsp.exec_cmd("qs -c custom ipc call notifications activate"),
-    { desc = "Activate last notification" }
-)
+hl.bind(mod .. "space", hl.dsp.exec_cmd("fuzzel"), { desc = "Open app launcher" })
+hl.bind(mod2 .. "b", hl.dsp.exec_cmd("pkill -SIGUSR1 -x waybar"), { desc = "Toggle Waybar" })
+hl.bind(mod .. "d", hl.dsp.exec_cmd("makoctl dismiss"), { desc = "Dismiss last notification" })
+hl.bind(mod .. "i", hl.dsp.exec_cmd("makoctl invoke && makoctl dismiss"), { desc = "Activate last notification" })
 -- Hex voice dictation (GlobalShortcuts portal)
 hl.bind(mod2 .. "d", hl.dsp.global("anomaly.hex:dictation"), { desc = "Hex dictation" })
 hl.bind(mod2 .. "q", hl.dsp.exec_cmd("hyprshutdown"))

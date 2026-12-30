@@ -23,7 +23,9 @@ present_brightness() {
     (( maximum > 0 && level <= maximum )) || return 0
 
     percentage=$(((level * 100 + maximum / 2) / maximum))
-    qs -c custom ipc call brightness present "$percentage" "$level" >/dev/null || true
+    notify-send --app-name="Desktop OSD" --category=osd \
+        --hint=string:x-canonical-private-synchronous:osd \
+        --hint="int:value:$percentage" "󰃠  $percentage%" || true
 }
 
 adjust_backlight() {

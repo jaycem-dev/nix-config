@@ -28,8 +28,3 @@ cd ~/Projects/nix-config
 `install.sh` runs [`nh`](https://github.com/nix-community/nh) through `nix run` for the initial system and home switches.
 
 After the initial rebuild, run `ns` from anywhere to switch the system. To switch Home Manager independently, run `nh home switch --backup-extension backup .#jay@<host>` from the checkout, using the matching profile above.
-
-## Software
-
-- Compositor and desktop shell: Hyprland, Quickshell
-- Main programs: Neovim, Emacs, Kitty

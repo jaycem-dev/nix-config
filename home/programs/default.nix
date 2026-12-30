@@ -8,6 +8,7 @@
     ./browser.nix
     ./desktop-items.nix
     ./flatpak.nix
+    ./fuzzel.nix
     ./gaming.nix
     ./sh.nix
     ./stylix.nix
@@ -16,7 +17,7 @@
     ./cli.nix
     ./ai.nix
     ./dev.nix
-    ./quickshell
+    ./waybar
     ./hyprlock.nix
     ./herdr
   ];
