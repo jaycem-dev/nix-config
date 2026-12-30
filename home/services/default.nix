@@ -1,6 +1,7 @@
 {
   imports = [
     ./hypridle.nix
+    ./mako.nix
   ];
 
   services = {

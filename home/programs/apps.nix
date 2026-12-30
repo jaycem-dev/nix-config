@@ -10,11 +10,8 @@
   };
 
   home.packages = with pkgs; [
-    fuzzel
-    mako
     nwg-look
     swaylock
-    waybar
     zapfast
     ente-desktop
     photocraft
