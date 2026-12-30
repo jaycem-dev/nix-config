@@ -92,7 +92,7 @@ for i = 1, 9 do
 end
 
 -- Music scratchpad (auto-spawned by rules.lua)
-hl.bind(mod .. "m", hl.dsp.workspace.toggle_special("music"))
+hl.bind(mod .. "m", hl.dsp.workspace.toggle_special("M"))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mod .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
