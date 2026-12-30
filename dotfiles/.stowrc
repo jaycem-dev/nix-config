@@ -1,5 +1,0 @@
---target=~
---no-folding
---ignore=.stowrc
---ignore=\.luarc\.json
---ignore=\.editorconfig
