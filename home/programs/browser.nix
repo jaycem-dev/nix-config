@@ -5,7 +5,6 @@
     extensions = [
       "ghmbeldphafepmbegfdlkpapadhbakde" # protonpass
       "eimadpbcbfnmbkopoojfekhnkhdbieeh" # dark reader
-      "hfjbmagddngcpeloejdejnfgbamkjaeg" # vimium
       "mnjggcdmjocbbbhaepdhchncahnbgone" # sponsorblock
     ];
   };
