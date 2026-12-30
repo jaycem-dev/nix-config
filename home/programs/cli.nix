@@ -41,8 +41,6 @@
     mupdf
     playerctl
     slurp
-    socat
-    stow
     tealdeer
     trash-cli
     unrar
