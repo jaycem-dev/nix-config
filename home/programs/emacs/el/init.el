@@ -99,7 +99,7 @@
 				(agenda-date . (variable-pitch regular 1.3))
 				(t . (bold 1.2))))
   (modus-themes-include-derivatives-mode 1)
-  (modus-themes-load-theme 'modus-vivendi))
+  (modus-themes-load-theme 'modus-vivendi-tritanopia))
 
 (use-package ef-themes)
 
