@@ -2,15 +2,17 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Nix flake for NixOS. `flake.nix` defines host names and their system architectures. Under `hosts/<host>/`, `default.nix` configures the NixOS system; hardware-specific settings also live in the host directory. Shared system modules, services, and programs are under `nixos/`; portable user configuration lives under `dotfiles/`, with XDG configs under `dotfiles/.config/`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees. Shell utilities belong in `dotfiles/.local/bin/`, which stow exposes at `~/.local/bin`.
+This repository is a Nix flake for NixOS and standalone Home Manager. `flake.nix` defines the hosts, their architectures, and the `jay@<host>` Home Manager profiles. Under `hosts/<host>/`, `default.nix` configures the NixOS system and `home.nix` configures the Home Manager profile; hardware-specific settings also live in the host directory.
+
+Shared system modules, services, and programs live under `nixos/`. Shared user programs and services live under `home/`, where Home Manager modules manage user and XDG configuration. Put shell utilities in `home/scripts/` and package them in `home/scripts/default.nix` with `pkgs.writeShellApplication`. Shared Stylix themes live under `themes/`; hosts select one through `customSettings.theme.name` in `home.nix`. Keep host-only changes in the relevant host directory and reusable configuration in the shared trees.
 
 ## Build, Test, and Development Commands
 
 - `nix flake check` evaluates the flake outputs and catches many evaluation errors.
 - `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` evaluates a host's system derivation.
 - `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` builds a host's system configuration without activating it.
-
-Validate NixOS changes by evaluating or building the affected host's top-level output with the commands above.
+- `nix eval .#homeConfigurations.jay@<host>.activationPackage.drvPath` evaluates a host's standalone Home Manager profile.
+- `nix build .#homeConfigurations.jay@<host>.activationPackage` builds a host's Home Manager profile without activating it.
 
 Use `nix-shell -p <package>` to get a tool temporarily without adding it to the configuration; for example, `nix-shell -p stylua`.
 
@@ -20,7 +22,7 @@ Follow `.editorconfig`: use spaces and four-space indentation. Format Nix files 
 
 ## Testing Guidelines
 
-For module changes, use `nix flake check` or the affected host's top-level evaluation or non-activating build.
+For NixOS module changes, evaluate or build the affected host's system output. For Home Manager module changes, evaluate or build the affected standalone Home Manager profile. Use the commands above.
 
 ## Commit & Pull Request Guidelines
 
