@@ -2,6 +2,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("udiskie -t")
     hl.exec_cmd("hex start")
     hl.exec_cmd("emacs --daemon")
+    hl.exec_cmd("awww-daemon")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY && systemctl --user start hyprpolkitagent.service")
 end)
 
 -- Speed up global and workspace animations
