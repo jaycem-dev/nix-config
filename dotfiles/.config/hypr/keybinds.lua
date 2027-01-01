@@ -45,20 +45,18 @@ hl.bind(mod .. "v", function()
     }))
 end, { desc = "Switch focus between tiled and floating windows" })
 
-hl.bind(mod .. "space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-hl.bind(mod .. "p", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
-hl.bind(mod2 .. "b", hl.dsp.exec_cmd("noctalia msg bar-toggle"))
-hl.bind(mod .. "i", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"))
-hl.bind(
-    mod .. "d",
-    hl.dsp.exec_cmd("noctalia msg notification-clear-active"),
-    { desc = "Dismiss active notifications" }
-)
-hl.bind(mod2 .. "s", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
-
+hl.bind(mod .. "space", hl.dsp.exec_cmd("fuzzel"), { desc = "Open app launcher" })
+hl.bind(mod2 .. "b", hl.dsp.exec_cmd("pkill -SIGUSR1 -x waybar"), { desc = "Toggle Waybar" })
+hl.bind(mod .. "d", hl.dsp.exec_cmd("makoctl dismiss"), { desc = "Dismiss last notification" })
+hl.bind(mod .. "i", hl.dsp.exec_cmd("makoctl invoke && makoctl dismiss"), { desc = "Activate last notification" })
 -- Hex voice dictation (GlobalShortcuts portal)
 hl.bind(mod2 .. "d", hl.dsp.global("anomaly.hex:dictation"), { desc = "Hex dictation" })
 hl.bind(mod2 .. "q", hl.dsp.exec_cmd("hyprshutdown"))
+hl.bind(
+    mod2 .. "s",
+    hl.dsp.exec_cmd([[sh -c 'region=$(slurp) && grim -g "$region" - | wl-copy --type image/png']]),
+    { desc = "Screenshot region to clipboard" }
+)
 
 hl.bind(mod2 .. "g", utils.spawn_or_focus("steam"))
 hl.bind(mod .. "b", utils.spawn_or_focus("brave-origin"))
@@ -72,13 +70,13 @@ hl.bind(
         title = "main",
     })
 )
-
 hl.bind(
     mod .. "t",
     utils.spawn_or_focus({
         cmd = [[emacsclient -c -n -F '((title . "emacs-terminal"))' --eval '(ghostel)']],
         title = "emacs-terminal",
-    })
+    }),
+    { desc = "Open or focus Ghostel" }
 )
 
 for i = 1, 9 do
@@ -87,40 +85,56 @@ for i = 1, 9 do
 end
 
 -- Music scratchpad (auto-spawned by rules.lua)
-hl.bind(mod .. "m", hl.dsp.workspace.toggle_special("music"))
+hl.bind(mod .. "m", hl.dsp.workspace.toggle_special("M"))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mod .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("noctalia msg media next"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("noctalia msg media toggle"), { locked = true })
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("noctalia msg mic-mute"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), { locked = true, repeating = true })
+-- Laptop multimedia keys for volume and brightness
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind(
+    "XF86AudioRaiseVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+    { locked = true, repeating = true }
+)
+hl.bind(
+    "XF86AudioLowerVolume",
+    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+    { locked = true, repeating = true }
+)
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
+hl.bind(
+    "XF86MonBrightnessUp",
+    hl.dsp.exec_cmd("brightnessctl --class=backlight --exponent=4 --min-value=2 set 5%+"),
+    { locked = true, repeating = true }
+)
+hl.bind(
+    "XF86MonBrightnessDown",
+    hl.dsp.exec_cmd("brightnessctl --class=backlight --exponent=4 --min-value=2 set 5%-"),
+    { locked = true, repeating = true }
+)
 hl.bind(
     "SHIFT + XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("noctalia msg brightness-up 20"),
+    hl.dsp.exec_cmd("brightnessctl --class=backlight --exponent=4 --min-value=2 set 20%+"),
     { locked = true, repeating = true }
 )
 hl.bind(
     "SHIFT + XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("noctalia msg brightness-down 20"),
+    hl.dsp.exec_cmd("brightnessctl --class=backlight --exponent=4 --min-value=2 set 20%-"),
     { locked = true, repeating = true }
 )
 hl.bind(
     "CTRL + XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("noctalia msg brightness-up 1"),
+    hl.dsp.exec_cmd("brightnessctl --class=backlight --exponent=4 --min-value=2 set 1%+"),
     { locked = true, repeating = true }
 )
 hl.bind(
     "CTRL + XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("noctalia msg brightness-down 1"),
+    hl.dsp.exec_cmd("brightnessctl --class=backlight --exponent=4 --min-value=2 set 1%-"),
     { locked = true, repeating = true }
 )
 

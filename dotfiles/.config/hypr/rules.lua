@@ -87,7 +87,7 @@ hl.workspace_rule({ workspace = "s[true]", gaps_out = 50 })
 
 -- scratchpads https://wiki.hypr.land/configuring/code-snippets/#launching-programs-on-workspace-creation
 local workspace_programs = {
-    ["special:music"] = utils.webapp_cmd("open.spotify.com"),
+    ["special:M"] = utils.webapp_cmd("open.spotify.com"),
 }
 hl.on("workspace.created", function(ws)
     local workspace = ws.addressable_name
@@ -97,10 +97,3 @@ hl.on("workspace.created", function(ws)
     end
     hl.exec_cmd(cmd, { workspace = workspace .. " silent" })
 end)
-
--- hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = 0, gaps_in = 0 })
--- hl.workspace_rule({ workspace = "f[1]s[false]", gaps_out = 0, gaps_in = 0 })
--- hl.window_rule({ match = { float = false, workspace = "w[tv1]s[false]" }, border_size = 0 })
--- hl.window_rule({ match = { float = false, workspace = "w[tv1]s[false]" }, rounding = 0 })
--- hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, border_size = 0 })
--- hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, rounding = 0 })

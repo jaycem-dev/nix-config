@@ -13,7 +13,7 @@ hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@72" })
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
--- auto scroll on middle mouse button
+-- Auto scroll on middle mouse button
 hl.device({
     name = "my-mouse",
     scroll_method = "on_button_down",
@@ -29,8 +29,8 @@ hl.config({
         kb_layout = "us",
         kb_variant = "colemak_dh_iso",
         kb_options = "caps:escape",
-        repeat_rate = 30,
-        repeat_delay = 400,
+        repeat_rate = 50,
+        repeat_delay = 300,
         follow_mouse = 1,
         touchpad = {
             tap_to_click = false,
