@@ -32,8 +32,6 @@
     ente-desktop
     file-roller # archive manager used by thunar-archive-plugin
     freetube
-    herdr-core
-    herdr-desktop
     hyprshutdown
     imv
     jellyfin-desktop

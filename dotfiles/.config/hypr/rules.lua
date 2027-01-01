@@ -47,7 +47,7 @@ hl.window_rule({
     workspace = 2,
 })
 hl.window_rule({
-    match = { class = "kitty|herdr-app" },
+    match = { class = "kitty" },
     workspace = 3,
 })
 hl.window_rule({

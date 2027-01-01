@@ -19,6 +19,5 @@
     ./waybar
     ./hyprlock.nix
     ./terminal.nix
-    ./herdr
   ];
 }
