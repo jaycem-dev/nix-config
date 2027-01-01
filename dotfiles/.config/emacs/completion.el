@@ -3,12 +3,14 @@
 ;;; opts
 ;; TODO: See alternative. This could interfere with other completions
 (setopt completion-eager-display nil ; don't open suggestion windows automatically when on minibuffer.
-	icomplete-vertical-render-prefix-indicator t) 
+	icomplete-vertical-render-prefix-indicator t)
 (fido-vertical-mode 1)
 (keymap-set icomplete-fido-mode-map "SPC" #'self-insert-command) ; insert spc instead of completion
 
 (use-package orderless
   :ensure t
+  ;; Load Orderless to register its style even though :hook implies deferral.
+  :demand t
   :custom
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file (styles partial-completion))))

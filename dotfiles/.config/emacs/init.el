@@ -15,11 +15,11 @@
       auto-save-default nil
       make-backup-files nil
       create-lockfiles nil
-      display-line-numbers-type 'relative
       mouse-autoselect-window t
       display-time-default-load-average nil
       display-line-numbers-current-absolute t)
 (setq-default display-line-numbers-width 3)
+(setq-default indent-tabs-mode nil)
 (setq custom-file (locate-user-emacs-file "custom.el"))
 
 ;;; modes
@@ -30,11 +30,9 @@
 (pixel-scroll-precision-mode 1)
 (save-place-mode 1)
 (display-time-mode 1)
-(display-battery-mode 1)
 (savehist-mode 1)
 (recentf-mode 1)
 (repeat-mode 1)
-(indent-tabs-mode -1)
 (delete-selection-mode 1) ; typying replaces selection
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -66,7 +64,7 @@
 		  ("https://programming.dev/feeds/c/privacy.xml?sort=Hot" privacy forums)
 		  ("https://lemmy.world/feeds/c/privacy.xml?sort=Hot" privacy forums)
 		  ("https://lemmy.ml/feeds/c/privacyguides.xml?sort=Hot" privacy forums)
-		  ("https://lemmy.world/feeds/c/proton.xml?sort=Hot" privacy forums)	
+		  ("https://lemmy.world/feeds/c/proton.xml?sort=Hot" privacy forums)
 		  )))
 
 
@@ -110,7 +108,7 @@
 				(agenda-date . (variable-pitch regular 1.3))
 				(t . (bold 1.2))))
   (modus-themes-include-derivatives-mode 1)
-  (modus-themes-load-theme 'modus-vivendi))
+  (modus-themes-load-theme 'modus-vivendi-tritanopia))
 
 (use-package ef-themes
   :ensure t)
@@ -238,7 +236,6 @@
   :prefix t
   "TAB" #'tab-bar-mode
   "c" #'global-display-fill-column-indicator-mode
-  "e" #'evil-mode
   "f" #'flymake-mode
   "l" #'display-line-numbers-mode
   "t" #'+toggle-ghostel
@@ -255,12 +252,75 @@
         which-key-add-column-padding 5)
   (which-key-mode 1))
 
+(defun +change-inner-scan-pair (position opening closing)
+  "Find the OPENING and CLOSING around the delimiter at POSITION."
+  (let* ((character (char-after position))
+         (state (syntax-ppss position))
+         (quote-p (eq opening closing))
+         ;; A closing quote gets its opener from the parser's string state.
+         (string-start (and quote-p (nth 3 state) (nth 8 state)))
+         (from (or string-start position))
+         (forward (eq (char-after from) opening)))
+    (when (and (memq character (list opening closing))
+               (not (nth 5 state))
+               (if string-start forward (not (nth 8 state)))
+               (or (not quote-p) string-start
+                   (nth 3 (syntax-ppss (1+ position)))))
+      (let* ((other (condition-case nil
+                        (if forward
+                            (scan-sexps from 1)
+                          (scan-sexps (1+ from) -1))
+                      (scan-error nil)))
+             (start (if forward from other))
+             (end (if forward other (1+ from))))
+        (when (and start end
+                   (eq (char-after start) opening)
+                   (eq (char-before end) closing)
+                   (or (not string-start) (= position (1- end))))
+          (cons start (1- end)))))))
+
+(defun +change-inner (opening)
+  "Kill the contents of the innermost or nearest OPENING pair.
+Use the mode's syntax for pairs around point or touching this line."
+  (interactive (list (read-char-choice "Change inside: " '(?\" ?' ?\( ?\[ ?\{))))
+  ;; TODO: Only single quotes may need special handling in Fundamental mode.
+  (let* ((quote-p (eq (char-syntax opening) ?\"))
+         (closing (if quote-p opening (matching-paren opening)))
+         (origin (point))
+         (line-start (line-beginning-position))
+         (line-end (line-end-position))
+         nearest distance)
+    (unless closing
+      (user-error "No delimiter syntax for %c in this mode" opening))
+    (save-excursion
+      (let* ((state (syntax-ppss origin))
+             (candidates (if quote-p
+                             (when (nth 3 state) (list (nth 8 state)))
+                           (nth 9 state)))
+             (delimiters (rx-to-string `(any ,opening ,closing))))
+        (goto-char line-start)
+        (while (re-search-forward delimiters line-end t)
+          (push (match-beginning 0) candidates))
+        (dolist (position candidates)
+          (when-let* ((pair (+change-inner-scan-pair position opening closing)))
+            (let ((gap (max 0 (- (car pair) origin) (- origin (cdr pair)))))
+              (when (or (null nearest)
+                        (< gap distance)
+                        (and (= gap distance) (> (car pair) (car nearest))))
+                (setq nearest pair
+                      distance gap)))))))
+    (unless nearest
+      (user-error "No matching %c%c pair nearby" opening closing))
+    (kill-region (1+ (car nearest)) (cdr nearest))
+    (goto-char (1+ (car nearest)))))
+
+(keymap-global-set "C-c i" #'+change-inner)
+
 ;;; local files
 (load custom-file 'noerror 'nomessage)
 (dolist (file '("terminal.el"
                 "programming.el"
                 "completion.el"
                 "org.el"
-                "agents.el"
-                "evil-binds.el"))
+                "agents.el"))
   (load (expand-file-name file user-emacs-directory) nil 'nomessage))
