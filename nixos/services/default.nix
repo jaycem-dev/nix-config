@@ -9,6 +9,7 @@
   imports = [
     ./dns.nix
     ./homelab.nix
+    ./hypridle.nix
     ./keyd.nix
   ];
 

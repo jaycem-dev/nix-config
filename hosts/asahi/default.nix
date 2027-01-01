@@ -1,6 +1,7 @@
 {
   aurora,
   config,
+  lib,
   ...
 }:
 let
@@ -81,6 +82,13 @@ in
   };
 
   environment.systemPackages = [ auroraPkgs.fex ];
+
+  environment.etc."xdg/hypr/hypridle.conf".text = lib.mkAfter ''
+    listener {
+      timeout = 300
+      on-timeout = ${lib.getExe' config.systemd.package "systemctl"} suspend
+    }
+  '';
 
   # Flutter's ARM64 engine looks here instead of using Fontconfig:
   # https://github.com/NixOS/nixpkgs/issues/573374

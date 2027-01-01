@@ -10,13 +10,6 @@
   # https://nixpk.gs/pr-tracker.html?pr=593389
   services.flatpak.packages = [ "com.heroicgameslauncher.hgl" ];
 
-  services.hypridle.settings.listener = [
-    {
-      timeout = 300;
-      on-timeout = "systemctl suspend";
-    }
-  ];
-
   # ASAHI DISPLAY ISSUE WORKAROUND
   # Xwayland is scaled by the compositor at fractional scales, which blurs
   # X11 clients. Render it at native pixels and let the clients scale.
