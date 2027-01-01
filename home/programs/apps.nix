@@ -43,5 +43,6 @@
     jetbrains-mono
     geist-font
     nerd-fonts.symbols-only
+    font-awesome
   ];
 }

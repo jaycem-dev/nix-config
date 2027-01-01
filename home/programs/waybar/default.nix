@@ -19,33 +19,32 @@
       tray.spacing = 10;
 
       modules-left = [
-        "clock"
-        "tray"
+        "hyprland/workspaces"
+        "hyprland/submap"
       ];
 
       modules-center = [
-        "hyprland/workspaces"
+        "power-profiles-daemon"
+        "clock"
+        "idle_inhibitor"
       ];
 
       modules-right = [
-        "power-profiles-daemon"
-        "idle_inhibitor"
+        "tray"
         "privacy"
-
         "network"
         "bluetooth"
         "pulseaudio"
         "battery"
-
       ];
 
       "hyprland/workspaces" = {
         show-special = true;
-        persistent-workspaces."*" = 9;
+        persistent-workspaces."*" = 5;
       };
 
       clock = {
-        format = "{:%a %d, %H:%M}";
+        format = "{:%A %d, %H:%M}";
         tooltip-format = "<tt>{calendar}</tt>";
         calendar = {
           mode = "month";
@@ -68,23 +67,23 @@
       power-profiles-daemon = {
         format = "{icon}";
         format-icons = {
-          performance = "󰓅";
-          balanced = "󰗑";
-          power-saver = "󰌪";
+          performance = "";
+          balanced = "";
+          power-saver = "";
         };
       };
 
       pulseaudio = {
         format = "{icon} {volume}%";
         on-click = "pavucontrol";
-        format-muted = "󰝟";
+        format-muted = "";
         format-icons = {
-          headphone = "󰋋";
-          headset = "󰋎";
+          headphone = "";
+          headset = "";
           default = [
-            "󰕿"
-            "󰖀"
-            "󰕾"
+            ""
+            ""
+            ""
           ];
         };
       };
@@ -93,51 +92,48 @@
         format = "{icon} {capacity}%";
         states.critical = 20;
         format-icons = {
-          charging = "󱐋";
+          charging = "";
           default = [
-            "󰁻"
-            "󰁽"
-            "󰁿"
-            "󰂁"
-            "󰁹"
+            ""
+            ""
+            ""
+            ""
+            ""
           ];
         };
       };
 
       network = {
-        format-wifi = "󰖩";
-        format-ethernet = "󰈀";
-        format-linked = "󱎔";
-        format-disconnected = "󰀦";
+        format-wifi = "";
+        format-ethernet = "";
+        format-linked = "";
+        format-disconnected = "";
         on-click = "foot --app-id impala impala";
       };
 
       idle_inhibitor = {
         format = "{icon}";
         format-icons = {
-          activated = "󰅶";
-          deactivated = "󰛊";
+          default = "";
         };
       };
 
       bluetooth = {
-        format = "󰂯";
-        format-off = "󰂲";
-        format-connected = "󰂰";
+        format = "";
+        format-connected = " {device_battery_percentage}%";
         on-click = "foot --app-id bluetui bluetui";
+        tooltip-format = "{controller_alias}\t{controller_address}\n\n{num_connections} connected";
+        tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
+        tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
+        tooltip-format-enumerate-connected-battery = "{device_alias}\t{device_address}\t{device_battery_percentage}%";
       };
     };
 
     style = lib.mkAfter ''
       * {
-          font-family: "${config.stylix.fonts.monospace.name}", "Symbols Nerd Font Mono";
+          font-family: "${config.stylix.fonts.monospace.name}", "Font Awesome 7 Free", "Font Awesome 7 Brands";
           border-radius: ${toString config.customSettings.theme.borderRadius}px;
       }
-
-      window#waybar {
-          background-color: ${config.stylix.targets.waybar.background};
-      }
-
       ${builtins.readFile ./style.css}
     '';
   };

@@ -1,16 +1,26 @@
 * {
     min-height: 0;
+    min-width: 0;
 }
 
 window#waybar {
+    background-color: @base00;
     color: @base05;
     border-radius: 0;
 }
 
-tooltip {
+#tray {
     background-color: @base01;
-    border: 1px solid @base0D;
-    color: @base05;
+}
+
+#tray,
+#submap {
+    padding: 0 10px;
+}
+
+#submap {
+    background-color: @base0C;
+    color: @base00;
 }
 
 #battery.critical,
@@ -21,20 +31,24 @@ tooltip {
 .modules-left,
 .modules-center,
 .modules-right {
-    padding: 0 10px;
+    padding: 0 5px;
 }
 
 #workspaces button {
     padding: 0 5px;
-    color: @base05;
-    min-width: 0;
 }
 
-#workspaces button.empty {
-    color: @base03;
+#workspaces button.empty,
+#bluetooth.off {
+    color: @base04l;
+}
+
+#workspaces button.active,
+#power-profiles-daemon.performance,
+#idle_inhibitor.activated {
+    color: @base0D;
 }
 
 #workspaces button.active {
-    background-color: @base0D;
-    color: @base00;
+    border-bottom: 1px solid @base0D;
 }

@@ -1,13 +1,14 @@
 { config, ... }:
 {
+  programs.rofi.enable = true;
   programs.fuzzel = {
     enable = true;
     settings = {
       main = {
         terminal = "foot -a '{cmd}' -T '{cmd}' {cmd}";
-        width = 40;
-        lines = 20;
-        line-height = 20;
+        width = 30;
+        lines = 15;
+        line-height = 30;
       };
       border = {
         width = 2;
