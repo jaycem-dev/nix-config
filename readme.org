@@ -1,0 +1,32 @@
+* Nix Config
+
+My NixOS setup with standalone Home Manager. Each [[file:hosts/][host]] has a system configuration and a separate Home Manager profile.
+I use Colemak-DH-ISO keyboard layout by default, you can change this in [[file:nixos/services/default.nix][the system config]] and [[file:home/programs/hyprland/lua/main.lua][Hyprland]]
+
+*IMPORTANT*
+New NixOS installs usually require copying =/etc/nixos/hardware-configuration.nix= to the host directory or you won't be able to boot.
+
+* Install
+
+Choose a =<host>=, defined in [[file:hosts/][host configurations]].
+
+| Host      | Architecture | Home Manager  |
+| --------- | ------------ | ------------- |
+| desktop   | x86_64       | jay@desktop   |
+| asahi     | aarch64      | jay@asahi     |
+
+Clone with nix-shell
+#+begin_src bash
+  nix-shell -p git emacs
+  git clone https://github.com/jaycem-dev/nix-config ~/Projects/nix-config && cd ~/Projects/nix-config
+#+end_src
+
+
+Modify the config if necessary, then activate the system and home profiles:
+#+begin_src bash
+  ./install.sh <host>
+#+end_src
+
+=install.sh= runs [[https://github.com/nix-community/nh][nh]] through =nix run= for the initial system and home switches.
+
+After setup, run =ns= to switch NixOS or =hs= to switch Home Manager from anywhere. Both use the configured flake by default. To select a configuration explicitly from the checkout, run =ns .#<host>= or =hs .#jay@<host>=. =hs= uses =backup= as the backup extension.
