@@ -22,7 +22,6 @@
 (pixel-scroll-precision-mode 1)
 (save-place-mode 1)
 (display-time-mode 1)
-(display-battery-mode 1)
 (savehist-mode 1)
 (recentf-mode 1)
 (repeat-mode 1)
@@ -309,6 +308,5 @@ Use the mode's syntax for pairs around point or touching this line."
                 "programming.el"
                 "completion.el"
                 "org.el"
-                "agents.el"
-                "evil-binds.el"))
+                "agents.el"))
   (load (expand-file-name file user-emacs-directory) nil 'nomessage))
