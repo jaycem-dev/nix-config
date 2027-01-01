@@ -1,6 +1,7 @@
 [
   {
     "backlight": {
+      // Asahi's internal panel. Omit this on hosts that should auto-detect the device.
       "device": "apple-panel-bl",
       "format": " {percent}%"
     },
