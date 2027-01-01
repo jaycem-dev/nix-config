@@ -51,7 +51,11 @@
     transmission_4-gtk
     udiskie
     vectorcraft
+    waybar
     zapfast
     zed-editor
   ];
+
+  systemd.packages = [ pkgs.waybar ];
+  systemd.user.services.waybar.wantedBy = [ "graphical-session.target" ];
 }

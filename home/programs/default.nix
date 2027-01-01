@@ -15,7 +15,6 @@
     ./cli.nix
     ./ai.nix
     ./dev.nix
-    ./waybar
     ./hyprlock.nix
     ./terminal.nix
   ];
