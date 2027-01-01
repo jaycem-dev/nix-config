@@ -16,12 +16,15 @@ let
   ];
 in
 {
-  services.emacs.enable = true;
+  services.emacs = {
+    enable = true;
+    defaultEditor = true;
+    startWithUserSession = "graphical";
+  };
 
   programs.emacs = {
     enable = true;
-    # pure GTK build, runs natively on Wayland
-    package = pkgs.emacs-pgtk;
+    package = pkgs.emacs-pgtk; # wayland build
 
     extraPackages = epkgs: [
       epkgs.agent-shell

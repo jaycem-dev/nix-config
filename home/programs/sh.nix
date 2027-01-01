@@ -2,7 +2,6 @@
 {
   home = {
     sessionVariables = {
-      EDITOR = "nvim";
       TERMINAL = "foot";
       PAGER = "nvim +Man!";
     };
