@@ -40,7 +40,7 @@ window#waybar {
 
 #workspaces button.empty,
 #bluetooth.off {
-    color: @base04l;
+    color: @base03;
 }
 
 #workspaces button.active,
