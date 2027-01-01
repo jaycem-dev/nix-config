@@ -51,6 +51,7 @@
     transmission_4-gtk
     udiskie
     vectorcraft
+    waybar
     zapfast
     zed-editor
   ];

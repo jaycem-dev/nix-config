@@ -9,7 +9,6 @@
   };
 
   home.packages = with pkgs; [
-    waybar
     nwg-look
     swaylock
     zapfast
