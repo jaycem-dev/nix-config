@@ -1,4 +1,5 @@
 hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
     hl.exec_cmd("udiskie -t")
     hl.exec_cmd("hex start")
     hl.exec_cmd("emacs --daemon")
