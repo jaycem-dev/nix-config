@@ -5,6 +5,7 @@
   ];
 
   services = {
+    awww.enable = true;
     udiskie.enable = true;
     playerctld.enable = true;
     kdeconnect.enable = true;

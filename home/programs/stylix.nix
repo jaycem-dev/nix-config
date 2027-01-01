@@ -36,8 +36,8 @@ in
     base16Scheme = theme.base16Scheme;
     polarity = theme.polarity;
     image = pkgs.fetchurl { inherit (theme.image) url hash; };
-
     targets.fzf.enable = false; # Environment variables only update on logout.
+    targets.hyprland.hyprpaper.enable = false; # uses too much ram and it's auto enabled
 
     opacity = {
       applications = config.customSettings.theme.opacity;
