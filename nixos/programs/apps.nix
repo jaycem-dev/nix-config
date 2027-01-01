@@ -26,6 +26,7 @@
   environment.systemPackages = with pkgs; [
     anki
     anomaly-hex
+    awww
     dnsmasq # libvirt networking
     emacs-pgtk
     ente-desktop
