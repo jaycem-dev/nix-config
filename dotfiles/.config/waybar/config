@@ -1,0 +1,123 @@
+[
+  {
+    "backlight": {
+      "device": "apple-panel-bl",
+      "format": " {percent}%"
+    },
+    "battery": {
+      "format": "{icon} {capacity}%",
+      "format-icons": {
+        "charging": "",
+        "default": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "states": {
+        "critical": 20
+      }
+    },
+    "bluetooth": {
+      "format": "",
+      "format-connected": " {device_battery_percentage}%",
+      "on-click": "foot --app-id bluetui bluetui",
+      "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+      "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+      "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+      "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+    },
+    "blur": true,
+    "clock": {
+      "actions": {
+        "on-click-right": "mode",
+        "on-scroll-down": "shift_down",
+        "on-scroll-up": "shift_up"
+      },
+      "calendar": {
+        "first-day-of-week": 1,
+        "format": {
+          "months": "<span color='#ffc799'><b>{}</b></span>",
+          "today": "<span color='#ffcfa8'><b><u>{}</u></b></span>",
+          "weekdays": "<span color='#7be8d5'><b>{}</b></span>"
+        },
+        "mode": "month",
+        "on-scroll": 1
+      },
+      "format": "{:%A %d, %H:%M}",
+      "on-click": "brave-origin --app=https://calendar.proton.me",
+      "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "height": 25,
+    "hyprland/workspaces": {
+      "persistent-workspaces": {
+        "*": 5
+      },
+      "show-special": true
+    },
+    "idle_inhibitor": {
+      "format": "{icon}",
+      "format-icons": {
+        "default": ""
+      }
+    },
+    "layer": "top",
+    "modules-center": [
+      "power-profiles-daemon",
+      "clock",
+      "idle_inhibitor"
+    ],
+    "modules-left": [
+      "hyprland/workspaces",
+      "tray",
+      "hyprland/submap"
+    ],
+    "modules-right": [
+      "privacy",
+      "network",
+      "backlight",
+      "bluetooth",
+      "pulseaudio",
+      "battery"
+    ],
+    "network": {
+      "format-disconnected": "",
+      "format-ethernet": "",
+      "format-linked": "",
+      "format-wifi": "",
+      "on-click": "foot --app-id impala impala"
+    },
+    "position": "bottom",
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "format-icons": {
+        "balanced": "",
+        "performance": "",
+        "power-saver": ""
+      }
+    },
+    "privacy": {
+      "icon-spacing": 10
+    },
+    "pulseaudio": {
+      "format": "{icon} {volume}%",
+      "format-icons": {
+        "default": [
+          "",
+          "",
+          ""
+        ],
+        "headphone": "",
+        "headset": ""
+      },
+      "format-muted": "",
+      "on-click": "pavucontrol"
+    },
+    "spacing": 15,
+    "tray": {
+      "spacing": 10
+    }
+  }
+]

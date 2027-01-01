@@ -1,0 +1,51 @@
+@import "colors.css";
+
+* {
+    font-family: "Geist Mono", "Font Awesome 7 Free", "Font Awesome 7 Brands";
+    font-size: 10pt;
+    border-radius: 0px;
+    min-height: 0;
+    min-width: 0;
+}
+
+window#waybar {
+    background-color: @base00;
+    color: @base05;
+    border-radius: 0;
+}
+
+#submap {
+    padding: 0 10px;
+    background-color: @base0C;
+    color: @base00;
+}
+
+#battery.critical,
+#privacy {
+    color: @base08;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: 0 5px;
+}
+
+#workspaces button {
+    padding: 0 5px;
+}
+
+#workspaces button.empty,
+#bluetooth.off {
+    color: @base03;
+}
+
+#workspaces button.active,
+#power-profiles-daemon.performance,
+#idle_inhibitor.activated {
+    color: @base0D;
+}
+
+#workspaces button.active {
+    border-bottom: 1px solid @base0D;
+}
