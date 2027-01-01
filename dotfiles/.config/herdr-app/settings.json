@@ -1,0 +1,9 @@
+{
+    "font": "Geist Mono",
+    "font_ligatures": true,
+    "theme": "graphite",
+    "telemetry": false,
+    "sounds": {
+        "enabled": true
+    }
+}
