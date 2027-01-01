@@ -9,6 +9,7 @@
     gcc # provides cc and c++ for building Tree-sitter grammars
     gh
     git
+    git-lfs
     grok-build
     lazygit
     nodejs # provides npm

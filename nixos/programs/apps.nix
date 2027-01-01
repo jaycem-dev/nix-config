@@ -32,16 +32,21 @@
     ente-desktop
     file-roller # archive manager used by thunar-archive-plugin
     freetube
+    fuzzel
+    hyprpolkitagent
     hyprshutdown
+    hyprsunset
     imv
     jellyfin-desktop
     kitty
     # libreoffice
     localsend
     lollypop
+    mako
     moonlight-qt
     mpv
     nicotine-plus
+    nwg-look
     pavucontrol
     photocraft
     proton-vpn
