@@ -1,6 +1,5 @@
 {
   imports = [
-    ./neovim
     ./emacs
     ./hyprland
     ./beets.nix
