@@ -1,3 +1,4 @@
+{ lib, pkgs, ... }:
 {
   home = {
     sessionVariables = {
@@ -13,6 +14,8 @@
       gs = "git status";
       gP = "git push";
       oc = "opencode";
+      ns = "${lib.getExe pkgs.nh} os switch --accept-flake-config";
+      hs = "${lib.getExe pkgs.nh} home switch --accept-flake-config -b backup";
       gc = "git commit -m";
       rm = "trash";
       cp = "cp -i";

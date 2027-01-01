@@ -27,4 +27,4 @@ cd ~/Projects/nix-config
 
 `install.sh` runs [`nh`](https://github.com/nix-community/nh) through `nix run` for the initial system and home switches.
 
-After the initial rebuild, run `ns` from anywhere to switch the system. To switch Home Manager independently, run `nh home switch --backup-extension backup .#jay@<host>` from the checkout, using the matching profile above.
+After setup, run `ns` to switch NixOS or `hs` to switch Home Manager from anywhere. Both use the configured flake by default. To select a configuration explicitly from the checkout, run `ns .#<host>` or `hs .#jay@<host>`. `hs` uses `backup` as the backup extension.
