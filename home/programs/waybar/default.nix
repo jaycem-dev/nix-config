@@ -20,6 +20,7 @@
 
       modules-left = [
         "hyprland/workspaces"
+        "tray"
         "hyprland/submap"
       ];
 
@@ -30,9 +31,9 @@
       ];
 
       modules-right = [
-        "tray"
         "privacy"
         "network"
+        "backlight"
         "bluetooth"
         "pulseaudio"
         "battery"
@@ -42,6 +43,8 @@
         show-special = true;
         persistent-workspaces."*" = 5;
       };
+
+      backlight.format = " {percent}%";
 
       clock = {
         format = "{:%A %d, %H:%M}";

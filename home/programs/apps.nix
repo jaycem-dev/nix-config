@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }: {
+{ pkgs, ... }: {
   programs = {
     anki.enable = true;
     freetube.enable = true;
@@ -6,7 +6,6 @@
     zed-editor.enable = true;
     # libreoffice.enable = true;
     imv.enable = true;
-    foot.enable = true;
   };
 
   home.packages = with pkgs; [
@@ -39,7 +38,6 @@
     })
 
     # fonts
-    font-awesome
     jetbrains-mono
     geist-font
     nerd-fonts.symbols-only

@@ -9,11 +9,6 @@ window#waybar {
     border-radius: 0;
 }
 
-#tray {
-    background-color: @base01;
-}
-
-#tray,
 #submap {
     padding: 0 10px;
 }

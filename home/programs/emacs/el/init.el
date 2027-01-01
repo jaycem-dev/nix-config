@@ -6,7 +6,6 @@
       auto-save-default nil
       make-backup-files nil
       create-lockfiles nil
-      display-line-numbers-type 'relative
       mouse-autoselect-window t
       display-time-default-load-average nil
       display-line-numbers-current-absolute t)

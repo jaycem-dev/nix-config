@@ -3,7 +3,6 @@
     ./neovim
     ./emacs
     ./hyprland
-    ./kitty
     ./beets.nix
     ./browser.nix
     ./desktop-items.nix
@@ -19,6 +18,7 @@
     ./dev.nix
     ./waybar
     ./hyprlock.nix
+    ./terminal.nix
     ./herdr
   ];
 }
