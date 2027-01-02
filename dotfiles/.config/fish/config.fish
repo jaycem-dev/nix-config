@@ -1,4 +1,5 @@
 set -g fish_greeting ""
+set -gx TERMINAL foot
 
 if status is-interactive
     abbr --add cp 'cp -i'
