@@ -5,7 +5,6 @@
     ./beets.nix
     ./browser.nix
     ./desktop-items.nix
-    ./fuzzel.nix
     ./gaming.nix
     ./sh.nix
     ./stylix.nix
