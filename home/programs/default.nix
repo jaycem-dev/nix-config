@@ -6,7 +6,6 @@
     ./tmux.nix
     ./ai.nix
     ./dev.nix
-    ./hyprlock.nix
     ./terminal.nix
   ];
 }
