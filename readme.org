@@ -1,7 +1,7 @@
 * Nix Config
 
-My NixOS setup with standalone Home Manager. Each [[file:hosts/][host]] has a system configuration and a separate Home Manager profile.
-I use Colemak-DH-ISO keyboard layout by default, you can change this in [[file:nixos/services/default.nix][the system config]] and [[file:home/programs/hyprland/lua/main.lua][Hyprland]]
+My NixOS setup with user configuration managed by GNU Stow. Each [[file:hosts/][host]] has its own system configuration.
+I use Colemak-DH-ISO by default. You can change this in [[file:nixos/services/default.nix][the system config]] and [[file:dotfiles/.config/hypr/hyprland.lua][Hyprland]].
 
 *IMPORTANT*
 New NixOS installs usually require copying =/etc/nixos/hardware-configuration.nix= to the host directory or you won't be able to boot.
@@ -10,10 +10,10 @@ New NixOS installs usually require copying =/etc/nixos/hardware-configuration.ni
 
 Choose a =<host>=, defined in [[file:hosts/][host configurations]].
 
-| Host      | Architecture | Home Manager  |
-| --------- | ------------ | ------------- |
-| desktop   | x86_64       | jay@desktop   |
-| asahi     | aarch64      | jay@asahi     |
+| Host    | Architecture |
+|---------+--------------|
+| desktop | x86_64       |
+| asahi   | aarch64      |
 
 Clone with nix-shell
 #+begin_src bash
@@ -21,12 +21,13 @@ Clone with nix-shell
   git clone https://github.com/jaycem-dev/nix-config ~/Projects/nix-config && cd ~/Projects/nix-config
 #+end_src
 
-
-Modify the config if necessary, then activate the system and home profiles:
+Modify the config if necessary, then switch NixOS and stow the dotfiles:
 #+begin_src bash
   ./install.sh <host>
 #+end_src
 
-=install.sh= runs [[https://github.com/nix-community/nh][nh]] through =nix run= for the initial system and home switches.
+=install.sh= runs [[https://github.com/nix-community/nh][nh]] through =nix run= for the initial system switch, then stows [[file:dotfiles/][dotfiles]] into your home directory.
 
-After setup, run =ns= to switch NixOS or =hs= to switch Home Manager from anywhere. Both use the configured flake by default. To select a configuration explicitly from the checkout, run =ns .#<host>= or =hs .#jay@<host>=. =hs= uses =backup= as the backup extension.
+If migrating an existing Home Manager profile, remove its managed links before running Stow.
+
+After setup, run =ns= from anywhere to switch NixOS using the configured flake.

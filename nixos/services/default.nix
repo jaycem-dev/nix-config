@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   user,
   pkgs,
@@ -8,6 +9,7 @@
   imports = [
     ./dns.nix
     ./homelab.nix
+    ./hypridle.nix
     ./keyd.nix
   ];
 
@@ -19,6 +21,15 @@
     tumbler.enable = true; # thumbnails
     gnome.gnome-keyring.enable = true;
     tailscale.enable = true;
+    playerctld.enable = true;
+
+    syncthing = {
+      enable = true;
+      inherit user;
+      group = config.users.users.${user}.group;
+      dataDir = config.users.users.${user}.home;
+      guiAddress = "0.0.0.0:8384";
+    };
 
     xserver.xkb = {
       layout = "us";
