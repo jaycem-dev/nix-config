@@ -1,6 +1,6 @@
 * Nix Config
 
-My NixOS setup with user configuration managed by GNU Stow. Each [[file:hosts/][host]] has its own system configuration.
+My NixOS setup with user configuration kept in [[file:dotfiles/][dotfiles]] and linked into the home directory with GNU Stow. Each [[file:hosts/][host]] has its own system configuration.
 I use Colemak-DH-ISO by default. You can change this in [[file:nixos/services/default.nix][the system config]] and [[file:dotfiles/.config/hypr/hyprland.lua][Hyprland]].
 
 *IMPORTANT*
@@ -26,8 +26,11 @@ Modify the config if necessary, then switch NixOS and stow the dotfiles:
   ./install.sh <host>
 #+end_src
 
-=install.sh= runs [[https://github.com/nix-community/nh][nh]] through =nix run= for the initial system switch, then stows [[file:dotfiles/][dotfiles]] into your home directory.
+=install.sh= runs [[https://github.com/nix-community/nh][nh]] through =nix run= for the initial system switch, then stows [[file:dotfiles/][dotfiles]] into the home directory.
 
-If migrating an existing Home Manager profile, remove its managed links before running Stow.
+Dotfiles are plain files in [[file:dotfiles/][dotfiles]] rather than Nix-managed configuration. After adding or removing configs, restow them from the =dotfiles= directory:
+#+begin_src bash
+  cd dotfiles && stow .
+#+end_src
 
 After setup, run =ns= from anywhere to switch NixOS using the configured flake.
