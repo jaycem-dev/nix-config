@@ -83,6 +83,10 @@ in
 
   environment.systemPackages = [ auroraPkgs.fex ];
 
+  # TODO: Retest nixpkgs Heroic once our pin includes the ARM64 store helper lookup fix.
+  # https://nixpk.gs/pr-tracker.html?pr=593389
+  services.flatpak.packages = [ "com.heroicgameslauncher.hgl" ];
+
   environment.etc."xdg/hypr/hypridle.conf".text = lib.mkAfter ''
     listener {
       timeout = 300
