@@ -7,7 +7,6 @@
   imports = [
     ./programs
     ./services
-    ./scripts
   ];
 
   nixpkgs.config.allowUnfree = true;
