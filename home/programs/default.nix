@@ -6,6 +6,5 @@
     ./tmux.nix
     ./ai.nix
     ./dev.nix
-    ./terminal.nix
   ];
 }
