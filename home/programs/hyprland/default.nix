@@ -14,13 +14,13 @@
     portalPackage = null;
     systemd.enable = false; # Hyprland 0.57 manages hyprland-session.target itself.
     configType = "lua";
-    settings.config.decoration.rounding = config.customSettings.theme.borderRadius;
+    settings.config.decoration.rounding = 0;
     extraConfig = ''
       require("lua.main")
 
       hl.window_rule({
         match = { fullscreen = true },
-        border_color = "rgb(${config.lib.stylix.colors.red})",
+        border_color = "rgb(ff8080)",
       })
     '';
   };

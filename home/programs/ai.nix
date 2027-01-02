@@ -9,8 +9,6 @@ let
   };
 in
 {
-  stylix.targets.opencode.enable = false;
-
   programs = {
     antigravity-cli = {
       enable = true;

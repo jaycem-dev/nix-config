@@ -1,4 +1,6 @@
-{ config, ... }:
+let
+  colors = (import ../../themes/vesper.nix).base16Scheme;
+in
 {
   programs.tmux = {
     enable = true;
@@ -8,7 +10,7 @@
     focusEvents = true;
     mouse = true;
 
-    extraConfig = with config.lib.stylix.colors.withHashtag; ''
+    extraConfig = with colors; ''
       set -g default-terminal "$TERM"
       set -ag terminal-overrides ",$TERM:Tc"
       set -g allow-passthrough on

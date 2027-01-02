@@ -1,11 +1,10 @@
-{ config, ... }:
 {
   programs = {
     foot.enable = true;
 
     kitty = {
       enable = true;
-      quickAccessTerminalConfig.background_opacity = config.stylix.opacity.terminal;
+      quickAccessTerminalConfig.background_opacity = 1.0;
       actionAliases.launch_tab = "launch --cwd current --type tab";
       keybindings."kitty_mod+t" = "launch_tab";
 
