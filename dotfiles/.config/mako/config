@@ -1,0 +1,16 @@
+include=~/.config/mako/colors
+border-radius=0
+border-size=2
+font=Geist 10
+layer=overlay
+margin=15
+padding=10
+width=400
+
+[category=osd]
+anchor=top-center
+default-timeout=1500
+height=50
+history=false
+padding=5
+width=200
