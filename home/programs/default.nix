@@ -1,6 +1,5 @@
 {
   imports = [
-    ./emacs
     ./hyprland
     ./beets.nix
     ./browser.nix
