@@ -4,10 +4,7 @@
   ...
 }:
 {
-  imports = [
-    ./programs
-    ./services
-  ];
+  imports = [ ./programs ];
 
   nixpkgs.config.allowUnfree = true;
   fonts.fontconfig.enable = true;
