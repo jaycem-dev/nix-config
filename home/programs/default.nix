@@ -5,7 +5,6 @@
     ./beets.nix
     ./browser.nix
     ./desktop-items.nix
-    ./sh.nix
     ./stylix.nix
     ./tmux.nix
     ./apps.nix
